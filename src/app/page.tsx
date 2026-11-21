@@ -32,29 +32,29 @@ export default function HomePage() {
   return (
     <>
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-navy-950 text-white pt-14 pb-20 lg:pt-20 lg:pb-28">
+      <section className="relative overflow-hidden bg-white text-navy-950 pt-12 pb-16 lg:pt-16 lg:pb-24 border-b border-zinc-100">
         <div className="shell relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Right column: Content (in RTL right comes first) */}
             <div className="lg:col-span-7 space-y-6 text-right">
               <Reveal>
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/15 border border-brand-500/30 text-brand-300 text-xs md:text-sm font-bold">
-                  <SparklesIcon className="h-4 w-4 text-brand-400" />
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs md:text-sm font-bold">
+                  <SparklesIcon className="h-4 w-4 text-brand-600" />
                   <span>حلول صيانة منزلية وتجارية متكاملة بالشرقية</span>
                 </div>
               </Reveal>
 
               <Reveal delay={100}>
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-white tracking-tight">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-navy-950 tracking-tight">
                   خدمات صيانة احترافية <br className="hidden sm:inline" />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-l from-brand-400 via-brand-500 to-amber-300">
+                  <span className="text-brand-500">
                     بأعلى جودة وضمان حقيقي
                   </span>
                 </h1>
               </Reveal>
 
               <Reveal delay={200}>
-                <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl">
+                <p className="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl">
                   فريق فني متخصص بالزقازيق وكافة مراكز محافظة الشرقية. نوفر أعمال السباكة،
                   الكهرباء، التكييف، الدهانات، وصيانة الأجهزة المنزلية، بزيارات سريعة في نفس
                   اليوم وضمان مكتوب على كل إصلاح.
@@ -80,13 +80,13 @@ export default function HomePage() {
                     rel="noopener noreferrer"
                     className="btn bg-emerald-600 hover:bg-emerald-700 text-white text-sm sm:text-base py-3.5 px-6 font-bold shadow-md inline-flex items-center gap-2"
                   >
-                    <WhatsAppIcon className="h-5 w-5 text-emerald-300" />
+                    <WhatsAppIcon className="h-5 w-5 text-white" />
                     <span>تواصل واتساب</span>
                   </a>
 
                   <a
                     href="#book"
-                    className="btn btn-ghost-light text-sm sm:text-base py-3.5 px-6 font-bold"
+                    className="btn btn-outline-dark text-sm sm:text-base py-3.5 px-6 font-bold"
                   >
                     <span>احجز موعد كشف</span>
                     <ArrowLeftIcon className="h-4 w-4" />
@@ -96,17 +96,17 @@ export default function HomePage() {
 
               {/* Trust badges */}
               <Reveal delay={400}>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 border-t border-navy-800/80">
-                  <div className="flex items-center gap-2 text-xs text-zinc-300">
-                    <ShieldCheckIcon className="h-4 w-4 text-brand-400 shrink-0" />
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 border-t border-zinc-200">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-zinc-700">
+                    <ShieldCheckIcon className="h-4 w-4 text-brand-500 shrink-0" />
                     <span>ضمان كتابي معتمد</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-zinc-300">
-                    <ClockIcon className="h-4 w-4 text-brand-400 shrink-0" />
+                  <div className="flex items-center gap-2 text-xs font-semibold text-zinc-700">
+                    <ClockIcon className="h-4 w-4 text-brand-500 shrink-0" />
                     <span>استجابة فورية 24/7</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-zinc-300 col-span-2 sm:col-span-1">
-                    <MapPinIcon className="h-4 w-4 text-brand-400 shrink-0" />
+                  <div className="flex items-center gap-2 text-xs font-semibold text-zinc-700 col-span-2 sm:col-span-1">
+                    <MapPinIcon className="h-4 w-4 text-brand-500 shrink-0" />
                     <span>تغطية شاملة للشرقية</span>
                   </div>
                 </div>
@@ -117,33 +117,31 @@ export default function HomePage() {
             <div className="lg:col-span-5">
               <Reveal delay={200}>
                 <div className="relative mx-auto max-w-md lg:max-w-none">
-                  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-navy-900/90 backdrop-blur p-2">
-                    <div className="relative h-64 sm:h-72 w-full rounded-xl overflow-hidden">
+                  <div className="relative rounded-2xl overflow-hidden border border-zinc-200 shadow-xl bg-white p-2">
+                    <div className="relative h-64 sm:h-72 w-full rounded-xl overflow-hidden bg-zinc-50 border border-zinc-100">
                       <Image
                         src="/images/brand-signage.png"
                         alt="المتحدة للصيانة والخدمات الفنية بالزقازيق"
                         fill
-                        className="object-cover"
+                        className="object-contain"
                         priority
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent" />
-                      <div className="absolute bottom-3 right-3 left-3 text-white">
-                        <span className="text-xs font-bold px-2.5 py-1 rounded bg-brand-600 text-white inline-block mb-1">
+                      <div className="absolute bottom-3 right-3 left-3">
+                        <span className="text-xs font-bold px-2.5 py-1 rounded bg-brand-600 text-white inline-block shadow-sm">
                           الزقازيق – الشرقية
                         </span>
-                        <p className="text-sm font-extrabold">المتحدة للصيانة والخدمات الفنية</p>
                       </div>
                     </div>
 
                     {/* Quick highlights */}
                     <div className="p-4 grid grid-cols-2 gap-3 text-xs">
-                      <div className="bg-navy-950/60 p-3 rounded-xl border border-navy-800">
-                        <div className="text-brand-400 font-extrabold text-lg">24 ساعة</div>
-                        <div className="text-zinc-400 font-medium">خدمة طوارئ مستمرة</div>
+                      <div className="bg-zinc-50 p-3 rounded-xl border border-zinc-200">
+                        <div className="text-brand-600 font-extrabold text-lg">24 ساعة</div>
+                        <div className="text-zinc-600 font-bold">خدمة طوارئ مستمرة</div>
                       </div>
-                      <div className="bg-navy-950/60 p-3 rounded-xl border border-navy-800">
-                        <div className="text-brand-400 font-extrabold text-lg">10+ سنوات</div>
-                        <div className="text-zinc-400 font-medium">خبرة فنية بالسوق</div>
+                      <div className="bg-zinc-50 p-3 rounded-xl border border-zinc-200">
+                        <div className="text-brand-600 font-extrabold text-lg">10+ سنوات</div>
+                        <div className="text-zinc-600 font-bold">خبرة فنية بالسوق</div>
                       </div>
                     </div>
                   </div>
@@ -155,24 +153,24 @@ export default function HomePage() {
       </section>
 
       {/* 2. STATS & GUARANTEES STRIP */}
-      <section className="bg-navy-900 text-white py-8 border-y border-navy-800">
+      <section className="bg-zinc-50 py-8 border-b border-zinc-200">
         <div className="shell">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div className="space-y-1">
-              <div className="text-2xl sm:text-3xl font-black text-brand-400">100%</div>
-              <div className="text-xs sm:text-sm font-medium text-zinc-300">ضمان كتابي على الإصلاح</div>
+              <div className="text-2xl sm:text-3xl font-black text-brand-600">100%</div>
+              <div className="text-xs sm:text-sm font-bold text-zinc-700">ضمان كتابي على الإصلاح</div>
             </div>
             <div className="space-y-1">
-              <div className="text-2xl sm:text-3xl font-black text-brand-400">24/7</div>
-              <div className="text-xs sm:text-sm font-medium text-zinc-300">جاهزية للأعطال الطارئة</div>
+              <div className="text-2xl sm:text-3xl font-black text-brand-600">24/7</div>
+              <div className="text-xs sm:text-sm font-bold text-zinc-700">جاهزية للأعطال الطارئة</div>
             </div>
             <div className="space-y-1">
-              <div className="text-2xl sm:text-3xl font-black text-brand-400">نفس اليوم</div>
-              <div className="text-xs sm:text-sm font-medium text-zinc-300">سرعة وصول الفني للعميل</div>
+              <div className="text-2xl sm:text-3xl font-black text-brand-600">نفس اليوم</div>
+              <div className="text-xs sm:text-sm font-bold text-zinc-700">سرعة وصول الفني للعميل</div>
             </div>
             <div className="space-y-1">
-              <div className="text-2xl sm:text-3xl font-black text-brand-400">شفافية</div>
-              <div className="text-xs sm:text-sm font-medium text-zinc-300">أسعار محددة قبل البدء</div>
+              <div className="text-2xl sm:text-3xl font-black text-brand-600">شفافية</div>
+              <div className="text-xs sm:text-sm font-bold text-zinc-700">أسعار محددة قبل البدء</div>
             </div>
           </div>
         </div>
