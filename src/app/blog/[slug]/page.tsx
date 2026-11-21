@@ -1,0 +1,273 @@
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import {
+  posts,
+  postSlugs,
+  getPostBySlug,
+  sortedPosts,
+  type Post,
+} from "@/content/posts";
+import { getServiceBySlug } from "@/content/services";
+import { site, displayPhone } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
+import { articleSchema, breadcrumbSchema } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
+import {
+  ClockIcon,
+  ArrowLeftIcon,
+  PhoneIcon,
+  WhatsAppIcon,
+  ShieldCheckIcon,
+  CheckIcon,
+} from "@/components/icons";
+
+export async function generateStaticParams() {
+  return postSlugs.map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
+  if (!post) return {};
+
+  return pageMetadata({
+    title: `${post.title} | ${site.shortName}`,
+    description: post.description,
+    path: `/blog/${slug}`,
+    ogType: "article",
+    publishedTime: post.date,
+    modifiedTime: post.modified,
+  });
+}
+
+export default async function BlogPostPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
+
+  if (!post) {
+    notFound();
+  }
+
+  const breadcrumbs = breadcrumbSchema([
+    { label: "المدونة", href: "/blog" },
+    { label: post.title, href: `/blog/${post.slug}` },
+  ]);
+  const schema = articleSchema(post);
+
+  const relatedService = post.relatedService
+    ? getServiceBySlug(post.relatedService)
+    : null;
+
+  const morePosts = sortedPosts
+    .filter((p) => p.slug !== post.slug)
+    .slice(0, 2);
+
+  return (
+    <>
+      <JsonLd data={breadcrumbs} />
+      <JsonLd data={schema} />
+
+      {/* Header */}
+      <section className="bg-gradient-to-b from-navy-950 via-navy-900 to-navy-950 text-white py-14 md:py-20 relative">
+        <div className="shell max-w-4xl space-y-4">
+          <div className="flex items-center gap-2 text-xs text-zinc-400">
+            <Link href="/" className="hover:text-white transition">
+              الرئيسية
+            </Link>
+            <span>/</span>
+            <Link href="/blog" className="hover:text-white transition">
+              المدونة
+            </Link>
+            <span>/</span>
+            <span className="text-brand-400 font-bold">{post.category}</span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-400 pt-1">
+            <span className="px-3 py-1 rounded-full bg-brand-500/20 text-brand-300 font-bold border border-brand-500/30">
+              {post.category}
+            </span>
+            <span className="flex items-center gap-1">
+              <ClockIcon className="h-3.5 w-3.5 text-zinc-400" />
+              {post.readingMinutes} دقائق قراءة
+            </span>
+            <span>•</span>
+            <span>
+              {new Date(post.date).toLocaleDateString("ar-EG", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </span>
+          </div>
+
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight">
+            {post.title}
+          </h1>
+
+          <p className="text-base text-zinc-300 leading-relaxed">
+            {post.description}
+          </p>
+        </div>
+      </section>
+
+      {/* Content Area */}
+      <section className="py-16 md:py-20 bg-white">
+        <div className="shell max-w-4xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            {/* Article body */}
+            <div className="lg:col-span-8 space-y-6 text-zinc-800 leading-relaxed">
+              {post.blocks.map((block, idx) => {
+                switch (block.type) {
+                  case "p":
+                    return (
+                      <p key={idx} className="text-base leading-relaxed text-zinc-700">
+                        {block.text}
+                      </p>
+                    );
+                  case "h2":
+                    return (
+                      <h2
+                        key={idx}
+                        className="text-xl sm:text-2xl font-extrabold text-navy-950 pt-4 border-b border-zinc-100 pb-2"
+                      >
+                        {block.text}
+                      </h2>
+                    );
+                  case "h3":
+                    return (
+                      <h3 key={idx} className="text-lg font-extrabold text-navy-950 pt-2">
+                        {block.text}
+                      </h3>
+                    );
+                  case "ul":
+                    return (
+                      <ul key={idx} className="space-y-2 pr-4 text-sm sm:text-base text-zinc-700 list-disc list-inside">
+                        {block.items.map((item, i) => (
+                          <li key={i} className="leading-relaxed">
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    );
+                  case "ol":
+                    return (
+                      <ol key={idx} className="space-y-2.5 pr-4 text-sm sm:text-base text-zinc-700 list-decimal list-inside">
+                        {block.items.map((item, i) => (
+                          <li key={i} className="leading-relaxed">
+                            {item}
+                          </li>
+                        ))}
+                      </ol>
+                    );
+                  case "note":
+                    return (
+                      <div
+                        key={idx}
+                        className="p-5 rounded-2xl bg-brand-50/80 border-r-4 border-brand-500 text-zinc-800 my-4 space-y-1"
+                      >
+                        <div className="font-extrabold text-sm text-brand-700">
+                          {block.title}
+                        </div>
+                        <div className="text-sm text-zinc-700 leading-relaxed">
+                          {block.text}
+                        </div>
+                      </div>
+                    );
+                  default:
+                    return null;
+                }
+              })}
+
+              {/* In-article CTA */}
+              <div className="card p-6 bg-navy-50 border-navy-100 mt-10 space-y-4">
+                <div className="flex items-center gap-2 text-brand-600 font-extrabold text-sm">
+                  <ShieldCheckIcon className="h-5 w-5" />
+                  <span>تحتاج فني صيانة متخصص لحل هذه المشكلة؟</span>
+                </div>
+                <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                  فريق شركة المتحدة للصيانة والخدمات الفنية بالزقازيق والشرقية متاح لخدمتك فوراً
+                  بضمان كتابي معتمد.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href={`tel:${site.phoneHref}`}
+                    className="btn btn-primary text-xs font-bold py-2.5 px-4"
+                  >
+                    <PhoneIcon className="h-4 w-4" />
+                    <span>اتصل: {displayPhone}</span>
+                  </a>
+                  <a
+                    href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+                      `السلام عليكم، قرأت مقال "${post.title}" وأرغب باستشارة فنية.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-4 inline-flex items-center gap-1.5"
+                  >
+                    <WhatsAppIcon className="h-4 w-4" />
+                    <span>استفسار واتساب</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Sidebar */}
+            <div className="lg:col-span-4 space-y-6">
+              {/* Related Service Card */}
+              {relatedService && (
+                <div className="card p-6 bg-navy-950 text-white space-y-3">
+                  <span className="text-[11px] font-bold text-brand-400">
+                    الخدمة الفنية المرتبطة بالمقال
+                  </span>
+                  <h3 className="text-lg font-extrabold text-white">
+                    {relatedService.title}
+                  </h3>
+                  <p className="text-xs text-zinc-400 leading-relaxed">
+                    {relatedService.summary}
+                  </p>
+                  <Link
+                    href={`/services/${relatedService.slug}`}
+                    className="btn btn-primary w-full text-xs font-bold py-2.5 text-center mt-2"
+                  >
+                    <span>تفاصيل الخدمة والأسعار</span>
+                  </Link>
+                </div>
+              )}
+
+              {/* More posts */}
+              <div className="card p-6 space-y-4">
+                <h4 className="font-extrabold text-sm text-navy-950 pb-2 border-b border-zinc-100">
+                  مقالات أخرى قد تهمك:
+                </h4>
+                <div className="space-y-3">
+                  {morePosts.map((p) => (
+                    <Link
+                      key={p.slug}
+                      href={`/blog/${p.slug}`}
+                      className="block group"
+                    >
+                      <div className="text-[11px] text-brand-600 font-bold mb-0.5">
+                        {p.category}
+                      </div>
+                      <h5 className="text-xs sm:text-sm font-extrabold text-navy-900 group-hover:text-brand-600 transition leading-snug">
+                        {p.title}
+                      </h5>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
