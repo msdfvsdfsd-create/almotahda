@@ -32,12 +32,7 @@ export default function HomePage() {
   return (
     <>
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-navy-950 via-navy-900 to-navy-950 text-white pt-14 pb-20 lg:pt-20 lg:pb-28">
-        {/* Background decorative pattern */}
-        <div className="absolute inset-0 brand-pattern opacity-40 pointer-events-none" />
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-brand-500/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-navy-600/30 rounded-full blur-3xl pointer-events-none" />
-
+      <section className="relative overflow-hidden bg-navy-950 text-white pt-14 pb-20 lg:pt-20 lg:pb-28">
         <div className="shell relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Right column: Content (in RTL right comes first) */}
@@ -264,7 +259,6 @@ export default function HomePage() {
 
       {/* 3.5 APPLIANCES SPOTLIGHT: ENGINEER MOHAMED ALI HASSAN */}
       <section className="py-16 bg-navy-950 text-white relative overflow-hidden border-y border-navy-800">
-        <div className="absolute inset-0 brand-pattern opacity-30 pointer-events-none" />
         <div className="shell relative z-10">
           <div className="card p-8 md:p-12 bg-navy-900/90 border border-brand-500/30 rounded-3xl shadow-2xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -433,12 +427,12 @@ export default function HomePage() {
             <div className="lg:col-span-7">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-4">
-                  <div className="relative h-64 rounded-2xl overflow-hidden shadow-lg border border-navy-100">
+                  <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-lg border border-navy-100 bg-navy-950">
                     <Image
                       src="/images/work-1.jpeg"
-                      alt="فني صيانة سباكة وتمديدات"
+                      alt="صيانة الأجهزة المنزلية بالشرقية"
                       fill
-                      className="object-cover"
+                      className="object-contain"
                     />
                   </div>
                   <div className="card p-5 bg-navy-950 text-white border-navy-900">
@@ -456,12 +450,12 @@ export default function HomePage() {
                       فريق متنقل جاهز للتدخل الفوري عند انقطاع الكهرباء أو تسربات المياه الخطيرة.
                     </p>
                   </div>
-                  <div className="relative h-64 rounded-2xl overflow-hidden shadow-lg border border-navy-100">
+                  <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-lg border border-navy-100 bg-navy-950">
                     <Image
                       src="/images/work-2.jpeg"
-                      alt="صيانة تكييف وأجهزة كهربائية"
+                      alt="مهندس صيانة أجهزة منزلية"
                       fill
-                      className="object-cover"
+                      className="object-contain"
                     />
                   </div>
                 </div>

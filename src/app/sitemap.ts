@@ -3,6 +3,8 @@ import { site } from "@/content/site";
 import { serviceSlugs } from "@/content/services";
 import { postSlugs } from "@/content/posts";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = site.url;
 
