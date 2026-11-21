@@ -19,11 +19,14 @@ import {
   QuoteIcon,
   ServiceIcon,
   AwardIcon,
-  UsersIcon,
+  ZapIcon,
+  DropletIcon,
+  SnowflakeIcon,
 } from "@/components/icons";
 import { Reveal } from "@/components/Reveal";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ContactForm } from "@/components/ContactForm";
+import { InteractiveTroubleshooter } from "@/components/home/InteractiveTroubleshooter";
 
 export default function HomePage() {
   const latestPosts = sortedPosts.slice(0, 3);
@@ -31,314 +34,157 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-white text-navy-950 pt-12 pb-16 lg:pt-16 lg:pb-24 border-b border-zinc-100">
+      {/* 1. BESPOKE MODERN HERO SECTION */}
+      <section className="relative overflow-hidden bg-white text-navy-950 pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-zinc-100">
         <div className="shell relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Right column: Content (in RTL right comes first) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Right Column: Hero Typography & Actions */}
             <div className="lg:col-span-7 space-y-6 text-right">
-              <Reveal>
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs md:text-sm font-bold">
-                  <SparklesIcon className="h-4 w-4 text-brand-600" />
-                  <span>حلول صيانة منزلية وتجارية متكاملة بالشرقية</span>
-                </div>
-              </Reveal>
-
-              <Reveal delay={100}>
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-navy-950 tracking-tight">
-                  خدمات صيانة احترافية <br className="hidden sm:inline" />
-                  <span className="text-brand-500">
-                    بأعلى جودة وضمان حقيقي
-                  </span>
-                </h1>
-              </Reveal>
-
-              <Reveal delay={200}>
-                <p className="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl">
-                  فريق فني متخصص بالزقازيق وكافة مراكز محافظة الشرقية. نوفر أعمال السباكة،
-                  الكهرباء، التكييف، الدهانات، وصيانة الأجهزة المنزلية، بزيارات سريعة في نفس
-                  اليوم وضمان مكتوب على كل إصلاح.
-                </p>
-              </Reveal>
-
-              {/* Action Buttons */}
-              <Reveal delay={300}>
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <a
-                    href={`tel:${site.phoneHref}`}
-                    className="btn btn-primary text-sm sm:text-base py-3.5 px-6 font-bold shadow-lg shadow-brand-500/25"
-                  >
-                    <PhoneIcon className="h-5 w-5" />
-                    <span>اتصل الآن ({displayPhone})</span>
-                  </a>
-
-                  <a
-                    href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-                      "السلام عليكم، أحتاج فني صيانة بالزقازيق."
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn bg-emerald-600 hover:bg-emerald-700 text-white text-sm sm:text-base py-3.5 px-6 font-bold shadow-md inline-flex items-center gap-2"
-                  >
-                    <WhatsAppIcon className="h-5 w-5 text-white" />
-                    <span>تواصل واتساب</span>
-                  </a>
-
-                  <a
-                    href="#book"
-                    className="btn btn-outline-dark text-sm sm:text-base py-3.5 px-6 font-bold"
-                  >
-                    <span>احجز موعد كشف</span>
-                    <ArrowLeftIcon className="h-4 w-4" />
-                  </a>
-                </div>
-              </Reveal>
-
-              {/* Trust badges */}
-              <Reveal delay={400}>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 border-t border-zinc-200">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-zinc-700">
-                    <ShieldCheckIcon className="h-4 w-4 text-brand-500 shrink-0" />
-                    <span>ضمان كتابي معتمد</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs font-semibold text-zinc-700">
-                    <ClockIcon className="h-4 w-4 text-brand-500 shrink-0" />
-                    <span>استجابة فورية 24/7</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs font-semibold text-zinc-700 col-span-2 sm:col-span-1">
-                    <MapPinIcon className="h-4 w-4 text-brand-500 shrink-0" />
-                    <span>تغطية شاملة للشرقية</span>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-
-            {/* Left column: Visual card */}
-            <div className="lg:col-span-5">
-              <Reveal delay={200}>
-                <div className="relative mx-auto max-w-md lg:max-w-none">
-                  <div className="relative rounded-2xl overflow-hidden border border-zinc-200 shadow-xl bg-white p-2">
-                    <div className="relative h-64 sm:h-72 w-full rounded-xl overflow-hidden bg-zinc-50 border border-zinc-100">
-                      <Image
-                        src="/images/brand-signage.png"
-                        alt="المتحدة للصيانة والخدمات الفنية بالزقازيق"
-                        fill
-                        className="object-contain"
-                        priority
-                      />
-                      <div className="absolute bottom-3 right-3 left-3">
-                        <span className="text-xs font-bold px-2.5 py-1 rounded bg-brand-600 text-white inline-block shadow-sm">
-                          الزقازيق – الشرقية
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Quick highlights */}
-                    <div className="p-4 grid grid-cols-2 gap-3 text-xs">
-                      <div className="bg-zinc-50 p-3 rounded-xl border border-zinc-200">
-                        <div className="text-brand-600 font-extrabold text-lg">24 ساعة</div>
-                        <div className="text-zinc-600 font-bold">خدمة طوارئ مستمرة</div>
-                      </div>
-                      <div className="bg-zinc-50 p-3 rounded-xl border border-zinc-200">
-                        <div className="text-brand-600 font-extrabold text-lg">10+ سنوات</div>
-                        <div className="text-zinc-600 font-bold">خبرة فنية بالسوق</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. STATS & GUARANTEES STRIP */}
-      <section className="bg-zinc-50 py-8 border-b border-zinc-200">
-        <div className="shell">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div className="space-y-1">
-              <div className="text-2xl sm:text-3xl font-black text-brand-600">100%</div>
-              <div className="text-xs sm:text-sm font-bold text-zinc-700">ضمان كتابي على الإصلاح</div>
-            </div>
-            <div className="space-y-1">
-              <div className="text-2xl sm:text-3xl font-black text-brand-600">24/7</div>
-              <div className="text-xs sm:text-sm font-bold text-zinc-700">جاهزية للأعطال الطارئة</div>
-            </div>
-            <div className="space-y-1">
-              <div className="text-2xl sm:text-3xl font-black text-brand-600">نفس اليوم</div>
-              <div className="text-xs sm:text-sm font-bold text-zinc-700">سرعة وصول الفني للعميل</div>
-            </div>
-            <div className="space-y-1">
-              <div className="text-2xl sm:text-3xl font-black text-brand-600">شفافية</div>
-              <div className="text-xs sm:text-sm font-bold text-zinc-700">أسعار محددة قبل البدء</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. SERVICES SECTION */}
-      <section className="py-20 bg-zinc-50/70" id="services">
-        <div className="shell">
-          <div className="text-center max-w-2xl mx-auto space-y-3 mb-14">
-            <span className="eyebrow">
-              <WrenchIcon className="h-4 w-4" />
-              خدماتنا التخصصية
-            </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-950">
-              جميع خدمات الصيانة والتشطيب في مكان واحد
-            </h2>
-            <p className="text-sm sm:text-base text-zinc-600">
-              نوفر كوادر فنية مدربة على أعلى مستوى لمعالجة كافة الأعطال المنزلية والشركات بالزقازيق والشرقية.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((service, idx) => (
-              <Reveal key={service.slug} delay={idx * 80}>
-                <div className="card p-6 h-full flex flex-col justify-between hover:shadow-xl hover:border-brand-300 transition-all duration-300 group">
-                  <div className="space-y-4">
-                    <div className="w-13 h-13 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition-colors duration-300">
-                      <ServiceIcon name={service.icon} className="h-7 w-7" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-extrabold text-navy-950 group-hover:text-brand-600 transition-colors">
-                        {service.title}
-                      </h3>
-                      <p className="text-xs font-semibold text-brand-600 mt-1">
-                        {service.tagline}
-                      </p>
-                    </div>
-                    <p className="text-sm text-zinc-600 leading-relaxed">
-                      {service.summary}
-                    </p>
-                    <ul className="space-y-1.5 pt-2 border-t border-zinc-100 text-xs text-zinc-600">
-                      {service.features.slice(0, 3).map((f, i) => (
-                        <li key={i} className="flex items-center gap-2">
-                          <CheckIcon className="h-3.5 w-3.5 text-brand-500 shrink-0" />
-                          <span>{f}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="pt-6 mt-4 border-t border-zinc-100 flex items-center justify-between">
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="text-xs font-bold text-navy-900 group-hover:text-brand-600 flex items-center gap-1 transition-colors"
-                    >
-                      <span>تفاصيل الخدمة والأسعار</span>
-                      <ArrowLeftIcon className="h-3.5 w-3.5" />
-                    </Link>
-                    <a
-                      href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-                        `مرحبًا، أرغب بحجز خدمة: ${service.shortTitle}`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1.5 rounded-lg hover:bg-emerald-100 transition-colors"
-                    >
-                      <WhatsAppIcon className="h-3.5 w-3.5 text-emerald-600" />
-                      <span>طلب الخدمة</span>
-                    </a>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <Link href="/services" className="btn btn-outline-dark text-sm font-bold">
-              <span>استعرض كافة التفاصيل والضمانات للخدمات</span>
-              <ArrowLeftIcon className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 3.5 APPLIANCES SPOTLIGHT: ENGINEER MOHAMED ALI HASSAN */}
-      <section className="py-16 bg-navy-950 text-white relative overflow-hidden border-y border-navy-800">
-        <div className="shell relative z-10">
-          <div className="card p-8 md:p-12 bg-navy-900/90 border border-brand-500/30 rounded-3xl shadow-2xl">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-8 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/40 text-xs font-bold">
-                  <WrenchIcon className="h-4 w-4 text-brand-400" />
-                  <span>إشراف هندسي معتمد</span>
-                </div>
-
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight">
-                  {site.engineer.name}
-                  <span className="block text-brand-400 text-lg sm:text-xl font-bold mt-1">
-                    {site.engineer.title}
-                  </span>
-                </h2>
-
-                <p className="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
-                  هل لديك عطل في أحد الأجهزة المنزلية؟ نوفر خدمات تشخيص وصيانة متقدمة في منزلك
-                  مع فحص شامل للأعطال وتحديد سبب المشكلة بدقة واهتمام تام بجودة الإصلاح.
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm text-zinc-200">
-                  <div className="flex items-center gap-2">
-                    <CheckIcon className="h-4 w-4 text-brand-400 shrink-0" />
-                    <span>الغسالات الأوتوماتيك والعادية</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckIcon className="h-4 w-4 text-brand-400 shrink-0" />
-                    <span>الثلاجات والديب فريزر ومشاكل التبريد</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckIcon className="h-4 w-4 text-brand-400 shrink-0" />
-                    <span>غسالات الأطباق بمختلف ماركاتها</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckIcon className="h-4 w-4 text-brand-400 shrink-0" />
-                    <span>المجففات والأجهزة المنزلية الأخرى</span>
-                  </div>
-                  <div className="flex items-center gap-2 col-span-1 sm:col-span-2 text-brand-300 font-semibold">
-                    <MapPinIcon className="h-4 w-4 text-brand-400 shrink-0" />
-                    <span>خدمة سريعة بمراكز الشرقية وداخل الزقازيق والقرى المجاورة</span>
-                  </div>
-                </div>
+              {/* Live Status Pill */}
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs font-bold shadow-xs">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <span>فريق الصيانة متاح الآن في الزقازيق ومراكز الشرقية</span>
               </div>
 
-              <div className="lg:col-span-4 flex flex-col gap-3.5 bg-navy-950 p-6 rounded-2xl border border-navy-800">
-                <div className="text-xs font-bold text-zinc-400 text-center pb-1 border-b border-navy-800">
-                  للحجز والاستفسار المباشر:
-                </div>
+              {/* Headline */}
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[52px] font-black leading-[1.2] text-navy-950 tracking-tight">
+                حلول هندسية متكاملة <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-l from-brand-500 via-brand-600 to-amber-500">
+                  لصيانة الأجهزة والمنازل
+                </span>{" "}
+                بضمان معتمد
+              </h1>
 
+              {/* Subhead */}
+              <p className="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl">
+                خدمات صيانة وإصلاح الأجهزة المنزلية بإشراف <strong className="text-navy-950 font-bold">{site.engineer.name}</strong>، 
+                بالإضافة لأعمال السباكة والكهرباء والتكييف. فحص دقيق للسبب الجذري للأعطال، قطع غيار موثوقة، وزيارة في نفس اليوم بالزقازيق والشرقية.
+              </p>
+
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href={`tel:${site.phoneHref}`}
-                  className="btn btn-primary text-sm font-bold py-3 text-center flex items-center justify-center gap-2"
-                  dir="ltr"
+                  className="btn btn-primary text-sm sm:text-base py-3.5 px-6 font-bold shadow-lg shadow-brand-500/20"
                 >
-                  <PhoneIcon className="h-4 w-4" />
-                  <span>{displayPhone}</span>
-                </a>
-
-                <a
-                  href={`tel:${site.phone2Href}`}
-                  className="btn btn-dark bg-navy-800 hover:bg-navy-700 text-white text-sm font-bold py-3 text-center flex items-center justify-center gap-2 border border-navy-700"
-                  dir="ltr"
-                >
-                  <PhoneIcon className="h-4 w-4 text-brand-400" />
-                  <span>{displayPhone2}</span>
+                  <PhoneIcon className="h-5 w-5" />
+                  <span>اتصل الآن: {displayPhone}</span>
                 </a>
 
                 <a
                   href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-                    "السلام عليكم م. محمد علي حسن، أحتاج حجز صيانة لجهاز منزلي."
+                    "السلام عليكم م. محمد علي حسن، أحتاج فحص وصيانة جهاز منزلي."
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 text-center flex items-center justify-center gap-2"
+                  className="btn bg-emerald-600 hover:bg-emerald-700 text-white text-sm sm:text-base py-3.5 px-6 font-bold shadow-md inline-flex items-center gap-2"
                 >
-                  <WhatsAppIcon className="h-4 w-4" />
+                  <WhatsAppIcon className="h-5 w-5 text-white" />
                   <span>محادثة واتساب سريعة</span>
                 </a>
 
-                <p className="text-[11px] text-zinc-400 text-center pt-1 italic">
-                  "اتصل بنا، ونسعد بخدمتكم في الزقازيق والشرقية 🌹"
+                <a
+                  href="#troubleshooter"
+                  className="btn btn-outline-dark text-sm sm:text-base py-3.5 px-5 font-bold"
+                >
+                  <span>تشخيص العطل فورياً</span>
+                  <ArrowLeftIcon className="h-4 w-4" />
+                </a>
+              </div>
+
+              {/* Quick Trust Badges */}
+              <div className="pt-4 border-t border-zinc-100 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs font-bold text-zinc-600">
+                <div className="flex items-center gap-2">
+                  <ShieldCheckIcon className="h-4.5 w-4.5 text-brand-500 shrink-0" />
+                  <span>ضمان كتابي على كل إصلاح</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <ClockIcon className="h-4.5 w-4.5 text-brand-500 shrink-0" />
+                  <span>خدمة طوارئ 24 ساعة</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <MapPinIcon className="h-4.5 w-4.5 text-brand-500 shrink-0" />
+                  <span>تغطية مراكز وقرى الشرقية</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Left Column: Custom Bento Spotlight Card */}
+            <div className="lg:col-span-5">
+              <div className="relative rounded-3xl p-6 bg-gradient-to-b from-navy-950 to-navy-900 text-white shadow-2xl border border-navy-800 space-y-5">
+                {/* Engineer badge header */}
+                <div className="flex items-center justify-between pb-4 border-b border-navy-800">
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-2xl bg-brand-500 text-white flex items-center justify-center font-black text-xl shadow-md">
+                      م
+                    </div>
+                    <div>
+                      <h3 className="font-black text-base text-white">{site.engineer.name}</h3>
+                      <p className="text-xs font-bold text-brand-400">{site.engineer.title}</p>
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-navy-800 text-zinc-300 text-[11px] font-bold border border-navy-700">
+                    معتمد بالشرقية
+                  </span>
+                </div>
+
+                {/* Specialties preview pills */}
+                <div className="space-y-2">
+                  <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block">
+                    التخصصات والأجهزة المشمولة:
+                  </span>
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <div className="p-2.5 rounded-xl bg-navy-900/90 border border-navy-800 flex items-center gap-2">
+                      <CheckIcon className="h-3.5 w-3.5 text-brand-400 shrink-0" />
+                      <span>الغسالات بأنواعها</span>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-navy-900/90 border border-navy-800 flex items-center gap-2">
+                      <CheckIcon className="h-3.5 w-3.5 text-brand-400 shrink-0" />
+                      <span>الثلاجات والديب فريزر</span>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-navy-900/90 border border-navy-800 flex items-center gap-2">
+                      <CheckIcon className="h-3.5 w-3.5 text-brand-400 shrink-0" />
+                      <span>غسالات الأطباق</span>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-navy-900/90 border border-navy-800 flex items-center gap-2">
+                      <CheckIcon className="h-3.5 w-3.5 text-brand-400 shrink-0" />
+                      <span>المجففات والأفران</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Direct Hotlines Card */}
+                <div className="p-4 rounded-2xl bg-navy-900 border border-navy-700/80 space-y-3">
+                  <div className="text-xs font-bold text-zinc-400 flex items-center justify-between">
+                    <span>خطوط الحجز والاستفسار:</span>
+                    <span className="text-emerald-400 text-[11px]">جاهز لاستقبال الطلبات</span>
+                  </div>
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <a
+                      href={`tel:${site.phoneHref}`}
+                      className="flex-1 py-2.5 px-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-extrabold text-xs text-center flex items-center justify-center gap-1.5 transition"
+                      dir="ltr"
+                    >
+                      <PhoneIcon className="h-3.5 w-3.5" />
+                      <span>{displayPhone}</span>
+                    </a>
+                    <a
+                      href={`tel:${site.phone2Href}`}
+                      className="flex-1 py-2.5 px-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-extrabold text-xs text-center flex items-center justify-center gap-1.5 border border-navy-600 transition"
+                      dir="ltr"
+                    >
+                      <PhoneIcon className="h-3.5 w-3.5 text-brand-400" />
+                      <span>{displayPhone2}</span>
+                    </a>
+                  </div>
+                </div>
+
+                {/* Quality pledge */}
+                <p className="text-xs text-zinc-400 text-center italic">
+                  فحص دقيق للأعطال • أسعار واضحة قبل البدء • ضمان كتابي على الإصلاح
                 </p>
               </div>
             </div>
@@ -346,212 +192,350 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. WHY CHOOSE US */}
-      <section className="py-20 bg-white">
+      {/* 2. INTERACTIVE PROBLEM SOLVER WIDGET (BESPOKE WEB APP FEATURE) */}
+      <section className="py-16 bg-zinc-50/60" id="troubleshooter">
         <div className="shell">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-5 space-y-6">
-              <span className="eyebrow">
-                <AwardIcon className="h-4 w-4" />
-                لماذا المتحدة؟
-              </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-950 leading-tight">
-                أسباب تجعلنا خيارك الأول للصيانة بالزقازيق والشرقية
-              </h2>
-              <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
-                نحن لسنا مجرد وسيط، بل فريق فني معتمد يمتلك أدوات الكشف المتطورة وقطع الغيار
-                الموثوقة، مع التزام تام برضا العميل وضمان حقوقه.
-              </p>
-
-              <div className="space-y-4 pt-2">
-                <div className="flex gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0 font-bold">
-                    01
-                  </div>
-                  <div>
-                    <h3 className="font-extrabold text-navy-950 text-base">
-                      ضمان مكتوب ومعتمد على كل إصلاح
-                    </h3>
-                    <p className="text-xs sm:text-sm text-zinc-600 mt-1">
-                      نسلم العميل سند ضمان رسمي يحدد تفاصيل العمل. إذا تكرر نفس العطل خلال فترة الضمان نتكفل بإصلاحه مجاناً.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0 font-bold">
-                    02
-                  </div>
-                  <div>
-                    <h3 className="font-extrabold text-navy-950 text-base">
-                      تسعير شفاف ومعلن قبل بدء العمل
-                    </h3>
-                    <p className="text-xs sm:text-sm text-zinc-600 mt-1">
-                      نقوم بالمعاينة وتحديد تكلفة الزيارة والإصلاح بوضوح تام، ولا نبدأ بأي خطوة إلا بعد موافقتك.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0 font-bold">
-                    03
-                  </div>
-                  <div>
-                    <h3 className="font-extrabold text-navy-950 text-base">
-                      فنيون محترفون وأدوات كشف حديثة
-                    </h3>
-                    <p className="text-xs sm:text-sm text-zinc-600 mt-1">
-                      نعتمد على أجهزة كشف تسربات وأعطال متقدمة تقلل من التكسير العشوائي وتوفر تكاليف الإصلاح غير الضرورية.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0 font-bold">
-                    04
-                  </div>
-                  <div>
-                    <h3 className="font-extrabold text-navy-950 text-base">
-                      التزام بالمواعيد وسرعة استجابة
-                    </h3>
-                    <p className="text-xs sm:text-sm text-zinc-600 mt-1">
-                      نقدر وقتك، ونحرص على الوصول في الموعد المحدد مع أولوية قصوى للحالات الطارئة طوال الـ 24 ساعة.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-4">
-                  <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-lg border border-navy-100 bg-navy-950">
-                    <Image
-                      src="/images/work-1.jpeg"
-                      alt="صيانة الأجهزة المنزلية بالشرقية"
-                      fill
-                      className="object-contain"
-                    />
-                  </div>
-                  <div className="card p-5 bg-navy-950 text-white border-navy-900">
-                    <div className="text-brand-400 font-extrabold text-2xl mb-1">10+ سنوات</div>
-                    <p className="text-xs text-zinc-300">
-                      خبرة تراكمية في تنفيذ وصيانة مئات المشاريع السكنية والتجارية بالشرقية.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="space-y-4 sm:pt-8">
-                  <div className="card p-5 bg-brand-500 text-white shadow-lg">
-                    <div className="font-extrabold text-xl mb-1">خدمة طوارئ 24/7</div>
-                    <p className="text-xs text-brand-100">
-                      فريق متنقل جاهز للتدخل الفوري عند انقطاع الكهرباء أو تسربات المياه الخطيرة.
-                    </p>
-                  </div>
-                  <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-lg border border-navy-100 bg-navy-950">
-                    <Image
-                      src="/images/work-2.jpeg"
-                      alt="مهندس صيانة أجهزة منزلية"
-                      fill
-                      className="object-contain"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. PROCESS: HOW IT WORKS */}
-      <section className="py-20 bg-navy-950 text-white relative overflow-hidden">
-        <div className="shell relative z-10">
-          <div className="text-center max-w-2xl mx-auto space-y-3 mb-16">
-            <span className="eyebrow bg-navy-900 text-brand-400 border-navy-800">
-              <ClockIcon className="h-4 w-4" />
-              كيف نعمل؟
+          <div className="text-center max-w-2xl mx-auto space-y-3 mb-10">
+            <span className="eyebrow">
+              <SparklesIcon className="h-4 w-4" />
+              مساعد الصيانة التفاعلي
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white">
-              خطوات سهلة لحل مشكلتك في أسرع وقت
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-navy-950">
+              شخّص مشكلتك وتعرّف على الحل فوراً
             </h2>
-            <p className="text-sm sm:text-base text-zinc-400">
-              من لحظة تواصلك معنا وحتى تسليمك الضمان النهائي، نضمن لك تجربة مريحة واحترافية.
+            <p className="text-sm text-zinc-600">
+              لا داعي للحيرة؛ حدد العطل الذي يواجهك لنعرض لك السبب المرجح وزمن الاستجابة المتوقع.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="bg-navy-900/80 border border-navy-800 rounded-2xl p-6 text-center space-y-4 relative">
-              <div className="w-12 h-12 rounded-full bg-brand-500 text-white font-black text-xl flex items-center justify-center mx-auto shadow-md">
-                1
-              </div>
-              <h3 className="font-extrabold text-lg text-white">تواصل معنا</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                اتصل بنا هاتفياً أو عبر الواتساب لتحديد نوع العطل وموقعك بالشرقية.
-              </p>
-            </div>
+          <InteractiveTroubleshooter />
+        </div>
+      </section>
 
-            <div className="bg-navy-900/80 border border-navy-800 rounded-2xl p-6 text-center space-y-4 relative">
-              <div className="w-12 h-12 rounded-full bg-brand-500 text-white font-black text-xl flex items-center justify-center mx-auto shadow-md">
-                2
-              </div>
-              <h3 className="font-extrabold text-lg text-white">المعاينة والتسعير</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                يصل الفني لفحص المشكلة بالأدوات المتخصصة وشرح خطة العمل وتكلفتها قبل البدء.
-              </p>
-            </div>
-
-            <div className="bg-navy-900/80 border border-navy-800 rounded-2xl p-6 text-center space-y-4 relative">
-              <div className="w-12 h-12 rounded-full bg-brand-500 text-white font-black text-xl flex items-center justify-center mx-auto shadow-md">
-                3
-              </div>
-              <h3 className="font-extrabold text-lg text-white">التنفيذ المتقن</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                إصلاح العطل بقطع غيار معتمدة ونظافة تامة للمكان بعد انتهاء الأعمال.
-              </p>
-            </div>
-
-            <div className="bg-navy-900/80 border border-navy-800 rounded-2xl p-6 text-center space-y-4 relative">
-              <div className="w-12 h-12 rounded-full bg-brand-500 text-white font-black text-xl flex items-center justify-center mx-auto shadow-md">
-                4
-              </div>
-              <h3 className="font-extrabold text-lg text-white">الضمان والمتابعة</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                استلام سند الضمان المكتوب مع متابعة دورية للتأكد من رضاك الكامل.
-              </p>
-            </div>
+      {/* 3. MODERN BENTO GRID SERVICES (NO BORING DUPLICATE CARDS) */}
+      <section className="py-20 bg-white" id="services">
+        <div className="shell space-y-12">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="eyebrow">
+              <WrenchIcon className="h-4 w-4" />
+              منظومة الصيانة المتكاملة
+            </span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-navy-950">
+              خدمات فنية متخصصة تغطي كل ركن في منزلك
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-600">
+              فريق عمل متكامل يجمع بين الهندسة والحرفية العالية لتلبية كافة متطلبات الصيانة بالشرقية.
+            </p>
           </div>
 
-          <div className="mt-12 text-center">
-            <a
-              href={`tel:${site.phoneHref}`}
-              className="btn btn-primary text-sm font-bold py-3 px-8"
-            >
-              <PhoneIcon className="h-4 w-4" />
-              <span>اطلب الخدمة الآن: {displayPhone}</span>
-            </a>
+          {/* Bento Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+            {/* Bento Card 1: Main Appliances Spotlight (Span 8) */}
+            <div className="md:col-span-12 lg:col-span-8 rounded-3xl border border-zinc-200/90 bg-gradient-to-br from-zinc-50 via-white to-orange-50/20 p-7 md:p-9 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+              <div className="space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="px-3.5 py-1 rounded-full bg-brand-500 text-white font-bold text-xs shadow-xs">
+                    الخدمة الأكثر طلباً
+                  </span>
+                  <span className="text-xs font-bold text-zinc-500">
+                    إشراف: {site.engineer.name}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-2xl sm:text-3xl font-black text-navy-950 group-hover:text-brand-600 transition-colors">
+                    صيانة وإصلاح الأجهزة المنزلية بالمنزل
+                  </h3>
+                  <p className="text-sm sm:text-base text-zinc-600 leading-relaxed mt-2">
+                    إصلاح فوري للغسالات الأوتوماتيك والعادية، الثلاجات والديب فريزر، غسالات الأطباق، والمجففات. نصلك أينما كنت في الزقازيق ومراكز وقرى الشرقية مع قطع غيار أصلية وضمان كتابي.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  <div className="p-3 rounded-xl bg-white border border-zinc-200 flex items-center gap-2.5 text-xs font-bold text-navy-900">
+                    <CheckIcon className="h-4 w-4 text-brand-500 shrink-0" />
+                    <span>فحص الأعطال وتحديد سبب المشكلة</span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-white border border-zinc-200 flex items-center gap-2.5 text-xs font-bold text-navy-900">
+                    <CheckIcon className="h-4 w-4 text-brand-500 shrink-0" />
+                    <span>شحن فريون أصلي ومعالجة التسريبات</span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-white border border-zinc-200 flex items-center gap-2.5 text-xs font-bold text-navy-900">
+                    <CheckIcon className="h-4 w-4 text-brand-500 shrink-0" />
+                    <span>صيانة الكروت والمواتير وطلمبات الطرد</span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-white border border-zinc-200 flex items-center gap-2.5 text-xs font-bold text-navy-900">
+                    <CheckIcon className="h-4 w-4 text-brand-500 shrink-0" />
+                    <span>إصلاح كامل داخل المنزل دون نقله</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-6 mt-6 border-t border-zinc-200/80 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <a
+                    href={`tel:${site.phoneHref}`}
+                    className="btn btn-primary text-xs font-bold py-2.5 px-4"
+                  >
+                    <PhoneIcon className="h-4 w-4" />
+                    <span>حجز فني: {displayPhone}</span>
+                  </a>
+                  <a
+                    href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+                      "السلام عليكم، أحتاج حجز صيانة جهاز منزلي."
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-4 inline-flex items-center gap-1.5"
+                  >
+                    <WhatsAppIcon className="h-4 w-4" />
+                    <span>واتساب</span>
+                  </a>
+                </div>
+
+                <Link
+                  href="/services/appliance-repair"
+                  className="text-xs font-bold text-brand-600 hover:underline flex items-center gap-1"
+                >
+                  <span>تفاصيل الخدمة والضمان</span>
+                  <ArrowLeftIcon className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Bento Card 2: Emergency Plumbing & Leak Detection (Span 4) */}
+            <div className="md:col-span-6 lg:col-span-4 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+              <div className="space-y-4">
+                <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center font-bold">
+                  <DropletIcon className="h-6 w-6" />
+                </div>
+                <div>
+                  <span className="text-[11px] font-bold text-teal-600 uppercase tracking-wider block">
+                    كشف وإصلاح السباكة
+                  </span>
+                  <h3 className="text-xl font-extrabold text-navy-950 group-hover:text-teal-600 transition-colors mt-1">
+                    أعمال السباكة وكشف التسربات
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                  كشف تسربات المياه بأجهزة إلكترونية بدون تكسير عشوائي، تركيب وصيانة السخانات والمضخات، ومعالجة الانسدادات بضمان مكتوب.
+                </p>
+              </div>
+
+              <div className="pt-6 border-t border-zinc-100 flex items-center justify-between">
+                <Link
+                  href="/services/plumbing"
+                  className="text-xs font-bold text-navy-900 group-hover:text-teal-600 flex items-center gap-1 transition"
+                >
+                  <span>التفاصيل والأسعار</span>
+                  <ArrowLeftIcon className="h-3.5 w-3.5" />
+                </Link>
+                <span className="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">
+                  طوارئ 24/7
+                </span>
+              </div>
+            </div>
+
+            {/* Bento Card 3: Electrical Systems & Safety (Span 4) */}
+            <div className="md:col-span-6 lg:col-span-4 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+              <div className="space-y-4">
+                <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
+                  <ZapIcon className="h-6 w-6" />
+                </div>
+                <div>
+                  <span className="text-[11px] font-bold text-amber-600 uppercase tracking-wider block">
+                    كهرباء وشبكات
+                  </span>
+                  <h3 className="text-xl font-extrabold text-navy-950 group-hover:text-amber-600 transition-colors mt-1">
+                    الأعمال الكهربائية واللوحات
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                  تمديدات كهربائية متوافقة مع الكود المصري، إصلاح القفز والشورت الكهربائي، صيانة اللوحات والقواطع، وتأمين المنشآت.
+                </p>
+              </div>
+
+              <div className="pt-6 border-t border-zinc-100 flex items-center justify-between">
+                <Link
+                  href="/services/electrical"
+                  className="text-xs font-bold text-navy-900 group-hover:text-amber-600 flex items-center gap-1 transition"
+                >
+                  <span>التفاصيل والأسعار</span>
+                  <ArrowLeftIcon className="h-3.5 w-3.5" />
+                </Link>
+                <span className="text-[11px] font-bold text-zinc-500">معايير أمان</span>
+              </div>
+            </div>
+
+            {/* Bento Card 4: AC & Refrigeration (Span 4) */}
+            <div className="md:col-span-6 lg:col-span-4 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+              <div className="space-y-4">
+                <div className="w-12 h-12 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center font-bold">
+                  <SnowflakeIcon className="h-6 w-6" />
+                </div>
+                <div>
+                  <span className="text-[11px] font-bold text-cyan-600 uppercase tracking-wider block">
+                    تكييف وتبريد
+                  </span>
+                  <h3 className="text-xl font-extrabold text-navy-950 group-hover:text-cyan-600 transition-colors mt-1">
+                    صيانة التكييف والتبريد
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                  تنظيف وتعقيم دورة التكييف، فحص وتعبئة الفريون، صيانة الكومبروسر، وعقود صيانة دورية قبل موسم الصيف.
+                </p>
+              </div>
+
+              <div className="pt-6 border-t border-zinc-100 flex items-center justify-between">
+                <Link
+                  href="/services/ac-maintenance"
+                  className="text-xs font-bold text-navy-900 group-hover:text-cyan-600 flex items-center gap-1 transition"
+                >
+                  <span>التفاصيل والأسعار</span>
+                  <ArrowLeftIcon className="h-3.5 w-3.5" />
+                </Link>
+                <span className="text-[11px] font-bold text-zinc-500">جميع الماركات</span>
+              </div>
+            </div>
+
+            {/* Bento Card 5: Comprehensive Contracts & Painting (Span 4) */}
+            <div className="md:col-span-6 lg:col-span-4 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+              <div className="space-y-4">
+                <div className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
+                  <ShieldCheckIcon className="h-6 w-6" />
+                </div>
+                <div>
+                  <span className="text-[11px] font-bold text-brand-600 uppercase tracking-wider block">
+                    عقود دورية
+                  </span>
+                  <h3 className="text-xl font-extrabold text-navy-950 group-hover:text-brand-600 transition-colors mt-1">
+                    صيانة شاملة ودهانات
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                  عقود صيانة دورية للمنازل والشركات بالشرقية بزيارات مجدولة، بالإضافة لأعمال الدهانات والتشطيبات ومعالجة الرطوبة.
+                </p>
+              </div>
+
+              <div className="pt-6 border-t border-zinc-100 flex items-center justify-between">
+                <Link
+                  href="/services/comprehensive-maintenance"
+                  className="text-xs font-bold text-navy-900 group-hover:text-brand-600 flex items-center gap-1 transition"
+                >
+                  <span>التفاصيل والأسعار</span>
+                  <ArrowLeftIcon className="h-3.5 w-3.5" />
+                </Link>
+                <span className="text-[11px] font-bold text-zinc-500">للمنازل والشركات</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 6. TESTIMONIALS */}
+      {/* 4. REAL WORK SHOWCASE & WHY CHOOSE US (CLEAN MODERN LAYOUT) */}
       <section className="py-20 bg-zinc-50/70">
+        <div className="shell">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left Column: Visual Flyer Card without cropping */}
+            <div className="lg:col-span-5 order-2 lg:order-1">
+              <div className="rounded-3xl overflow-hidden border border-zinc-200 bg-white p-4 shadow-xl space-y-4">
+                <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-navy-950">
+                  <Image
+                    src="/images/work-1.jpeg"
+                    alt="م. محمد علي حسن - صيانة الأجهزة المنزلية"
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+                <div className="p-3 bg-zinc-50 rounded-xl border border-zinc-200 text-center">
+                  <div className="text-sm font-extrabold text-navy-950">
+                    {site.engineer.name}
+                  </div>
+                  <div className="text-xs text-brand-600 font-bold">
+                    {site.engineer.title} بالزقازيق والشرقية
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Values and Guarantees */}
+            <div className="lg:col-span-7 space-y-6 text-right order-1 lg:order-2">
+              <span className="eyebrow">
+                <AwardIcon className="h-4 w-4" />
+                لماذا يفضلنا أهالي الشرقية؟
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-navy-950 leading-tight">
+                التزام هندسي، تسعير معلن، وضمان رسمي يحمي حقوقك
+              </h2>
+              <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                وداعاً لمفاجآت الأسعار بعد العمل وتكرار نفس الأعطال. نحن نعمل بأسلوب منظم يضمن لك راحة البال من أول زيارة.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div className="p-5 rounded-2xl bg-white border border-zinc-200/90 shadow-xs space-y-2">
+                  <div className="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold text-sm">
+                    01
+                  </div>
+                  <h4 className="font-extrabold text-base text-navy-950">ضمان كتابي معتمد</h4>
+                  <p className="text-xs text-zinc-600 leading-relaxed">
+                    تسليم إيصال وضمان رسمي على كافة الإصلاحات وقطع الغيار المستخدمة.
+                  </p>
+                </div>
+
+                <div className="p-5 rounded-2xl bg-white border border-zinc-200/90 shadow-xs space-y-2">
+                  <div className="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold text-sm">
+                    02
+                  </div>
+                  <h4 className="font-extrabold text-base text-navy-950">تسعير مسبق بشفافية</h4>
+                  <p className="text-xs text-zinc-600 leading-relaxed">
+                    فحص العطل وعرض التكلفة بدقة قبل البدء، دون أي مبالغ مفاجئة.
+                  </p>
+                </div>
+
+                <div className="p-5 rounded-2xl bg-white border border-zinc-200/90 shadow-xs space-y-2">
+                  <div className="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold text-sm">
+                    03
+                  </div>
+                  <h4 className="font-extrabold text-base text-navy-950">إصلاح منزلي سريع</h4>
+                  <p className="text-xs text-zinc-600 leading-relaxed">
+                    إصلاح معظم الأعطال داخل المنزل فورياً دون الحاجة لنقل الجهاز.
+                  </p>
+                </div>
+
+                <div className="p-5 rounded-2xl bg-white border border-zinc-200/90 shadow-xs space-y-2">
+                  <div className="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold text-sm">
+                    04
+                  </div>
+                  <h4 className="font-extrabold text-base text-navy-950">سرعة استجابة 24/7</h4>
+                  <p className="text-xs text-zinc-600 leading-relaxed">
+                    جاهزية تامة للأعطال الطارئة في الزقازيق وكافة مراكز محافظة الشرقية.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. TESTIMONIALS */}
+      <section className="py-20 bg-white">
         <div className="shell">
           <div className="text-center max-w-2xl mx-auto space-y-3 mb-14">
             <span className="eyebrow">
               <StarFilledIcon className="h-4 w-4 text-amber-500" />
               آراء عملائنا
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-navy-950">
-              ماذا يقول عملاؤنا في محافظة الشرقية؟
+            <h2 className="text-2xl sm:text-3xl font-black text-navy-950">
+              ثقة أهالي الزقازيق ومحافظة الشرقية
             </h2>
             <p className="text-sm text-zinc-600">
-              ثقة عملائنا هي رأس مالنا الحقيقي. نفخر بخدمة آلاف العائلات والشركات.
+              تجارب حقيقية لعملاء اعتمدوا على خدماتنا في صيانة الأجهزة والمنشآت.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {testimonials.map((t, idx) => (
-              <div key={idx} className="card p-6 flex flex-col justify-between space-y-4 bg-white">
+              <div key={idx} className="rounded-3xl border border-zinc-200 p-6 flex flex-col justify-between space-y-4 bg-zinc-50/50 hover:bg-white hover:shadow-lg transition-all">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex text-amber-400 gap-1">
@@ -561,12 +545,12 @@ export default function HomePage() {
                     </div>
                     <QuoteIcon className="h-6 w-6 text-zinc-300" />
                   </div>
-                  <p className="text-sm text-zinc-600 leading-relaxed italic">
+                  <p className="text-sm text-zinc-700 leading-relaxed">
                     "{t.text}"
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-zinc-100 flex items-center justify-between text-xs">
+                <div className="pt-4 border-t border-zinc-200/80 flex items-center justify-between text-xs">
                   <div>
                     <div className="font-extrabold text-navy-950">{t.name}</div>
                     <div className="text-zinc-500">{t.location}</div>
@@ -581,8 +565,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. LATEST TIPS & BLOG */}
-      <section className="py-20 bg-white">
+      {/* 6. BLOG / MAINTENANCE TIPS */}
+      <section className="py-20 bg-zinc-50/60">
         <div className="shell">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div className="space-y-2">
@@ -590,8 +574,8 @@ export default function HomePage() {
                 <SparklesIcon className="h-4 w-4" />
                 مدونة الصيانة المنزلية
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-navy-950">
-                نصائح وإرشادات للحفاظ على منزلك
+              <h2 className="text-2xl sm:text-3xl font-black text-navy-950">
+                نصائح وإرشادات هندسية للمنزل
               </h2>
             </div>
             <Link
@@ -607,11 +591,11 @@ export default function HomePage() {
             {latestPosts.map((post) => (
               <article
                 key={post.slug}
-                className="card overflow-hidden flex flex-col justify-between hover:shadow-lg transition-shadow group"
+                className="rounded-3xl border border-zinc-200 bg-white overflow-hidden flex flex-col justify-between hover:shadow-lg transition-shadow group p-6 space-y-4"
               >
-                <div className="p-6 space-y-3">
+                <div className="space-y-3">
                   <div className="flex items-center justify-between text-xs text-zinc-500">
-                    <span className="px-2.5 py-0.5 rounded-full bg-navy-50 text-navy-800 font-bold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 font-bold">
                       {post.category}
                     </span>
                     <span>{post.readingMinutes} دقائق قراءة</span>
@@ -626,7 +610,7 @@ export default function HomePage() {
                   </p>
                 </div>
 
-                <div className="p-6 pt-0">
+                <div className="pt-4 border-t border-zinc-100 flex items-center justify-between">
                   <Link
                     href={`/blog/${post.slug}`}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 group-hover:underline"
@@ -641,8 +625,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. FAQ PREVIEW */}
-      <section className="py-20 bg-zinc-50/70" id="faq">
+      {/* 7. FAQ PREVIEW */}
+      <section className="py-20 bg-white" id="faq">
         <div className="shell">
           <div className="max-w-3xl mx-auto space-y-8">
             <div className="text-center space-y-3">
@@ -650,19 +634,19 @@ export default function HomePage() {
                 <SparklesIcon className="h-4 w-4" />
                 إجابات سريعة
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-navy-950">
-                الأسئلة الأكثر شيوعاً
+              <h2 className="text-2xl sm:text-3xl font-black text-navy-950">
+                الأسئلة الأكثر تكراراً
               </h2>
               <p className="text-sm text-zinc-600">
-                تعرف على سياسات العمل والضمان والأسعار وتغطية خدماتنا بالشرقية.
+                تعرف على سياسات الضمان، مواعيد العمل، وطريقة التسعير المعتمدة.
               </p>
             </div>
 
             <FaqAccordion faqs={homeFaqs} />
 
-            <div className="text-center pt-4">
+            <div className="text-center pt-2">
               <Link href="/faq" className="btn btn-outline-dark text-xs font-bold">
-                <span>المزيد من الأسئلة والأجوبة التفصيلية</span>
+                <span>عرض جميع الأسئلة والأجوبة</span>
                 <ArrowLeftIcon className="h-4 w-4" />
               </Link>
             </div>
@@ -670,61 +654,48 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. BOOKING & CONTACT FORM SECTION */}
-      <section className="py-20 bg-white" id="book">
+      {/* 8. BOOKING & CONTACT SECTION */}
+      <section className="py-20 bg-zinc-50/70 border-t border-zinc-200" id="book">
         <div className="shell">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-6">
               <span className="eyebrow">
                 <PhoneIcon className="h-4 w-4" />
-                تواصل سريع
+                حجز موعد كشف
               </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-950 leading-tight">
-                جاهزون لخدمتك في أي وقت بالزقازيق والشرقية
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-navy-950 leading-tight">
+                جاهزون لخدمتك فوراً بالزقازيق والشرقية
               </h2>
               <p className="text-sm text-zinc-600 leading-relaxed">
-                سواء كان لديك عطل طارئ يحتاج تدخلاً عاجلاً، أو ترغب في حجز زيارة صيانة دورية
-                لمنزلك أو شركتك، يمكنك الاتصال بنا مباشرة أو إرسال طلب عبر النموذج.
+                املأ نموذج الحجز أو اتصل مباشرة بخطوط الخدمة السريعة لنصلك في نفس اليوم.
               </p>
 
-              <div className="card p-6 bg-navy-950 text-white space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0">
-                    <PhoneIcon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs text-zinc-400">خط الطوارئ والاستفسارات المباشر:</div>
-                    <a
-                      href={`tel:${site.phoneHref}`}
-                      className="text-lg font-black text-white hover:text-brand-400 transition"
-                      dir="ltr"
-                    >
-                      {displayPhone}
-                    </a>
-                  </div>
+              <div className="rounded-3xl p-6 bg-navy-950 text-white space-y-4 shadow-xl">
+                <div className="space-y-1">
+                  <div className="text-xs text-zinc-400 font-bold">الخط المباشر والواتساب:</div>
+                  <a
+                    href={`tel:${site.phoneHref}`}
+                    className="text-xl font-black text-white hover:text-brand-400 transition block"
+                    dir="ltr"
+                  >
+                    {displayPhone}
+                  </a>
                 </div>
 
-                <div className="flex items-center gap-3 pt-2 border-t border-navy-800">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
-                    <WhatsAppIcon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs text-zinc-400">واتساب خدمة العملاء:</div>
-                    <a
-                      href={`https://wa.me/${site.whatsapp}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-base font-bold text-white hover:text-emerald-400 transition"
-                      dir="ltr"
-                    >
-                      {displayPhone}
-                    </a>
-                  </div>
+                <div className="space-y-1 pt-3 border-t border-navy-800">
+                  <div className="text-xs text-zinc-400 font-bold">الخط البديل للحجز:</div>
+                  <a
+                    href={`tel:${site.phone2Href}`}
+                    className="text-lg font-black text-white hover:text-brand-400 transition block"
+                    dir="ltr"
+                  >
+                    {displayPhone2}
+                  </a>
                 </div>
 
-                <div className="flex items-center gap-2 pt-2 border-t border-navy-800 text-xs text-zinc-400">
+                <div className="flex items-center gap-2 pt-3 border-t border-navy-800 text-xs text-zinc-400">
                   <MapPinIcon className="h-4 w-4 text-brand-400 shrink-0" />
-                  <span>الزقازيق – محافظة الشرقية – خدمة متنقلة لكافة المراكز</span>
+                  <span>الزقازيق ومراكز محافظة الشرقية والقرى المجاورة</span>
                 </div>
               </div>
             </div>
