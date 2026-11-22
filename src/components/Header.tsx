@@ -87,25 +87,25 @@ export default function Header() {
   return (
     <>
       {/* ── Utility bar (desktop) ─────────────────────────────── */}
-      <div className="hidden bg-navy-900 text-white lg:block">
+      <div className="hidden bg-[#0a0c10] text-zinc-300 border-b border-zinc-800/80 lg:block">
         <div className="shell flex h-11 items-center justify-between gap-6 text-[13px]">
           <div className="flex items-center gap-6">
             <a
               href={telUrl}
-              className="flex items-center gap-2 transition-colors hover:text-brand-300"
+              className="flex items-center gap-2 transition-colors hover:text-amber-300 font-semibold"
             >
-              <PhoneIcon className="h-4 w-4 text-brand-400" />
+              <PhoneIcon className="h-4 w-4 text-amber-400" />
               <span dir="ltr">{displayPhone}</span>
             </a>
             <a
               href={`mailto:${site.email}`}
-              className="flex items-center gap-2 transition-colors hover:text-brand-300"
+              className="flex items-center gap-2 transition-colors hover:text-amber-300"
             >
-              <MailIcon className="h-4 w-4 text-brand-400" />
+              <MailIcon className="h-4 w-4 text-amber-400" />
               {site.email}
             </a>
-            <span className="flex items-center gap-2 text-navy-300">
-              <MapPinIcon className="h-4 w-4 text-brand-400" />
+            <span className="flex items-center gap-2 text-zinc-400">
+              <MapPinIcon className="h-4 w-4 text-amber-400" />
               {site.address.display}
             </span>
           </div>

@@ -34,29 +34,31 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. BESPOKE MODERN HERO SECTION WITH VIBRANT MAINTENANCE GLOW */}
-      <section className="relative overflow-hidden maintenance-hero-bg text-white pt-14 pb-20 lg:pt-20 lg:pb-28 border-b border-navy-800">
-        {/* Glowing electric ambient aura */}
-        <div className="absolute top-1/4 -right-24 w-96 h-96 rounded-full bg-brand-500/25 blur-3xl pointer-events-none animate-electric-1" />
-        <div className="absolute bottom-10 -left-20 w-96 h-96 rounded-full bg-sky-500/20 blur-3xl pointer-events-none animate-electric-2" />
+      {/* 1. BESPOKE MODERN HERO SECTION WITH CONCEALED AMBIENT LIGHTING */}
+      <section className="relative overflow-hidden hero-industrial-charcoal text-white pt-14 pb-20 lg:pt-20 lg:pb-28 border-b border-zinc-800/80">
+        {/* Concealed indirect ambient backlighting */}
+        <div className="absolute top-1/4 -right-20 w-[500px] h-[500px] rounded-full bg-amber-500/8 blur-[140px] pointer-events-none ambient-light-concealed-1" />
+        <div className="absolute bottom-10 -left-20 w-[500px] h-[500px] rounded-full bg-slate-400/6 blur-[140px] pointer-events-none ambient-light-concealed-2" />
+        {/* Concealed hairline top border glow */}
+        <div className="absolute top-0 left-0 right-0 h-px hairline-concealed-glow pointer-events-none" />
 
         <div className="shell relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Right Column: Hero Typography & Actions */}
             <div className="lg:col-span-7 space-y-6 text-right">
               {/* Live Status Pill with electric pulse */}
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-brand-500/15 border border-brand-500/40 text-brand-300 text-xs font-bold shadow-sm backdrop-blur-md">
+              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold shadow-sm backdrop-blur-md">
                 <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-500"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
                 </span>
                 <span>فريق الصيانة متاح الآن في الزقازيق ومراكز الشرقية</span>
               </div>
 
-              {/* Headline with glowing electric shimmer */}
+              {/* Headline with metallic warm amber gradient */}
               <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[54px] font-black leading-[1.2] text-white tracking-tight">
                 حلول هندسية متكاملة <br />
-                <span className="shimmer-text">
+                <span className="bg-gradient-to-l from-amber-400 via-orange-400 to-amber-200 bg-clip-text text-transparent font-black">
                   لصيانة الأجهزة والمنازل
                 </span>{" "}
                 بضمان معتمد
@@ -102,35 +104,35 @@ export default function HomePage() {
               {/* Quick Trust Badges */}
               <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs font-bold text-zinc-300">
                 <div className="flex items-center gap-2">
-                  <ShieldCheckIcon className="h-4.5 w-4.5 text-brand-400 shrink-0" />
+                  <ShieldCheckIcon className="h-4.5 w-4.5 text-amber-400 shrink-0" />
                   <span>ضمان كتابي على كل إصلاح</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <ClockIcon className="h-4.5 w-4.5 text-brand-400 shrink-0" />
+                  <ClockIcon className="h-4.5 w-4.5 text-amber-400 shrink-0" />
                   <span>خدمة طوارئ 24 ساعة</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <MapPinIcon className="h-4.5 w-4.5 text-brand-400 shrink-0" />
+                  <MapPinIcon className="h-4.5 w-4.5 text-amber-400 shrink-0" />
                   <span>تغطية مراكز وقرى الشرقية</span>
                 </div>
               </div>
             </div>
 
-            {/* Left Column: Custom Bento Spotlight Card with glowing outline */}
+            {/* Left Column: Bento Spotlight Card with concealed backlighting */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-3xl p-6 bg-navy-900/90 text-white shadow-2xl border border-brand-500/30 glow-box space-y-5 backdrop-blur-md">
+              <div className="relative rounded-3xl p-6 card-concealed-light text-white space-y-5">
                 {/* Engineer badge header */}
-                <div className="flex items-center justify-between pb-4 border-b border-navy-800">
+                <div className="flex items-center justify-between pb-4 border-b border-zinc-800/80">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-600 to-amber-400 text-white flex items-center justify-center font-black text-xl shadow-lg">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center font-black text-xl shadow-lg">
                       م
                     </div>
                     <div>
                       <h3 className="font-black text-base text-white">{site.engineer.name}</h3>
-                      <p className="text-xs font-bold text-brand-400">{site.engineer.title}</p>
+                      <p className="text-xs font-bold text-amber-400">{site.engineer.title}</p>
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-brand-500/20 text-brand-300 text-[11px] font-bold border border-brand-500/30">
+                  <span className="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-bold border border-amber-500/30">
                     معتمد بالشرقية
                   </span>
                 </div>
@@ -141,27 +143,27 @@ export default function HomePage() {
                     التخصصات والأجهزة المشمولة:
                   </span>
                   <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div className="p-2.5 rounded-xl bg-navy-950/80 border border-navy-800 flex items-center gap-2">
-                      <CheckIcon className="h-3.5 w-3.5 text-brand-400 shrink-0" />
+                    <div className="p-2.5 rounded-xl bg-zinc-900/80 border border-zinc-800/80 flex items-center gap-2">
+                      <CheckIcon className="h-3.5 w-3.5 text-amber-400 shrink-0" />
                       <span>الغسالات بأنواعها</span>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-navy-950/80 border border-navy-800 flex items-center gap-2">
-                      <CheckIcon className="h-3.5 w-3.5 text-brand-400 shrink-0" />
+                    <div className="p-2.5 rounded-xl bg-zinc-900/80 border border-zinc-800/80 flex items-center gap-2">
+                      <CheckIcon className="h-3.5 w-3.5 text-amber-400 shrink-0" />
                       <span>الثلاجات والديب فريزر</span>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-navy-950/80 border border-navy-800 flex items-center gap-2">
-                      <CheckIcon className="h-3.5 w-3.5 text-brand-400 shrink-0" />
+                    <div className="p-2.5 rounded-xl bg-zinc-900/80 border border-zinc-800/80 flex items-center gap-2">
+                      <CheckIcon className="h-3.5 w-3.5 text-amber-400 shrink-0" />
                       <span>غسالات الأطباق</span>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-navy-950/80 border border-navy-800 flex items-center gap-2">
-                      <CheckIcon className="h-3.5 w-3.5 text-brand-400 shrink-0" />
+                    <div className="p-2.5 rounded-xl bg-zinc-900/80 border border-zinc-800/80 flex items-center gap-2">
+                      <CheckIcon className="h-3.5 w-3.5 text-amber-400 shrink-0" />
                       <span>المجففات والأفران</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Direct Hotlines Card */}
-                <div className="p-4 rounded-2xl bg-navy-950 border border-navy-800 space-y-3">
+                <div className="p-4 rounded-2xl bg-zinc-900/90 border border-zinc-800/90 space-y-3">
                   <div className="text-xs font-bold text-zinc-400 flex items-center justify-between">
                     <span>خطوط الحجز والاستفسار:</span>
                     <span className="text-emerald-400 text-[11px] font-bold">جاهز لاستقبال الطلبات</span>
@@ -177,10 +179,10 @@ export default function HomePage() {
                     </a>
                     <a
                       href={`tel:${site.phone2Href}`}
-                      className="flex-1 py-2.5 px-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-extrabold text-xs text-center flex items-center justify-center gap-1.5 border border-navy-700 transition"
+                      className="flex-1 py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-extrabold text-xs text-center flex items-center justify-center gap-1.5 border border-zinc-700 transition"
                       dir="ltr"
                     >
-                      <PhoneIcon className="h-3.5 w-3.5 text-brand-400" />
+                      <PhoneIcon className="h-3.5 w-3.5 text-amber-400" />
                       <span>{displayPhone2}</span>
                     </a>
                   </div>
@@ -443,12 +445,14 @@ export default function HomePage() {
             {/* Left Column: Visual Flyer Card without cropping */}
             <div className="lg:col-span-5 order-2 lg:order-1">
               <div className="rounded-3xl overflow-hidden border border-zinc-200 bg-white p-4 shadow-xl space-y-4">
-                <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-navy-950">
+                <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-zinc-950 border border-zinc-800">
                   <Image
                     src="/images/work-1.jpeg"
                     alt="م. محمد علي حسن - صيانة الأجهزة المنزلية"
                     fill
                     className="object-contain"
+                    sizes="(max-width: 768px) 100vw, 450px"
+                    priority
                   />
                 </div>
                 <div className="p-3 bg-zinc-50 rounded-xl border border-zinc-200 text-center">

@@ -31,63 +31,61 @@
   --shadow-glow: 0 0 50px -10px rgb(249 115 22 / 0.35), 0 0 30px -5px rgb(14 165 233 / 0.25);
 }
 
-@keyframes electric-glow {
+/* ==========================================================================
+   Concealed Ambient Lighting & Modern Industrial Backgrounds
+   ========================================================================== */
+@keyframes ambient-glow-soft {
   0%, 100% {
-    opacity: 0.6;
-    transform: scale(1) translate(0, 0);
+    opacity: 0.05;
+    transform: scale(1);
   }
   50% {
-    opacity: 0.95;
-    transform: scale(1.12) translate(-10px, 15px);
+    opacity: 0.09;
+    transform: scale(1.05);
   }
 }
 
-@keyframes spark-shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+.ambient-light-concealed-1 {
+  animation: ambient-glow-soft 10s ease-in-out infinite alternate;
 }
 
-.animate-electric-1 {
-  animation: electric-glow 7s ease-in-out infinite alternate;
+.ambient-light-concealed-2 {
+  animation: ambient-glow-soft 12s ease-in-out infinite alternate-reverse;
 }
 
-.animate-electric-2 {
-  animation: electric-glow 9s ease-in-out infinite alternate-reverse;
+/* New Distinct Background: Deep Industrial Titanium Graphite (Not Navy Blue) */
+.hero-industrial-charcoal {
+  background-color: #0d0f14;
+  background-image: 
+    radial-gradient(circle at 80% 20%, rgba(217, 119, 6, 0.07) 0%, transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(148, 163, 184, 0.05) 0%, transparent 45%),
+    linear-gradient(180deg, #0d0f14 0%, #131720 50%, #0a0c10 100%);
+  position: relative;
 }
 
-.shimmer-text {
-  background: linear-gradient(90deg, #f97316 0%, #fbbf24 35%, #38bdf8 70%, #f97316 100%);
-  background-size: 250% auto;
-  color: transparent;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: spark-shimmer 5s linear infinite;
+/* Subtle concealed cove lighting along card edges */
+.card-concealed-light {
+  background: rgba(19, 23, 32, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(20px);
+  box-shadow: 
+    0 20px 40px -15px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 0 20px rgba(245, 158, 11, 0.02);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.maintenance-hero-bg {
-  background: radial-gradient(circle at 80% 20%, rgba(249, 115, 22, 0.18) 0%, transparent 45%),
-              radial-gradient(circle at 20% 70%, rgba(14, 165, 233, 0.15) 0%, transparent 50%),
-              radial-gradient(circle at 50% 50%, rgba(7, 26, 61, 0.98) 0%, #040d21 100%);
+.card-concealed-light:hover {
+  border-color: rgba(245, 158, 11, 0.22);
+  box-shadow: 
+    0 24px 50px -12px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 25px rgba(245, 158, 11, 0.04);
 }
 
-.glow-box {
-  box-shadow: 0 0 35px -5px rgba(249, 115, 22, 0.25), 0 0 15px -3px rgba(56, 189, 248, 0.2);
-}
-
-.glow-btn {
-  box-shadow: 0 0 25px rgba(249, 115, 22, 0.45);
-  transition: all 0.25s ease;
-}
-.glow-btn:hover {
-  box-shadow: 0 0 35px rgba(249, 115, 22, 0.7);
-  transform: translateY(-2px);
+/* Concealed hairline top border glow */
+.hairline-concealed-glow {
+  background: linear-gradient(90deg, transparent 0%, rgba(245, 158, 11, 0.3) 50%, transparent 100%);
 }
 
 @layer base {
