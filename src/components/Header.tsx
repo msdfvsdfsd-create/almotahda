@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
 import { services } from "@/content/services";
-import { displayPhone, navLinks, site } from "@/content/site";
+import { displayPhone, displayPhone2, navLinks, site } from "@/content/site";
 import {
   ArrowLeftIcon,
   ChevronDownIcon,
@@ -221,13 +221,22 @@ export default function Header() {
             )}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-2">
             <a
-              href={telUrl}
-              className="btn btn-primary text-sm py-2.5 px-5 font-bold shadow-sm"
+              href={`tel:${site.phoneHref}`}
+              className="btn btn-primary text-xs py-2 px-3 font-bold shadow-xs inline-flex items-center gap-1.5"
+              dir="ltr"
             >
-              <PhoneIcon className="h-4 w-4" />
-              <span>اتصل بنا: {displayPhone}</span>
+              <PhoneIcon className="h-3.5 w-3.5" />
+              <span>{displayPhone}</span>
+            </a>
+            <a
+              href={`tel:${site.phone2Href}`}
+              className="btn btn-outline-dark text-xs py-2 px-3 font-bold shadow-xs inline-flex items-center gap-1.5"
+              dir="ltr"
+            >
+              <PhoneIcon className="h-3.5 w-3.5 text-[#087F9B]" />
+              <span>{displayPhone2}</span>
             </a>
           </div>
 
@@ -344,16 +353,22 @@ export default function Header() {
               )}
             </nav>
 
-            <div className="mt-auto flex flex-col gap-2.5 border-t border-zinc-200 p-4 bg-zinc-50/70">
-              <a href={telUrl} className="btn btn-primary w-full py-3 text-sm font-bold">
-                <PhoneIcon className="h-4 w-4" />
-                <span>اتصل بنا: {displayPhone}</span>
-              </a>
+            <div className="mt-auto flex flex-col gap-2 border-t border-zinc-200 p-4 bg-zinc-50/70">
+              <div className="grid grid-cols-2 gap-2">
+                <a href={`tel:${site.phoneHref}`} className="btn btn-primary py-2.5 text-xs font-bold justify-center gap-1" dir="ltr">
+                  <PhoneIcon className="h-3.5 w-3.5" />
+                  <span>{displayPhone}</span>
+                </a>
+                <a href={`tel:${site.phone2Href}`} className="btn btn-outline-dark py-2.5 text-xs font-bold justify-center gap-1" dir="ltr">
+                  <PhoneIcon className="h-3.5 w-3.5" />
+                  <span>{displayPhone2}</span>
+                </a>
+              </div>
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn bg-emerald-600 hover:bg-emerald-500 text-white w-full py-3 text-sm font-bold"
+                className="btn bg-emerald-600 hover:bg-emerald-500 text-white w-full py-2.5 text-xs font-bold justify-center"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 <span>محادثة واتساب سريعة</span>

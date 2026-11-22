@@ -9,7 +9,7 @@ import {
   ArrowLeftIcon,
 } from "./icons";
 import { services } from "@/content/services";
-import { displayPhone, site } from "@/content/site";
+import { displayPhone, displayPhone2, site } from "@/content/site";
 
 const whatsappUrl = `https://wa.me/${site.whatsapp}`;
 const telUrl = `tel:${site.phoneHref}`;
@@ -38,13 +38,21 @@ export default function Footer() {
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-[#13B8B0]">
                 <PhoneIcon className="h-4 w-4" />
               </span>
-              <a
-                href={telUrl}
-                className="font-bold text-white transition-colors hover:text-[#13B8B0]"
-                dir="ltr"
-              >
-                {displayPhone}
-              </a>
+              <div className="flex flex-wrap items-center gap-2 font-bold text-white" dir="ltr">
+                <a
+                  href={`tel:${site.phoneHref}`}
+                  className="transition-colors hover:text-[#13B8B0]"
+                >
+                  {displayPhone}
+                </a>
+                <span className="text-zinc-500">/</span>
+                <a
+                  href={`tel:${site.phone2Href}`}
+                  className="transition-colors hover:text-[#13B8B0]"
+                >
+                  {displayPhone2}
+                </a>
+              </div>
             </div>
 
             <div className="flex items-center gap-3">

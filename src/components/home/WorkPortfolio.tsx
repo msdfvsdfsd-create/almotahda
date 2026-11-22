@@ -70,9 +70,42 @@ const items: PortfolioItem[] = [
     categoryLabel: "الأجهزة المنزلية",
     image: "/images/work-washer-modern.jpg",
     details: "معالجة الاهتزاز وضبط طلمبة الطرد واختبار برامج العصر والشطف.",
-    tag: "صيانة غسالات",
+    tag: "غسالات أوتوماتيك",
     standard: "معايرة المساعدين ومضخة الصرف",
     feature: "معالجة الاهتزاز والطرد",
+  },
+  {
+    id: "app-top-load",
+    title: "صيانة جيربوكس ومساعدين غسالة فوق أوتوماتيك",
+    category: "appliances",
+    categoryLabel: "الأجهزة المنزلية",
+    image: "/images/work-washer-modern.jpg",
+    details: "ضبط اتزان الحلة وتغيير كلتش العصر ومروحة التقليب واختبار برامج الغسيل.",
+    tag: "غسالات فوق أوتوماتيك",
+    standard: "معايرة الجيربوكس ومروحة التقليب",
+    feature: "اتزان ودوران متين",
+  },
+  {
+    id: "app-dishwasher",
+    title: "صيانة دورة التسخين والرشاشات لغسالة أطباق",
+    category: "appliances",
+    categoryLabel: "الأجهزة المنزلية",
+    image: "/images/work-washer-modern.jpg",
+    details: "تسليك مسارات الرشاشات وفحص هيتر التعقيم ومضخة دفع المياه وصمام الصرف.",
+    tag: "غسالات الأطباق",
+    standard: "فحص الهيتر ومضخة الدفع",
+    feature: "تنظيف وتعقيم متكامل",
+  },
+  {
+    id: "app-dryer",
+    title: "صيانة هيتر وحساسات مجفف ملابس (دراير)",
+    category: "appliances",
+    categoryLabel: "الأجهزة المنزلية",
+    image: "/images/work-washer-modern.jpg",
+    details: "استبدال شمعات التسخين وتنظيف مسار طرد الهواء الساخن واختبار ثرموستات الأمان.",
+    tag: "المجفف (الدراير)",
+    standard: "فحص الثرموستات ومسار الهواء",
+    feature: "تجفيف حراري فعال",
   },
   {
     id: "app-3",
@@ -132,7 +165,7 @@ export function WorkPortfolio() {
                   : "bg-zinc-100 text-[#263746] hover:bg-zinc-200"
               }`}
             >
-              التبريد والتكييف (3)
+              التبريد والتكييف ({items.filter((i) => i.category === "ac").length})
             </button>
             <button
               type="button"
@@ -143,7 +176,7 @@ export function WorkPortfolio() {
                   : "bg-zinc-100 text-[#263746] hover:bg-zinc-200"
               }`}
             >
-              الأجهزة المنزلية (3)
+              الأجهزة المنزلية ({items.filter((i) => i.category === "appliances").length})
             </button>
           </div>
         </div>

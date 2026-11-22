@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { CheckIcon, SendIcon, WhatsAppIcon, PhoneIcon } from "./icons";
 import { services } from "@/content/services";
-import { site, displayPhone } from "@/content/site";
+import { site, displayPhone, displayPhone2 } from "@/content/site";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -103,7 +103,7 @@ export default function ContactForm({
           تم فتح محادثة واتساب الرسمية لنقل بيانات طلبك مباشرة إلى <strong>م. محمد علي</strong>. إذا لم تفتح المحادثة تلقائياً، اضغط على الزر أدناه لإرسال الطلب فوراً.
         </p>
 
-        {/* WhatsApp Direct Link */}
+        {/* Action Links */}
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
             href={waUrl}
@@ -115,13 +115,24 @@ export default function ContactForm({
             <span>إرسال الطلب لم. محمد علي عبر واتساب</span>
           </a>
 
-          <a
-            href={`tel:${site.phoneHref}`}
-            className="btn btn-primary text-sm py-3 px-6 font-bold inline-flex items-center gap-2"
-          >
-            <PhoneIcon className="h-4 w-4" />
-            <span>اتصال هاتفي مباشر</span>
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href={`tel:${site.phoneHref}`}
+              className="btn btn-primary text-xs sm:text-sm py-2.5 px-3.5 font-bold inline-flex items-center gap-1.5"
+              dir="ltr"
+            >
+              <PhoneIcon className="h-4 w-4" />
+              <span>{displayPhone}</span>
+            </a>
+            <a
+              href={`tel:${site.phone2Href}`}
+              className="btn btn-outline-dark text-xs sm:text-sm py-2.5 px-3.5 font-bold inline-flex items-center gap-1.5"
+              dir="ltr"
+            >
+              <PhoneIcon className="h-4 w-4 text-[#087F9B]" />
+              <span>{displayPhone2}</span>
+            </a>
+          </div>
         </div>
 
         <button

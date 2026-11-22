@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { site, displayPhone } from "@/content/site";
+import { site, displayPhone, displayPhone2 } from "@/content/site";
 import {
   WrenchIcon,
   PhoneIcon,
@@ -60,6 +60,30 @@ const commonIssues: Issue[] = [
     cause: "تلف رولمان بلي الحلة الداخلية، تآكل المساعدين، أو عدم اتزان أرجل التثبيت.",
     solution: "تغيير مساعدين الحلة التالفين وضبط اتزان القواعد باحترافية لحماية هيكل الغسالة.",
     timeframe: "فحص ميكانيكي ومعاينة",
+  },
+  {
+    id: "washer-top-load",
+    category: "غسالات فوق أوتوماتيك",
+    label: "الغسالة الفوق أوتوماتيك لا تدور أو تصدر صوت احتكاك بالتروس",
+    cause: "تآكل تروس الجيربوكس، انقطاع أو ارتخاء سير الموتور، أو تلف كلتش العصر ومروحة التقليب.",
+    solution: "فحص وضبط الجيربوكس واستبداله بقطعة أصلية معتمدة، وضبط شد السير واختبار التقليب المتوازن.",
+    timeframe: "فحص ميكانيكي بالمنزل",
+  },
+  {
+    id: "dishwasher-wash",
+    category: "غسالات أطباق",
+    label: "غسالة الأطباق تترك رواسب ولا تسخن المياه أو لا تطرد",
+    cause: "انسداد ثقوب رشاشات المياه، تلف هيتر التسخين والتعقيم، أو انسداد فلتر وطلمبة سحب المياه.",
+    solution: "تسليك مجاري الرشاشات، قياس كفاءة الهيتر الحراري واستبداله، واختبار ضغط دورة الغسيل.",
+    timeframe: "معاينة واختبار دورة التشغيل",
+  },
+  {
+    id: "dryer-heat",
+    category: "المجفف (الدراير)",
+    label: "المجفف يدور ولكن الملابس تخرج رطبة دون تسخين كافٍ",
+    cause: "احتراق ملف هيتر التجفيف، انسداد فلتر وبر الأقمشة، أو تعطل حساسات الحرارة والرطوبة.",
+    solution: "تنظيف مجرى التهوية، قياس مقاومة الهيتر وتركيب بديل مطابق، وضبط ثرموستات الفصل الآمن.",
+    timeframe: "فحص حراري واختبار تجفيف",
   },
   {
     id: "oven-flame",
@@ -178,21 +202,30 @@ export function InteractiveTroubleshooter() {
             <p className="text-[11px]">معاينة وتحديد دقيق للتكلفة قبل بدء الإصلاح.</p>
           </div>
 
-          <div className="flex items-center gap-2.5 w-full sm:w-auto">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <button
               type="button"
               onClick={handleWhatsAppBooking}
-              className="flex-1 sm:flex-initial btn bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm py-2.5 px-4 font-bold"
+              className="flex-1 sm:flex-initial btn bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm py-2 px-3 font-bold"
             >
               <WhatsAppIcon className="h-4 w-4" />
               <span>طلب فحص هذا العطل</span>
             </button>
             <a
               href={`tel:${site.phoneHref}`}
-              className="btn btn-primary text-xs sm:text-sm py-2.5 px-4 font-bold"
+              className="btn btn-primary text-xs py-2 px-2.5 font-bold"
+              dir="ltr"
             >
-              <PhoneIcon className="h-4 w-4" />
-              <span>اتصال: {displayPhone}</span>
+              <PhoneIcon className="h-3.5 w-3.5" />
+              <span>{displayPhone}</span>
+            </a>
+            <a
+              href={`tel:${site.phone2Href}`}
+              className="btn btn-outline-dark text-xs py-2 px-2.5 font-bold"
+              dir="ltr"
+            >
+              <PhoneIcon className="h-3.5 w-3.5 text-[#087F9B]" />
+              <span>{displayPhone2}</span>
             </a>
           </div>
         </div>

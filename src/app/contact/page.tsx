@@ -1,4 +1,4 @@
-import { site, displayPhone } from "@/content/site";
+import { site, displayPhone, displayPhone2 } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, webpageSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
@@ -67,9 +67,25 @@ export default function ContactPage() {
                     <PhoneIcon className="h-6 w-6" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-[#718096]">رقم الهاتف والاتصال المباشر</div>
+                    <div className="text-xs font-bold text-[#718096]">رقم الاتصال المباشر (1)</div>
                     <div className="text-xl font-black text-[#102B40] group-hover:text-[#087F9B] transition" dir="ltr">
                       {displayPhone}
+                    </div>
+                  </div>
+                </a>
+
+                {/* Secondary Phone */}
+                <a
+                  href={`tel:${site.phone2Href}`}
+                  className="flex items-center gap-4 p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80 hover:border-[#087F9B] transition group"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-[#102B40] text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <PhoneIcon className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-[#718096]">رقم الاتصال والمتابعة (2)</div>
+                    <div className="text-xl font-black text-[#102B40] group-hover:text-[#087F9B] transition" dir="ltr">
+                      {displayPhone2}
                     </div>
                   </div>
                 </a>

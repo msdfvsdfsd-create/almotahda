@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site, displayPhone } from "@/content/site";
+import { site, displayPhone, displayPhone2 } from "@/content/site";
 import { services } from "@/content/services";
 import { generalFaqs } from "@/content/faqs";
 import {
@@ -139,24 +139,32 @@ export default function HomePage() {
                 {/* Core Specialization Pills */}
                 <div className="space-y-2.5 text-right">
                   <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block">
-                    نطاق تخصصات الشركة:
+                    نطاق تخصصات الشركة والأجهزة:
                   </span>
                   <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 text-zinc-200">
+                    <div className="p-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 text-zinc-200">
                       <CheckIcon className="h-3.5 w-3.5 text-[#13B8B0] shrink-0" />
                       <span>تأسيس وتركيب التكييف</span>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 text-zinc-200">
+                    <div className="p-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 text-zinc-200">
                       <CheckIcon className="h-3.5 w-3.5 text-[#13B8B0] shrink-0" />
                       <span>تمديدات مواسير النحاس</span>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 text-zinc-200">
+                    <div className="p-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 text-zinc-200">
                       <CheckIcon className="h-3.5 w-3.5 text-[#13B8B0] shrink-0" />
-                      <span>فك وإصلاح التكييف</span>
+                      <span>صيانة وإصلاح التكييف</span>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 text-zinc-200">
+                    <div className="p-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 text-zinc-200">
                       <CheckIcon className="h-3.5 w-3.5 text-[#13B8B0] shrink-0" />
-                      <span>الثلاجات والغسالات والأفران</span>
+                      <span>الثلاجات والديب فريزر</span>
+                    </div>
+                    <div className="p-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 text-zinc-200">
+                      <CheckIcon className="h-3.5 w-3.5 text-[#13B8B0] shrink-0" />
+                      <span>غسالات أوتوماتيك وفوق أوتوماتيك</span>
+                    </div>
+                    <div className="p-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 text-zinc-200">
+                      <CheckIcon className="h-3.5 w-3.5 text-[#13B8B0] shrink-0" />
+                      <span>غسالات الأطباق ومجففات الملابس</span>
                     </div>
                   </div>
                 </div>
@@ -164,17 +172,25 @@ export default function HomePage() {
                 {/* Direct Connect Box */}
                 <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
                   <div className="flex items-center justify-between text-xs font-bold text-zinc-300">
-                    <span>خط الاتصال المباشر:</span>
-                    <span className="text-emerald-400 font-bold text-[11px]">متاح للتواصل</span>
+                    <span>أرقام الاتصال المباشر:</span>
+                    <span className="text-emerald-400 font-bold text-[11px]">متاح للاتصال الآن</span>
                   </div>
-                  <a
-                    href={`tel:${site.phoneHref}`}
-                    className="btn btn-turquoise w-full py-2.5 text-sm font-black justify-center gap-2"
-                    dir="ltr"
-                  >
-                    <PhoneIcon className="h-4 w-4" />
-                    <span>{displayPhone}</span>
-                  </a>
+                  <div className="grid grid-cols-2 gap-2" dir="ltr">
+                    <a
+                      href={`tel:${site.phoneHref}`}
+                      className="btn btn-turquoise w-full py-2.5 text-xs sm:text-sm font-black justify-center gap-1.5"
+                    >
+                      <PhoneIcon className="h-4 w-4" />
+                      <span>{displayPhone}</span>
+                    </a>
+                    <a
+                      href={`tel:${site.phone2Href}`}
+                      className="btn bg-white/15 hover:bg-white/25 text-white border border-white/20 w-full py-2.5 text-xs sm:text-sm font-black justify-center gap-1.5"
+                    >
+                      <PhoneIcon className="h-4 w-4 text-[#13B8B0]" />
+                      <span>{displayPhone2}</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -218,7 +234,7 @@ export default function HomePage() {
                 <h4 className="text-xs sm:text-sm font-bold text-[#102B40]">
                   صيانة الأجهزة المنزلية
                 </h4>
-                <p className="text-[11px] text-[#718096]">ثلاجات، غسالات، وأفران</p>
+                <p className="text-[11px] text-[#718096]">غسالات، أطباق، مجففات، ثلاجات</p>
               </div>
             </div>
 
@@ -537,9 +553,24 @@ export default function HomePage() {
                     <PhoneIcon className="h-5 w-5" />
                   </span>
                   <div>
-                    <span className="text-xs text-[#718096] block">الاتصال الهاتفي المباشر</span>
+                    <span className="text-xs text-[#718096] block">رقم الاتصال المباشر (1)</span>
                     <span className="text-base font-black text-[#102B40]" dir="ltr">
                       {displayPhone}
+                    </span>
+                  </div>
+                </a>
+
+                <a
+                  href={`tel:${site.phone2Href}`}
+                  className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-zinc-200 hover:border-[#087F9B] transition-all shadow-xs"
+                >
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-teal-50 text-[#087F9B]">
+                    <PhoneIcon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <span className="text-xs text-[#718096] block">رقم الاتصال والمتابعة (2)</span>
+                    <span className="text-base font-black text-[#102B40]" dir="ltr">
+                      {displayPhone2}
                     </span>
                   </div>
                 </a>

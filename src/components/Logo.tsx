@@ -3,7 +3,7 @@ import Link from "next/link";
 import { site } from "@/content/site";
 
 export function LogoMark({
-  className = "h-11 w-11",
+  className = "h-11 w-11 sm:h-12 sm:w-12",
 }: {
   className?: string;
 }) {
@@ -12,8 +12,8 @@ export function LogoMark({
       <Image
         src="/images/almotahda-symbol-clean.png"
         alt="شعار شركة المتحدة للصيانة"
-        width={48}
-        height={48}
+        width={56}
+        height={56}
         className="w-full h-full object-contain filter drop-shadow-sm"
         priority
       />

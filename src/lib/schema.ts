@@ -16,7 +16,7 @@ export const organizationSchema: JsonLd = {
   slogan: site.tagline,
   description: site.longDescription,
   url: site.url,
-  telephone: site.phoneHref,
+  telephone: [site.phoneHref, site.phone2Href],
   email: site.email,
   image: absoluteUrl("/images/almotahda-symbol-clean.png"),
   logo: {
@@ -119,7 +119,7 @@ export function serviceSchema(service: Service): JsonLd {
       "@type": "ServiceChannel",
       servicePhone: {
         "@type": "ContactPoint",
-        telephone: site.phoneHref,
+        telephone: [site.phoneHref, site.phone2Href],
         contactType: "customer service",
         areaServed: "EG",
         availableLanguage: ["ar"],
