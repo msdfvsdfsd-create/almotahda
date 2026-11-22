@@ -16,30 +16,29 @@ export function PageHeader({
   return (
     <>
       <Breadcrumbs items={crumbs} />
-      <section className="relative overflow-hidden bg-navy-900 py-12 text-white sm:py-16">
+      <section className="relative overflow-hidden bg-[#102B40] py-12 text-white sm:py-16">
         <div
-          className="absolute inset-0 bg-gradient-to-l from-navy-950 via-navy-900 to-navy-800"
-          aria-hidden
-        />
-        <div className="brand-pattern absolute inset-0 opacity-60" aria-hidden />
-        <div
-          className="absolute -top-24 end-1/4 h-64 w-64 rounded-full bg-brand-500/12 blur-3xl"
+          className="absolute inset-0 bg-gradient-to-l from-navy-950 via-[#102B40] to-navy-900"
           aria-hidden
         />
         <div
-          className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-brand-500 via-brand-400 to-brand-500"
+          className="absolute -top-24 end-1/4 h-64 w-64 rounded-full bg-[#13B8B0]/10 blur-3xl"
+          aria-hidden
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-[#13B8B0] via-[#087F9B] to-[#13B8B0]"
           aria-hidden
         />
 
-        <div className="shell relative">
-          <span className="eyebrow border-brand-500/30 bg-brand-500/10 text-brand-300">
+        <div className="shell relative text-right">
+          <span className="eyebrow border-white/20 bg-white/10 text-[#13B8B0]">
             {eyebrow}
           </span>
-          <h1 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.75rem]">
+          <h1 className="mt-4 max-w-3xl text-3xl font-black tracking-tight sm:text-4xl lg:text-[2.75rem] text-white">
             {title}
           </h1>
           {description && (
-            <p className="mt-4 max-w-2xl text-base leading-8 text-navy-100/85">
+            <p className="mt-4 max-w-2xl text-base leading-8 text-zinc-300">
               {description}
             </p>
           )}

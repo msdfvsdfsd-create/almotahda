@@ -76,9 +76,9 @@ export default async function BlogPostPage({
       <JsonLd data={schema} />
 
       {/* Header */}
-      <section className="bg-gradient-to-b from-navy-950 via-navy-900 to-navy-950 text-white py-14 md:py-20 relative">
-        <div className="shell max-w-4xl space-y-4">
-          <div className="flex items-center gap-2 text-xs text-zinc-400">
+      <section className="bg-gradient-to-b from-[#102B40] to-navy-950 text-white py-14 md:py-20 relative">
+        <div className="shell max-w-4xl space-y-4 text-right">
+          <div className="flex items-center gap-2 text-xs text-zinc-300">
             <Link href="/" className="hover:text-white transition">
               الرئيسية
             </Link>
@@ -87,15 +87,15 @@ export default async function BlogPostPage({
               المدونة
             </Link>
             <span>/</span>
-            <span className="text-brand-400 font-bold">{post.category}</span>
+            <span className="text-[#13B8B0] font-bold">{post.category}</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-400 pt-1">
-            <span className="px-3 py-1 rounded-full bg-brand-500/20 text-brand-300 font-bold border border-brand-500/30">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-300 pt-1">
+            <span className="px-3 py-1 rounded-full bg-white/10 text-[#13B8B0] font-bold border border-white/15">
               {post.category}
             </span>
             <span className="flex items-center gap-1">
-              <ClockIcon className="h-3.5 w-3.5 text-zinc-400" />
+              <ClockIcon className="h-3.5 w-3.5 text-zinc-300" />
               {post.readingMinutes} دقائق قراءة
             </span>
             <span>•</span>
@@ -123,12 +123,12 @@ export default async function BlogPostPage({
         <div className="shell max-w-4xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* Article body */}
-            <div className="lg:col-span-8 space-y-6 text-zinc-800 leading-relaxed">
+            <div className="lg:col-span-8 space-y-6 text-[#263746] leading-relaxed text-right">
               {post.blocks.map((block, idx) => {
                 switch (block.type) {
                   case "p":
                     return (
-                      <p key={idx} className="text-base leading-relaxed text-zinc-700">
+                      <p key={idx} className="text-base leading-relaxed text-[#263746]">
                         {block.text}
                       </p>
                     );
@@ -136,20 +136,20 @@ export default async function BlogPostPage({
                     return (
                       <h2
                         key={idx}
-                        className="text-xl sm:text-2xl font-extrabold text-navy-950 pt-4 border-b border-zinc-100 pb-2"
+                        className="text-xl sm:text-2xl font-black text-[#102B40] pt-4 border-b border-zinc-100 pb-2"
                       >
                         {block.text}
                       </h2>
                     );
                   case "h3":
                     return (
-                      <h3 key={idx} className="text-lg font-extrabold text-navy-950 pt-2">
+                      <h3 key={idx} className="text-lg font-black text-[#102B40] pt-2">
                         {block.text}
                       </h3>
                     );
                   case "ul":
                     return (
-                      <ul key={idx} className="space-y-2 pr-4 text-sm sm:text-base text-zinc-700 list-disc list-inside">
+                      <ul key={idx} className="space-y-2 pr-4 text-sm sm:text-base text-[#263746] list-disc list-inside">
                         {block.items.map((item, i) => (
                           <li key={i} className="leading-relaxed">
                             {item}
@@ -159,7 +159,7 @@ export default async function BlogPostPage({
                     );
                   case "ol":
                     return (
-                      <ol key={idx} className="space-y-2.5 pr-4 text-sm sm:text-base text-zinc-700 list-decimal list-inside">
+                      <ol key={idx} className="space-y-2.5 pr-4 text-sm sm:text-base text-[#263746] list-decimal list-inside">
                         {block.items.map((item, i) => (
                           <li key={i} className="leading-relaxed">
                             {item}
@@ -171,12 +171,12 @@ export default async function BlogPostPage({
                     return (
                       <div
                         key={idx}
-                        className="p-5 rounded-2xl bg-brand-50/80 border-r-4 border-brand-500 text-zinc-800 my-4 space-y-1"
+                        className="p-5 rounded-2xl bg-teal-50/80 border-r-4 border-[#087F9B] text-[#263746] my-4 space-y-1"
                       >
-                        <div className="font-extrabold text-sm text-brand-700">
+                        <div className="font-black text-sm text-[#087F9B]">
                           {block.title}
                         </div>
-                        <div className="text-sm text-zinc-700 leading-relaxed">
+                        <div className="text-sm text-[#263746] leading-relaxed">
                           {block.text}
                         </div>
                       </div>
@@ -187,65 +187,64 @@ export default async function BlogPostPage({
               })}
 
               {/* In-article CTA */}
-              <div className="card p-6 bg-navy-50 border-navy-100 mt-10 space-y-4">
-                <div className="flex items-center gap-2 text-brand-600 font-extrabold text-sm">
+              <div className="card-corporate p-6 sm:p-7 bg-[#F3F5F4] border-zinc-200 mt-10 space-y-4 text-right">
+                <div className="flex items-center gap-2 text-[#087F9B] font-black text-base">
                   <ShieldCheckIcon className="h-5 w-5" />
                   <span>تحتاج فني صيانة متخصص لحل هذه المشكلة؟</span>
                 </div>
-                <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
-                  فريق شركة المتحدة للصيانة والخدمات الفنية بالزقازيق والشرقية متاح لخدمتك فوراً
-                  بضمان كتابي معتمد.
+                <p className="text-xs sm:text-sm text-[#718096] leading-relaxed">
+                  فريق شركة المتحدة للصيانة للتبريد والتكييف وصيانة الأجهزة المنزلية بالزقازيق والشرقية تحت إدارة م. محمد علي متاح لخدمتك فوراً.
                 </p>
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-3 pt-1">
                   <a
                     href={`tel:${site.phoneHref}`}
-                    className="btn btn-primary text-xs font-bold py-2.5 px-4"
+                    className="btn btn-primary text-xs font-bold py-2.5 px-5"
                   >
                     <PhoneIcon className="h-4 w-4" />
                     <span>اتصل: {displayPhone}</span>
                   </a>
                   <a
                     href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-                      `السلام عليكم، قرأت مقال "${post.title}" وأرغب باستشارة فنية.`
+                      `السلام عليكم م. محمد علي، قرأت مقال "${post.title}" وأرغب باستشارة فنية.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-4 inline-flex items-center gap-1.5"
+                    className="btn bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-5 inline-flex items-center gap-1.5"
                   >
                     <WhatsAppIcon className="h-4 w-4" />
-                    <span>استفسار واتساب</span>
+                    <span>استفسار واتساب مباشر</span>
                   </a>
                 </div>
               </div>
             </div>
 
             {/* Sidebar */}
-            <div className="lg:col-span-4 space-y-6">
+            <div className="lg:col-span-4 space-y-6 text-right">
               {/* Related Service Card */}
               {relatedService && (
-                <div className="card p-6 bg-navy-950 text-white space-y-3">
-                  <span className="text-[11px] font-bold text-brand-400">
+                <div className="card-corporate p-6 bg-[#102B40] text-white space-y-3">
+                  <span className="text-[11px] font-bold text-[#13B8B0]">
                     الخدمة الفنية المرتبطة بالمقال
                   </span>
-                  <h3 className="text-lg font-extrabold text-white">
+                  <h3 className="text-lg font-black text-white">
                     {relatedService.title}
                   </h3>
-                  <p className="text-xs text-zinc-400 leading-relaxed">
+                  <p className="text-xs text-zinc-300 leading-relaxed">
                     {relatedService.summary}
                   </p>
                   <Link
                     href={`/services/${relatedService.slug}`}
-                    className="btn btn-primary w-full text-xs font-bold py-2.5 text-center mt-2"
+                    className="btn btn-turquoise w-full text-xs font-bold py-2.5 text-center mt-2 justify-center"
                   >
-                    <span>تفاصيل الخدمة والأسعار</span>
+                    <span>تفاصيل الخدمة والخطوات</span>
                   </Link>
                 </div>
               )}
 
               {/* More posts */}
-              <div className="card p-6 space-y-4">
-                <h4 className="font-extrabold text-sm text-navy-950 pb-2 border-b border-zinc-100">
-                  مقالات أخرى قد تهمك:
+              <div className="card-corporate p-6 space-y-4">
+                <h4 className="font-black text-sm text-[#102B40] pb-2 border-b border-zinc-100">
+                  إرشادات أخرى قد تهمك:
                 </h4>
                 <div className="space-y-3">
                   {morePosts.map((p) => (
@@ -254,10 +253,10 @@ export default async function BlogPostPage({
                       href={`/blog/${p.slug}`}
                       className="block group"
                     >
-                      <div className="text-[11px] text-brand-600 font-bold mb-0.5">
+                      <div className="text-[11px] text-[#087F9B] font-bold mb-0.5">
                         {p.category}
                       </div>
-                      <h5 className="text-xs sm:text-sm font-extrabold text-navy-900 group-hover:text-brand-600 transition leading-snug">
+                      <h5 className="text-xs sm:text-sm font-bold text-[#102B40] group-hover:text-[#087F9B] transition leading-snug">
                         {p.title}
                       </h5>
                     </Link>

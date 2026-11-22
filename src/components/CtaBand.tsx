@@ -9,58 +9,55 @@ export function CtaBand() {
   return (
     <section
       aria-label="اطلب خدمتك الآن"
-      className="relative overflow-hidden bg-navy-900 py-14 sm:py-16"
+      className="relative overflow-hidden bg-[#102B40] py-14 sm:py-16 text-white"
     >
-      <div className="brand-pattern absolute inset-0" aria-hidden />
-      {/* orange diagonal accent */}
       <div
-        className="absolute -end-24 -top-24 h-72 w-72 rotate-12 rounded-[4rem] bg-brand-500/15 blur-2xl"
+        className="absolute -end-24 -top-24 h-72 w-72 rotate-12 rounded-[4rem] bg-[#13B8B0]/10 blur-2xl"
         aria-hidden
       />
       <div
-        className="absolute -bottom-28 -start-16 h-72 w-72 -rotate-12 rounded-[4rem] bg-brand-500/10 blur-2xl"
+        className="absolute -bottom-28 -start-16 h-72 w-72 -rotate-12 rounded-[4rem] bg-[#087F9B]/15 blur-2xl"
         aria-hidden
       />
 
-      <div className="shell relative flex flex-col items-center gap-8 text-center lg:flex-row lg:justify-between lg:text-start">
-        <div className="max-w-2xl">
-          <span className="eyebrow border-brand-500/30 bg-brand-500/10 text-brand-300">
+      <div className="shell relative flex flex-col items-center gap-8 text-center lg:flex-row lg:justify-between lg:text-right">
+        <div className="max-w-2xl text-right">
+          <span className="eyebrow border-white/20 bg-white/10 text-[#13B8B0]">
             <SendIcon className="h-3.5 w-3.5" />
-            استجابة سريعة
+            استجابة وتنسيق سريع
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold text-white sm:text-4xl">
-            عندك عطل مستعجل؟ فريقنا جاهز للخروج إليك اليوم
+          <h2 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-black text-white">
+            تحتاج صيانة لتكييفك أو جهازك المنزلي اليوم؟
           </h2>
-          <p className="mt-3 text-base leading-8 text-navy-100/85">
-            اتصل بنا أو أرسل رسالة واتساب بوصف العطل، وسنؤكد لك موعد الوصول
-            وتقدير التكلفة قبل بدء أي عمل.
+          <p className="mt-3 text-sm sm:text-base leading-8 text-zinc-300">
+            تواصل مباشرة مع <strong className="text-white">{site.engineer.name}</strong> عبر الهاتف أو واتساب لتأكيد موعد الفحص وتحديد التكلفة قبل بدء أي عمل.
           </p>
         </div>
 
-        <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-          <a href={`tel:${site.phoneHref}`} className="btn btn-primary px-6 py-4">
-            <PhoneIcon className="h-5 w-5" />
+        <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+          <a href={`tel:${site.phoneHref}`} className="btn btn-turquoise px-6 py-3.5 font-bold">
+            <PhoneIcon className="h-4 w-4" />
             <span dir="ltr">{displayPhone}</span>
           </a>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-ghost-light px-6 py-4"
+            className="btn btn-ghost-light px-6 py-3.5 font-bold"
           >
-            <WhatsAppIcon className="h-5 w-5" />
-            واتساب مباشر
+            <WhatsAppIcon className="h-4 w-4" />
+            <span>واتساب مباشر</span>
           </a>
         </div>
       </div>
 
-      <div className="shell relative mt-10 text-center">
+      <div className="shell relative mt-8 text-center">
         <Link
           href="/services"
-          className="inline-flex items-center gap-2 text-sm font-bold text-brand-300 underline-offset-4 transition-colors hover:text-brand-400 hover:underline"
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#13B8B0] transition-colors hover:text-white"
         >
-          أو تصفّح جميع الخدمات أولًا
-          <ArrowLeftIcon className="h-4 w-4" />
+          <span>استعراض كافة خدمات وتخصصات الشركة</span>
+          <ArrowLeftIcon className="h-3.5 w-3.5" />
         </Link>
       </div>
     </section>
