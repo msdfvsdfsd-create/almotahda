@@ -28,6 +28,66 @@
   --shadow-soft: 0 18px 40px -24px rgb(7 26 61 / 0.35);
   --shadow-card: 0 10px 30px -18px rgb(7 26 61 / 0.28);
   --shadow-orange: 0 14px 30px -14px rgb(249 115 22 / 0.55);
+  --shadow-glow: 0 0 50px -10px rgb(249 115 22 / 0.35), 0 0 30px -5px rgb(14 165 233 / 0.25);
+}
+
+@keyframes electric-glow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.12) translate(-10px, 15px);
+  }
+}
+
+@keyframes spark-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-electric-1 {
+  animation: electric-glow 7s ease-in-out infinite alternate;
+}
+
+.animate-electric-2 {
+  animation: electric-glow 9s ease-in-out infinite alternate-reverse;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #f97316 0%, #fbbf24 35%, #38bdf8 70%, #f97316 100%);
+  background-size: 250% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: spark-shimmer 5s linear infinite;
+}
+
+.maintenance-hero-bg {
+  background: radial-gradient(circle at 80% 20%, rgba(249, 115, 22, 0.18) 0%, transparent 45%),
+              radial-gradient(circle at 20% 70%, rgba(14, 165, 233, 0.15) 0%, transparent 50%),
+              radial-gradient(circle at 50% 50%, rgba(7, 26, 61, 0.98) 0%, #040d21 100%);
+}
+
+.glow-box {
+  box-shadow: 0 0 35px -5px rgba(249, 115, 22, 0.25), 0 0 15px -3px rgba(56, 189, 248, 0.2);
+}
+
+.glow-btn {
+  box-shadow: 0 0 25px rgba(249, 115, 22, 0.45);
+  transition: all 0.25s ease;
+}
+.glow-btn:hover {
+  box-shadow: 0 0 35px rgba(249, 115, 22, 0.7);
+  transform: translateY(-2px);
 }
 
 @layer base {
