@@ -70,7 +70,7 @@ export const services: Service[] = [
     shortTitle: "غسالات فوق أوتوماتيك",
     tagline: "صيانة وإصلاح الجيربوكس، مروحة التقليب، ومساعدين الاتزان",
     icon: "washer",
-    image: "/images/work-washer-modern.jpg",
+    image: "/images/work-top-load-washer.jpg",
     accent: "turquoise",
     summary:
       "صيانة متخصصة للغسالات الفوق أوتوماتيك لكافة الماركات: معالجة صوت الاحتكاك والتروس، عدم دوران الحلة، مشاكل طرد وصرف المياه، والاهتزاز أثناء العصر.",
@@ -106,7 +106,7 @@ export const services: Service[] = [
     shortTitle: "غسالات الأطباق",
     tagline: "إصلاح دورة التسخين، تسليك الرشاشات، وصيانة طلمبات الدفع والطرد",
     icon: "appliances",
-    image: "/images/work-washer-modern.jpg",
+    image: "/images/work-dishwasher.jpg",
     accent: "navy",
     summary:
       "صيانة متكاملة لغسالات الأطباق (Dishwashers): علاج عدم تسخين المياه، عدم إذابة الصابون، تسريب المياه، وضعف ضغط الرشاشات.",

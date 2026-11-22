@@ -660,6 +660,64 @@ export default function HomePage() {
           <FaqAccordion faqs={homeFaqs} />
         </div>
       </section>
+
+      {/* 11. OFFICIAL COMPANY BANNER */}
+      <section className="py-16 bg-[#F3F5F4] border-t border-zinc-200">
+        <div className="shell max-w-4xl mx-auto space-y-6 text-center">
+          <div className="space-y-2">
+            <span className="eyebrow mx-auto">
+              <AwardIcon className="h-4 w-4" />
+              الاعتماد والخبرة الميدانية
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black text-[#102B40]">
+              بطاقة التعريف الرسمية لخدمات الصيانة
+            </h2>
+            <p className="text-sm text-[#718096]">
+              إشراف هندسي مباشر تحت إدارة م. محمد علي — التبريد والتكييف وصيانة كافة الأجهزة المنزلية
+            </p>
+          </div>
+
+          <div className="relative max-w-lg mx-auto rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white">
+            <Image
+              src="/images/official-flyer.jpg"
+              alt="بطاقة التعريف الرسمية - م. محمد علي المتحدة للصيانة"
+              width={700}
+              height={700}
+              className="w-full h-auto object-cover"
+            />
+          </div>
+
+          <div className="pt-2 flex flex-wrap justify-center items-center gap-3">
+            <a
+              href={`tel:${site.phoneHref}`}
+              className="btn btn-primary text-xs sm:text-sm py-2.5 px-5 font-bold inline-flex items-center gap-2"
+              dir="ltr"
+            >
+              <PhoneIcon className="h-4 w-4" />
+              <span>{displayPhone}</span>
+            </a>
+            <a
+              href={`tel:${site.phone2Href}`}
+              className="btn btn-outline-dark text-xs sm:text-sm py-2.5 px-5 font-bold inline-flex items-center gap-2"
+              dir="ltr"
+            >
+              <PhoneIcon className="h-4 w-4 text-[#087F9B]" />
+              <span>{displayPhone2}</span>
+            </a>
+            <a
+              href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+                "السلام عليكم م. محمد علي، أحتاج استفسار وحجز صيانة من موقع المتحدة."
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm py-2.5 px-5 font-bold inline-flex items-center gap-2"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              <span>تواصل واتساب</span>
+            </a>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
