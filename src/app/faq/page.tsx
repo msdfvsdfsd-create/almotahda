@@ -14,19 +14,16 @@ import {
 import { FaqAccordion } from "@/components/FaqAccordion";
 
 export const metadata = pageMetadata({
-  title: "الأسئلة الشائعة حول خدمات الصيانة والضمان | المتحدة",
+  title: "الأسئلة الشائعة حول خدمات صيانة التكييف والأجهزة المنزلية | المتحدة",
   description:
-    "إجابات على كافة الأسئلة الشائعة حول خدمات الصيانة بالزقازيق والشرقية: مناطق التغطية، الأسعار، الضمان المكتوب، وسرعة الاستجابة للأعطال الطارئة.",
+    "إجابات واضحة على الأسئلة الشائعة حول خدمات صيانة وتركيب التكييف والأجهزة المنزلية بالزقازيق والشرقية: نطاق الخدمة، إجراءات الفحص، والتنسيق المسبق.",
   path: "/faq",
 });
 
 export default function FaqPage() {
   const allFaqs: Faq[] = [
     ...generalFaqs,
-    ...(serviceFaqs.plumbing || []),
-    ...(serviceFaqs.electrical || []),
-    ...(serviceFaqs["ac-maintenance"] || []),
-    ...(serviceFaqs["appliance-repair"] || []),
+    ...Object.values(serviceFaqs).flat(),
   ];
 
   const breadcrumbs = breadcrumbSchema([{ label: "الأسئلة الشائعة", href: "/faq" }]);

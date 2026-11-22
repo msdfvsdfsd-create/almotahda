@@ -87,13 +87,13 @@ export function WorkPortfolio() {
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <span className="eyebrow">
             <WrenchIcon className="h-4 w-4" />
-            معرض الأعمال والتنفيذ
+            مجالات العمل ونماذج الأجهزة
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#102B40]">
-            نماذج واقعية من أعمال الصيانة والتجهيز
+            أنظمة وأجهزة نغطي صيانتها وتجهيزها
           </h2>
           <p className="text-sm sm:text-base text-[#718096] leading-relaxed">
-            توثيق حقيقي لمراحل التركيب والصيانة التي تنفذها الشركة، مع الالتزام التام بالمعايير الهندسية وجودة المواد.
+            نماذج توضيحية للأجهزة والأنظمة التي يتعامل معها الفريق بمهارة، مع الالتزام بالمعايير الفنية السليمة لكل جهاز.
           </p>
 
           {/* Filter Tabs */}
@@ -170,10 +170,10 @@ export function WorkPortfolio() {
                 </div>
 
                 <div className="pt-2 border-t border-zinc-100 flex items-center justify-between text-[11px] text-zinc-500 font-semibold">
-                  <span>تنفيذ هندسي مباشر</span>
-                  <span className="text-emerald-600 font-bold flex items-center gap-1">
+                  <span>معايير تشغيل معتمدة</span>
+                  <span className="text-[#087F9B] font-bold flex items-center gap-1">
                     <CheckIcon className="h-3.5 w-3.5" />
-                    تم الفحص والاعتماد
+                    فحص دقيق ومضمون
                   </span>
                 </div>
               </div>

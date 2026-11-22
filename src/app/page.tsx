@@ -457,7 +457,7 @@ export default function HomePage() {
               مساعد الصيانة التفاعلي
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102B40]">
-              شخّص عطل جهازك وتعرّف على الحل فوراً
+              شخّص عطل جهازك وتعرّف على الحلول المقترحة
             </h2>
             <p className="text-sm text-[#718096]">
               حدد المشكلة التي تواجه جهازك لنعرض لك السبب الهندسي المرجح وزمن الفحص المقترح.
@@ -519,7 +519,7 @@ export default function HomePage() {
             <div className="lg:col-span-5 space-y-6 text-right">
               <span className="eyebrow">
                 <PhoneIcon className="h-4 w-4" />
-                تواصل وحجز فوري
+                تواصل وحجز صيانة
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#102B40]">
                 احجز موعد الصيانة بكل سهولة
