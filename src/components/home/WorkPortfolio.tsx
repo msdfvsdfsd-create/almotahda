@@ -101,7 +101,7 @@ const items: PortfolioItem[] = [
     title: "صيانة هيتر وحساسات مجفف ملابس (دراير)",
     category: "appliances",
     categoryLabel: "الأجهزة المنزلية",
-    image: "/images/work-washer-modern.jpg",
+    image: "/images/work-dryer.jpg",
     details: "استبدال شمعات التسخين وتنظيف مسار طرد الهواء الساخن واختبار ثرموستات الأمان.",
     tag: "المجفف (الدراير)",
     standard: "فحص الثرموستات ومسار الهواء",
