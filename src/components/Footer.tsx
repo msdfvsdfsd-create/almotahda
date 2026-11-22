@@ -122,10 +122,10 @@ export default function Footer() {
 
           <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-right space-y-2">
             <p className="text-xs font-bold text-[#13B8B0]">
-              طلب صيانة فوري؟
+              طلب صيانة أو استشارة فنية؟
             </p>
             <p className="text-xs text-zinc-300">
-              فريقنا جاهز لتلقي طلبات التركيب والفحص بجميع مناطق الشرقية.
+              جاهزون لتلقي طلبات الفحص والتركيب بالزقازيق ومحافظة الشرقية بالتنسيق المسبق.
             </p>
             <a
               href={telUrl}

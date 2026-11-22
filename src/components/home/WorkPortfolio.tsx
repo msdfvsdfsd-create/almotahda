@@ -14,6 +14,8 @@ type PortfolioItem = {
   image: string;
   details: string;
   tag: string;
+  feature: string;
+  standard: string;
 };
 
 const items: PortfolioItem[] = [
@@ -25,6 +27,8 @@ const items: PortfolioItem[] = [
     image: "/images/work-ac-split.jpg",
     details: "تثبيت دقيق للوحدة الداخلية مع ضبط ميول الصرف والتوصيلات الكهربائية.",
     tag: "تركيب تكييف",
+    standard: "وزن ميزان المياه وعزل الصرف",
+    feature: "ضبط تبريد هادئ ومستقر",
   },
   {
     id: "ac-2",
@@ -34,6 +38,8 @@ const items: PortfolioItem[] = [
     image: "/images/work-ac-compressor.jpg",
     details: "عزل حراري مزدوج وتأمين التوصيلات النحاسية مع كبس النيتروجين المعتمد.",
     tag: "تجهيز وتمديدات",
+    standard: "كبس واختبار ضغط النيتروجين",
+    feature: "تأسيس دفن محمي ومعزول",
   },
   {
     id: "ac-3",
@@ -43,6 +49,8 @@ const items: PortfolioItem[] = [
     image: "/images/work-ac-wall.jpg",
     details: "كشف تسريب دورة الفريون وشحن الغاز المعتمد وفق مواصفات المصنع.",
     tag: "صيانة وتعبئة فريون",
+    standard: "كشف تسريب وقراءة مانيفولد",
+    feature: "معايرة دورة التبريد",
   },
   {
     id: "app-1",
@@ -52,6 +60,8 @@ const items: PortfolioItem[] = [
     image: "/images/work-refrigerator-modern.jpg",
     details: "صيانة منظومة النوفروست وتغيير السخان وحساسات إذابة الثلج التالفة.",
     tag: "صيانة ثلاجات",
+    standard: "فحص السخانات وحساس الإذابة",
+    feature: "ضبط دورة النوفروست",
   },
   {
     id: "app-2",
@@ -61,6 +71,8 @@ const items: PortfolioItem[] = [
     image: "/images/work-washer-modern.jpg",
     details: "معالجة الاهتزاز وضبط طلمبة الطرد واختبار برامج العصر والشطف.",
     tag: "صيانة غسالات",
+    standard: "معايرة المساعدين ومضخة الصرف",
+    feature: "معالجة الاهتزاز والطرد",
   },
   {
     id: "app-3",
@@ -70,6 +82,8 @@ const items: PortfolioItem[] = [
     image: "/images/work-oven.jpg",
     details: "فحص حساسات الحرارة ومحابس الغاز لضمان أمان التشغيل وكفاءة الاشتعال.",
     tag: "صيانة أفران",
+    standard: "اختبار حساس الأمان والثرموكابل",
+    feature: "تأمين تدفق واشتعال الغاز",
   },
 ];
 
@@ -169,11 +183,13 @@ export function WorkPortfolio() {
                   </p>
                 </div>
 
-                <div className="pt-2 border-t border-zinc-100 flex items-center justify-between text-[11px] text-zinc-500 font-semibold">
-                  <span>معايير تشغيل معتمدة</span>
-                  <span className="text-[#087F9B] font-bold flex items-center gap-1">
-                    <CheckIcon className="h-3.5 w-3.5" />
-                    فحص دقيق ومضمون
+                <div className="pt-2 border-t border-zinc-100 flex items-center justify-between text-[11px] font-semibold gap-2">
+                  <span className="text-zinc-500 truncate" title={item.standard}>
+                    {item.standard}
+                  </span>
+                  <span className="text-[#087F9B] font-bold flex items-center gap-1 shrink-0">
+                    <CheckIcon className="h-3.5 w-3.5 text-[#13B8B0]" />
+                    {item.feature}
                   </span>
                 </div>
               </div>

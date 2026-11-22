@@ -91,7 +91,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-[#F3F5F4] text-[#263746] font-sans selection:bg-[#087F9B] selection:text-white overflow-x-hidden">
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 pb-16 sm:pb-0">{children}</main>
         <Footer />
         <FloatingActions />
       </body>

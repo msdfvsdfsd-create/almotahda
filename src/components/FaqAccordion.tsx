@@ -24,24 +24,25 @@ export function FaqAccordion({
         return (
           <div
             key={idx}
-            className={`card transition-all duration-200 overflow-hidden ${
+            className={`rounded-2xl bg-white border transition-all duration-200 overflow-hidden ${
               isOpen
-                ? "border-brand-300 shadow-md ring-1 ring-brand-100"
-                : "hover:border-navy-200"
+                ? "border-[#087F9B] shadow-md ring-1 ring-[#087F9B]/20"
+                : "border-zinc-200/90 hover:border-zinc-300"
             }`}
           >
             <button
               type="button"
               onClick={() => toggle(idx)}
-              className="w-full flex items-center justify-between p-5 text-right font-bold text-base md:text-lg text-navy-950 gap-4"
+              className="w-full flex items-center justify-between p-5 text-right font-bold text-base md:text-lg text-[#102B40] gap-4 cursor-pointer select-none"
               aria-expanded={isOpen}
+              aria-controls={`faq-answer-${idx}`}
             >
               <span className="leading-snug">{faq.q}</span>
               <span
                 className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${
                   isOpen
-                    ? "rotate-180 bg-brand-500 text-white"
-                    : "bg-navy-50 text-navy-700"
+                    ? "rotate-180 bg-[#087F9B] text-white"
+                    : "bg-zinc-100 text-[#102B40]"
                 }`}
               >
                 <ChevronDownIcon className="h-5 w-5" />
@@ -49,7 +50,10 @@ export function FaqAccordion({
             </button>
 
             {isOpen && (
-              <div className="px-5 pb-5 pt-1 text-sm md:text-base leading-relaxed text-zinc-600 border-t border-navy-50">
+              <div
+                id={`faq-answer-${idx}`}
+                className="px-5 pb-5 pt-2 text-sm md:text-base leading-relaxed text-[#263746] border-t border-zinc-100 bg-zinc-50/50"
+              >
                 {faq.a}
               </div>
             )}

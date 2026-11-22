@@ -143,7 +143,7 @@ export function InteractiveTroubleshooter() {
           <div className="p-4 rounded-xl bg-white border border-zinc-200/80 space-y-1.5">
             <span className="text-xs font-bold text-amber-700 flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-amber-500"></span>
-              السبب الفني الأكثر احتمالاً:
+              السبب الفني الأكثر احتمالاً (تقديري):
             </span>
             <p className="text-xs text-[#263746] leading-relaxed">
               {selected.cause}
@@ -153,12 +153,20 @@ export function InteractiveTroubleshooter() {
           <div className="p-4 rounded-xl bg-white border border-zinc-200/80 space-y-1.5">
             <span className="text-xs font-bold text-[#087F9B] flex items-center gap-1.5">
               <CheckIcon className="h-4 w-4 text-[#087F9B]" />
-              إجراء الصيانة المعتمد:
+              إجراء الصيانة المقترح:
             </span>
             <p className="text-xs text-[#263746] leading-relaxed">
               {selected.solution}
             </p>
           </div>
+        </div>
+
+        {/* Advisory Disclaimer */}
+        <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 text-amber-900 text-xs">
+          <ShieldCheckIcon className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
+          <p className="leading-relaxed">
+            <strong>تنبيه فني:</strong> هذا التشخيص استرشادي ومبدئي لمساعدتك في فهم المشكلة، ويتطلب تأكيد السبب الفني النهائي والتكلفة الدقيقة إجراء فحص ميداني مباشر للجهاز بواسطة الفني المختص.
+          </p>
         </div>
 
         {/* Action strip */}

@@ -72,20 +72,15 @@ export default function ContactForm({
     setStatus("loading");
     setError("");
 
-    try {
-      // Post to local endpoint
-      await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      }).catch(() => null);
-
-      setSubmittedData({ ...values });
-      setStatus("success");
-    } catch {
-      setSubmittedData({ ...values });
-      setStatus("success");
+    const waUrl = getWhatsAppUrl(values);
+    
+    // Automatically launch WhatsApp with the complete order data
+    if (typeof window !== "undefined") {
+      window.open(waUrl, "_blank");
     }
+
+    setSubmittedData({ ...values });
+    setStatus("success");
   }
 
   const fieldClass =
@@ -102,10 +97,10 @@ export default function ContactForm({
           <CheckIcon className="h-7 w-7" />
         </span>
         <h3 className="text-xl font-black text-emerald-900">
-          تم استلام طلب الصيانة بنجاح
+          تم تجهيز تفاصيل طلب الصيانة
         </h3>
         <p className="text-sm leading-relaxed text-emerald-800 max-w-md mx-auto">
-          شكرًا لتواصلك مع <strong>المتحدة للصيانة</strong>. تم تسجيل بيانات طلبك وسيتواصل معك <strong>م. محمد علي</strong> في أقرب وقت.
+          تم فتح محادثة واتساب الرسمية لنقل بيانات طلبك مباشرة إلى <strong>م. محمد علي</strong>. إذا لم تفتح المحادثة تلقائياً، اضغط على الزر أدناه لإرسال الطلب فوراً.
         </p>
 
         {/* WhatsApp Direct Link */}
@@ -117,7 +112,7 @@ export default function ContactForm({
             className="btn bg-emerald-600 hover:bg-emerald-500 text-white text-sm py-3 px-6 font-bold shadow-sm inline-flex items-center gap-2"
           >
             <WhatsAppIcon className="h-4 w-4" />
-            <span>تأكيد الطلب عبر واتساب فوراً</span>
+            <span>إرسال الطلب لم. محمد علي عبر واتساب</span>
           </a>
 
           <a
@@ -242,14 +237,20 @@ export default function ContactForm({
         />
       </div>
 
+      {/* Transmission Notice */}
+      <div className="rounded-xl bg-teal-50/70 border border-teal-200/80 p-3 text-xs text-[#087F9B] flex items-center gap-2">
+        <WhatsAppIcon className="h-4 w-4 shrink-0 text-emerald-600" />
+        <span>عند الضغط على إرسال، سيتم فتح محادثة واتساب الرسمية مع م. محمد علي لنقل تفاصيل طلبك مباشرة وتحديد موعد الزيارة.</span>
+      </div>
+
       {/* Submit Button */}
       <button
         type="submit"
         disabled={status === "loading"}
-        className="btn btn-turquoise w-full py-3.5 text-base font-bold justify-center shadow-md disabled:opacity-60"
+        className="btn bg-emerald-600 hover:bg-emerald-500 text-white w-full py-3.5 text-base font-bold justify-center shadow-md disabled:opacity-60 flex items-center gap-2"
       >
-        <SendIcon className="h-4 w-4" />
-        <span>{status === "loading" ? "جاري الإرسال..." : "إرسال طلب الصيانة الآن"}</span>
+        <WhatsAppIcon className="h-5 w-5" />
+        <span>{status === "loading" ? "جاري تجهيز الطلب..." : "إرسال وتأكيد الطلب عبر واتساب"}</span>
       </button>
 
       <div className="flex items-center justify-between pt-1 text-[11px] text-[#718096]">
