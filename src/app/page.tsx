@@ -62,21 +62,31 @@ export default function HomePage() {
               </p>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-2.5 pt-2">
                 <a
                   href="#contact"
-                  className="btn btn-turquoise text-sm sm:text-base py-3.5 px-6 font-bold"
+                  className="btn btn-turquoise text-xs sm:text-sm py-3 px-5 font-bold"
                 >
-                  <WrenchIcon className="h-5 w-5" />
+                  <WrenchIcon className="h-4 w-4" />
                   <span>احجز خدمة الآن</span>
                 </a>
 
                 <a
                   href={`tel:${site.phoneHref}`}
-                  className="btn btn-ghost-light text-sm sm:text-base py-3.5 px-6 font-bold inline-flex items-center gap-2"
+                  className="btn btn-ghost-light text-xs sm:text-sm py-3 px-4 font-bold inline-flex items-center gap-2"
+                  dir="ltr"
                 >
-                  <PhoneIcon className="h-5 w-5 text-[#13B8B0]" />
-                  <span>اتصل بنا: {displayPhone}</span>
+                  <PhoneIcon className="h-4 w-4 text-[#13B8B0]" />
+                  <span>{displayPhone}</span>
+                </a>
+
+                <a
+                  href={`tel:${site.phone2Href}`}
+                  className="btn btn-ghost-light text-xs sm:text-sm py-3 px-4 font-bold inline-flex items-center gap-2"
+                  dir="ltr"
+                >
+                  <PhoneIcon className="h-4 w-4 text-[#E9AD55]" />
+                  <span>{displayPhone2}</span>
                 </a>
 
                 <a
@@ -85,26 +95,34 @@ export default function HomePage() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn bg-emerald-600/90 hover:bg-emerald-500 text-white text-sm sm:text-base py-3.5 px-5 font-bold inline-flex items-center gap-2"
+                  className="btn bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs sm:text-sm py-3 px-4 font-bold inline-flex items-center gap-2"
                 >
-                  <WhatsAppIcon className="h-5 w-5 text-white" />
+                  <WhatsAppIcon className="h-4 w-4 text-white" />
                   <span>واتساب مباشر</span>
                 </a>
               </div>
 
               {/* Quick Trust Strip */}
-              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs font-semibold text-zinc-300">
-                <div className="flex items-center gap-2">
+              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-y-2 gap-x-5 text-xs font-semibold text-zinc-300">
+                <div className="flex items-center gap-1.5">
                   <SnowflakeIcon className="h-4 w-4 text-[#13B8B0] shrink-0" />
-                  <span>تخصص التبريد والتكييف</span>
+                  <span>التبريد والتكييف</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <WrenchIcon className="h-4 w-4 text-[#13B8B0] shrink-0" />
-                  <span>صيانة الأجهزة المنزلية</span>
+                <div className="flex items-center gap-1.5">
+                  <CheckIcon className="h-4 w-4 text-[#13B8B0] shrink-0" />
+                  <span>غسالات فوق أوتوماتيك</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
+                  <CheckIcon className="h-4 w-4 text-[#13B8B0] shrink-0" />
+                  <span>غسالات الأطباق</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <CheckIcon className="h-4 w-4 text-[#13B8B0] shrink-0" />
+                  <span>المجفف (الدراير)</span>
+                </div>
+                <div className="flex items-center gap-1.5">
                   <MapPinIcon className="h-4 w-4 text-[#E9AD55] shrink-0" />
-                  <span>تغطية الزقازيق والشرقية</span>
+                  <span>الزقازيق والشرقية</span>
                 </div>
               </div>
             </div>

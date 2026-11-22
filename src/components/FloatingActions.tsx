@@ -22,13 +22,21 @@ export function FloatingActions() {
   return (
     <>
       {/* ── Fixed Mobile Bottom CTA Bar (High Conversion) ── */}
-      <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-zinc-200/90 py-2.5 px-4 sm:hidden flex items-center justify-between gap-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+      <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-zinc-200/90 py-2 px-3 sm:hidden flex items-center justify-between gap-2 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
         <a
           href={`tel:${site.phoneHref}`}
-          className="flex-1 btn btn-primary py-2.5 text-xs font-bold justify-center gap-1.5 shadow-sm"
+          className="flex-1 btn btn-primary py-2 px-1.5 text-xs font-bold justify-center gap-1 shadow-xs whitespace-nowrap"
         >
-          <PhoneIcon className="h-4 w-4" />
-          <span>اتصال: {displayPhone}</span>
+          <PhoneIcon className="h-3.5 w-3.5 shrink-0" />
+          <span dir="ltr">01037102101</span>
+        </a>
+
+        <a
+          href={`tel:${site.phone2Href}`}
+          className="flex-1 btn btn-outline-dark py-2 px-1.5 text-xs font-bold justify-center gap-1 shadow-xs whitespace-nowrap"
+        >
+          <PhoneIcon className="h-3.5 w-3.5 shrink-0 text-[#087F9B]" />
+          <span dir="ltr">01553133494</span>
         </a>
 
         <a
@@ -37,10 +45,10 @@ export function FloatingActions() {
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 btn bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 text-xs font-bold justify-center gap-1.5 shadow-sm"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs"
+          aria-label="تواصل عبر واتساب"
         >
           <WhatsAppIcon className="h-4 w-4" />
-          <span>واتساب فوري</span>
         </a>
       </div>
 
