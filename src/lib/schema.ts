@@ -6,24 +6,30 @@ import { absoluteUrl } from "./seo";
 
 type JsonLd = Record<string, unknown>;
 
-/** Organization / LocalBusiness — declared once in the root layout. */
+/** Organization / LocalBusiness / HomeAndConstructionBusiness */
 export const organizationSchema: JsonLd = {
   "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+  "@type": ["Organization", "LocalBusiness", "HomeAndConstructionBusiness"],
   "@id": `${site.url}/#organization`,
   name: site.name,
-  alternateName: "Al-Motahda Maintenance & Technical Services",
+  alternateName: site.nameEn,
   slogan: site.tagline,
   description: site.longDescription,
   url: site.url,
   telephone: site.phoneHref,
   email: site.email,
-  image: absoluteUrl("/images/brand-signage.png"),
+  image: absoluteUrl("/images/almotahda-symbol-clean.png"),
   logo: {
     "@type": "ImageObject",
-    url: absoluteUrl("/icon.svg"),
-    width: 512,
-    height: 512,
+    url: absoluteUrl("/images/almotahda-symbol-clean.png"),
+    width: 160,
+    height: 160,
+  },
+  founder: {
+    "@type": "Person",
+    name: site.engineer.name,
+    jobTitle: site.engineer.title,
+    image: absoluteUrl("/images/eng-mohamed-ali-circle.png"),
   },
   address: {
     "@type": "PostalAddress",
@@ -31,42 +37,24 @@ export const organizationSchema: JsonLd = {
     addressRegion: site.address.addressRegion,
     addressCountry: site.address.addressCountry,
   },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 30.5877,
-    longitude: 31.502,
-  },
   priceRange: site.priceRange,
   areaServed: [
     { "@type": "City", name: "الزقازيق" },
     { "@type": "AdministrativeArea", name: "محافظة الشرقية" },
   ],
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: [
-      "Saturday",
-      "Sunday",
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-    ],
-    opens: "00:00",
-    closes: "23:59",
-  },
 };
 
-/** WebSite — declared once in the root layout. */
+/** WebSite */
 export const websiteSchema: JsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${site.url}/#website`,
   url: site.url,
   name: site.name,
+  alternateName: site.nameEn,
   inLanguage: "ar",
   description: site.description,
-  publisher: { "@id": `${site.url}/#website` },
+  publisher: { "@id": `${site.url}/#organization` },
 };
 
 export type Crumb = { label: string; href?: string };
@@ -94,20 +82,19 @@ export function articleSchema(post: Post): JsonLd {
     datePublished: post.date,
     dateModified: post.modified,
     inLanguage: "ar",
-    image: absoluteUrl("/opengraph-image"),
+    image: absoluteUrl("/images/brand-signage.png"),
     mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
     articleSection: post.category,
     author: {
-      "@type": "Organization",
-      name: site.name,
-      url: site.url,
+      "@type": "Person",
+      name: site.engineer.name,
     },
     publisher: {
       "@type": "Organization",
       name: site.name,
       logo: {
         "@type": "ImageObject",
-        url: absoluteUrl("/icon.svg"),
+        url: absoluteUrl("/images/almotahda-symbol-clean.png"),
       },
     },
   };
@@ -121,7 +108,8 @@ export function serviceSchema(service: Service): JsonLd {
     description: service.seo.description,
     url: absoluteUrl(`/services/${service.slug}`),
     serviceType: service.title,
-    category: "صيانة وخدمات فنية",
+    category: "التبريد والتكييف وصيانة الأجهزة المنزلية",
+    image: absoluteUrl(service.image),
     provider: { "@id": `${site.url}/#organization` },
     areaServed: [
       { "@type": "City", name: "الزقازيق" },

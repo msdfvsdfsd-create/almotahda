@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import {
   services,
@@ -7,7 +8,6 @@ import {
   type Service,
 } from "@/content/services";
 import { serviceFaqs, generalFaqs } from "@/content/faqs";
-import { getPostBySlug } from "@/content/posts";
 import { site, displayPhone } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
@@ -21,6 +21,8 @@ import {
   ClockIcon,
   ShieldCheckIcon,
   SparklesIcon,
+  WrenchIcon,
+  AwardIcon,
 } from "@/components/icons";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ContactForm } from "@/components/ContactForm";
@@ -39,7 +41,7 @@ export async function generateMetadata({
   if (!service) return {};
 
   return pageMetadata({
-    title: `${service.title} بالزقازيق والشرقية | ${site.shortName}`,
+    title: `${service.title} بالزقازيق والشرقية | ${site.name}`,
     description: service.seo.description,
     path: `/services/${slug}`,
   });
@@ -58,40 +60,37 @@ export default async function ServiceDetailPage({
   }
 
   const breadcrumbs = breadcrumbSchema([
-    { label: "الخدمات", href: "/services" },
+    { label: "خدماتنا", href: "/services" },
     { label: service.shortTitle, href: `/services/${service.slug}` },
   ]);
   const schema = serviceSchema(service);
 
   const faqs = serviceFaqs[service.slug] || generalFaqs.slice(0, 3);
-  const relatedPosts = service.relatedPosts
-    .map((postSlug) => getPostBySlug(postSlug))
-    .filter(Boolean);
 
   return (
     <>
       <JsonLd data={breadcrumbs} />
       <JsonLd data={schema} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-navy-950 via-navy-900 to-navy-950 text-white py-16 md:py-20 relative">
+      {/* Hero Header */}
+      <section className="bg-gradient-to-b from-[#102B40] to-navy-950 text-white py-16 md:py-20 relative">
         <div className="shell">
-          <div className="max-w-3xl space-y-5">
-            {/* Breadcrumb pills */}
-            <div className="flex items-center gap-2 text-xs text-zinc-400">
+          <div className="max-w-3xl space-y-5 text-right">
+            {/* Breadcrumbs */}
+            <div className="flex items-center gap-2 text-xs text-zinc-300">
               <Link href="/" className="hover:text-white transition">
                 الرئيسية
               </Link>
               <span>/</span>
               <Link href="/services" className="hover:text-white transition">
-                الخدمات
+                خدماتنا
               </Link>
               <span>/</span>
-              <span className="text-brand-400 font-bold">{service.shortTitle}</span>
+              <span className="text-[#13B8B0] font-bold">{service.shortTitle}</span>
             </div>
 
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-brand-500/15 border border-brand-500/30 text-brand-300 text-xs font-bold">
-              <ServiceIcon name={service.icon} className="h-4 w-4 text-brand-400" />
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-[#13B8B0] text-xs font-bold">
+              <ServiceIcon name={service.icon} className="h-4 w-4" />
               <span>{service.tagline}</span>
             </div>
 
@@ -99,14 +98,14 @@ export default async function ServiceDetailPage({
               {service.title} بالزقازيق والشرقية
             </h1>
 
-            <p className="text-sm sm:text-lg text-zinc-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
               {service.summary}
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
               <a
                 href={`tel:${site.phoneHref}`}
-                className="btn btn-primary text-xs sm:text-sm font-bold py-3 px-6"
+                className="btn btn-turquoise text-xs sm:text-sm font-bold py-3 px-6"
               >
                 <PhoneIcon className="h-4 w-4" />
                 <span>اتصل فوراً ({displayPhone})</span>
@@ -114,14 +113,14 @@ export default async function ServiceDetailPage({
 
               <a
                 href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-                  `السلام عليكم، أود حجز فني لخدمة: ${service.title}`
+                  `السلام عليكم م. محمد علي، أحتاج حجز فحص لخدمة: ${service.title}`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold py-3 px-6 inline-flex items-center gap-2"
+                className="btn bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold py-3 px-6 inline-flex items-center gap-2"
               >
-                <WhatsAppIcon className="h-5 w-5" />
-                <span>طلب سريع واتساب</span>
+                <WhatsAppIcon className="h-4 w-4" />
+                <span>طلب عبر واتساب</span>
               </a>
 
               <a
@@ -138,16 +137,27 @@ export default async function ServiceDetailPage({
       {/* Main Details */}
       <section className="py-20 bg-white">
         <div className="shell">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left Content Area (Col 8) */}
-            <div className="lg:col-span-8 space-y-12">
+            <div className="lg:col-span-8 space-y-12 text-right">
+              {/* Service Featured Image */}
+              <div className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden border border-zinc-200 bg-zinc-900 shadow-md">
+                <Image
+                  src={service.image}
+                  alt={service.title}
+                  fill
+                  className="object-cover"
+                  priority
+                />
+              </div>
+
               {/* Detailed Description */}
               <div className="space-y-4">
                 <span className="eyebrow">عن الخدمة</span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-navy-950">
+                <h2 className="text-2xl sm:text-3xl font-black text-[#102B40]">
                   تفاصيل تنفيذ خدمة {service.shortTitle}
                 </h2>
-                <div className="space-y-4 text-sm sm:text-base text-zinc-600 leading-relaxed">
+                <div className="space-y-4 text-sm sm:text-base text-[#718096] leading-relaxed">
                   {service.description.map((p, i) => (
                     <p key={i}>{p}</p>
                   ))}
@@ -155,15 +165,15 @@ export default async function ServiceDetailPage({
               </div>
 
               {/* Features List */}
-              <div className="card p-6 sm:p-8 bg-zinc-50 border-navy-100 space-y-4">
-                <h3 className="text-lg font-extrabold text-navy-950 flex items-center gap-2">
-                  <ShieldCheckIcon className="h-5 w-5 text-brand-600" />
-                  <span>مميزات وضمانات الخدمة</span>
+              <div className="p-6 sm:p-8 rounded-3xl bg-[#F3F5F4] border border-zinc-200/90 space-y-4">
+                <h3 className="text-lg font-black text-[#102B40] flex items-center gap-2">
+                  <ShieldCheckIcon className="h-5 w-5 text-[#087F9B]" />
+                  <span>أبرز مواصفات وجودة الخدمة</span>
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                   {service.features.map((feat, i) => (
-                    <div key={i} className="flex items-start gap-2 text-xs sm:text-sm text-zinc-700">
-                      <CheckIcon className="h-4 w-4 text-brand-600 shrink-0 mt-0.5" />
+                    <div key={i} className="flex items-start gap-2 text-xs sm:text-sm text-[#263746]">
+                      <CheckIcon className="h-4 w-4 text-[#087F9B] shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -176,24 +186,23 @@ export default async function ServiceDetailPage({
                   <ClockIcon className="h-4 w-4" />
                   مراحل العمل
                 </span>
-                <h3 className="text-2xl font-extrabold text-navy-950">
-                  كيف ننفذ هذه الخدمة من البداية حتى التسليم؟
+                <h3 className="text-2xl font-black text-[#102B40]">
+                  كيف ننفذ هذه الخدمة من المعاينة حتى التسليم؟
                 </h3>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {service.process.map((step, idx) => (
                     <div
                       key={idx}
-                      className="card p-5 space-y-2 border-navy-100 hover:border-brand-300 transition-colors"
+                      className="p-5 rounded-2xl border border-zinc-200/90 bg-[#F3F5F4] space-y-2 relative"
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 font-extrabold flex items-center justify-center text-sm">
-                          {idx + 1}
+                      <div className="flex items-center justify-between">
+                        <span className="h-8 w-8 rounded-xl bg-teal-100 text-[#087F9B] font-black text-sm flex items-center justify-center">
+                          0{idx + 1}
                         </span>
-                        <h4 className="font-extrabold text-base text-navy-950">
-                          {step.title}
-                        </h4>
+                        <h4 className="font-bold text-sm text-[#102B40]">{step.title}</h4>
                       </div>
-                      <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed pr-11">
+                      <p className="text-xs text-[#718096] leading-relaxed">
                         {step.text}
                       </p>
                     </div>
@@ -201,90 +210,93 @@ export default async function ServiceDetailPage({
                 </div>
               </div>
 
-              {/* FAQs for this service */}
-              {faqs.length > 0 && (
-                <div className="space-y-6 pt-4">
-                  <span className="eyebrow">
-                    <SparklesIcon className="h-4 w-4" />
-                    أسئلة شائعة
-                  </span>
-                  <h3 className="text-2xl font-extrabold text-navy-950">
-                    أسئلة متكررة حول {service.shortTitle}
-                  </h3>
-                  <FaqAccordion faqs={faqs} />
-                </div>
-              )}
-
-              {/* Related Blog Posts */}
-              {relatedPosts.length > 0 && (
-                <div className="space-y-6 pt-4">
-                  <h3 className="text-xl font-extrabold text-navy-950">
-                    مقالات وإرشادات مفيدة ذات صلة
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {relatedPosts.map((post) => (
-                      <Link
-                        key={post!.slug}
-                        href={`/blog/${post!.slug}`}
-                        className="card p-5 hover:border-brand-400 hover:shadow-md transition-all group block"
-                      >
-                        <div className="text-xs font-bold text-brand-600 mb-1">
-                          {post!.category} • {post!.readingMinutes} دقائق
-                        </div>
-                        <h4 className="font-extrabold text-navy-950 group-hover:text-brand-600 transition-colors text-sm mb-2 line-clamp-2">
-                          {post!.title}
-                        </h4>
-                        <p className="text-xs text-zinc-500 line-clamp-2">
-                          {post!.description}
-                        </p>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
+              {/* FAQs */}
+              <div className="space-y-6 pt-4 border-t border-zinc-100">
+                <span className="eyebrow">
+                  <SparklesIcon className="h-4 w-4" />
+                  أسئلة متكررة
+                </span>
+                <h3 className="text-2xl font-black text-[#102B40]">
+                  استفسارات شائعة حول {service.shortTitle}
+                </h3>
+                <FaqAccordion faqs={faqs} />
+              </div>
             </div>
 
-            {/* Right Sidebar: Contact & Other Services */}
-            <div className="lg:col-span-4 space-y-6" id="book">
-              {/* Booking form */}
-              <ContactForm defaultService={service.slug} />
-
-              {/* Emergency Call Box */}
-              <div className="card p-6 bg-navy-950 text-white space-y-3">
-                <div className="text-xs font-bold text-brand-400 flex items-center gap-1.5">
-                  <ClockIcon className="h-4 w-4" />
-                  <span>طوارئ 24/7 في الزقازيق</span>
+            {/* Right Sidebar (Col 4) */}
+            <div className="lg:col-span-4 space-y-6">
+              {/* Engineer Contact Box */}
+              <div className="p-6 rounded-3xl bg-[#102B40] text-white space-y-5 text-right shadow-md">
+                <div className="flex items-center gap-3.5 border-b border-white/10 pb-4">
+                  <div className="relative h-14 w-14 rounded-full overflow-hidden border-2 border-[#13B8B0] bg-navy-950 shrink-0">
+                    <Image
+                      src="/images/eng-mohamed-ali-circle.png"
+                      alt={site.engineer.name}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div>
+                    <h4 className="font-black text-base text-white">{site.engineer.name}</h4>
+                    <p className="text-xs text-[#13B8B0] font-bold">{site.engineer.title}</p>
+                  </div>
                 </div>
-                <h4 className="font-extrabold text-base">هل العطل طارئ؟</h4>
+
                 <p className="text-xs text-zinc-300 leading-relaxed">
-                  فريقنا متاح على مدار الساعة للحالات الطارئة مثل تسربات المياه وانقطاع الكهرباء
-                  المفاجئ.
+                  تواصل مباشر مع المسؤول لحجز موعد الكشف والاستفسار الفني عن أعمال {service.shortTitle}.
                 </p>
-                <a
-                  href={`tel:${site.phoneHref}`}
-                  className="btn btn-primary w-full text-xs font-bold py-2.5"
-                >
-                  <PhoneIcon className="h-4 w-4" />
-                  <span>اتصل الآن ({displayPhone})</span>
-                </a>
+
+                <div className="space-y-2.5">
+                  <a
+                    href={`tel:${site.phoneHref}`}
+                    className="btn btn-turquoise w-full text-xs font-bold py-2.5 justify-center gap-2"
+                    dir="ltr"
+                  >
+                    <PhoneIcon className="h-4 w-4" />
+                    <span>{displayPhone}</span>
+                  </a>
+
+                  <a
+                    href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+                      `السلام عليكم م. محمد علي، أحتاج فحص لخدمة: ${service.title}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn bg-emerald-600 hover:bg-emerald-500 text-white w-full text-xs font-bold py-2.5 justify-center gap-2"
+                  >
+                    <WhatsAppIcon className="h-4 w-4" />
+                    <span>واتساب سريع</span>
+                  </a>
+                </div>
               </div>
 
-              {/* Other Services Navigation */}
-              <div className="card p-6 space-y-3">
-                <h4 className="font-extrabold text-sm text-navy-950 pb-2 border-b border-zinc-100">
-                  خدمات فنية أخرى:
+              {/* Service Booking Card */}
+              <div id="book" className="p-6 rounded-3xl bg-[#F3F5F4] border border-zinc-200 text-right space-y-4">
+                <h3 className="font-black text-base text-[#102B40]">
+                  حجز فحص {service.shortTitle}
+                </h3>
+                <p className="text-xs text-[#718096]">
+                  املأ النموذج وسنتواصل معك فوراً لتأكيد الزيارة الفنية.
+                </p>
+                <ContactForm defaultService={service.slug} />
+              </div>
+
+              {/* All Services List */}
+              <div className="p-6 rounded-3xl bg-white border border-zinc-200 text-right space-y-3">
+                <h4 className="font-black text-sm text-[#102B40]">
+                  خدمات وتخصصات أخرى
                 </h4>
                 <ul className="space-y-2 text-xs">
                   {services
                     .filter((s) => s.slug !== service.slug)
-                    .map((other) => (
-                      <li key={other.slug}>
+                    .map((s) => (
+                      <li key={s.slug}>
                         <Link
-                          href={`/services/${other.slug}`}
-                          className="flex items-center justify-between p-2 rounded-lg hover:bg-zinc-50 font-bold text-zinc-700 hover:text-brand-600 transition"
+                          href={`/services/${s.slug}`}
+                          className="flex items-center justify-between p-2 rounded-xl text-[#263746] hover:bg-[#F3F5F4] hover:text-[#087F9B] transition-colors"
                         >
-                          <span>{other.shortTitle}</span>
-                          <span className="text-zinc-400">←</span>
+                          <span className="font-bold">{s.title}</span>
+                          <span className="text-[#087F9B]">←</span>
                         </Link>
                       </li>
                     ))}

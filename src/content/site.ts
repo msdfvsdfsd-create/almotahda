@@ -1,49 +1,49 @@
 /**
- * Central site configuration.
+ * Central site configuration for المتحدة للصيانة (Al Motahda Maintenance).
  * Every value here feeds metadata, structured data, sitemap, and visible UI.
- * Contact values confirmed from client flyers: الزقازيق – الشرقية – 01037102101
+ * Strictly aligned with official company data and flyer references.
  */
 
 export const site = {
-  name: "المتحدة للصيانة والخدمات الفنية",
+  name: "المتحدة للصيانة",
+  nameEn: "Al Motahda Maintenance",
   shortName: "المتحدة",
-  tagline: "حلول صيانة ... بأعلى جودة",
+  tagline: "راحتك تبدأ من خدمة تثق بها",
+  heroSubtitle:
+    "حلول متكاملة لصيانة التكييف والأجهزة المنزلية، مع فريق متخصص يقدم خدمات التركيب والإصلاح والصيانة باهتمام بالجودة وراحة العميل.",
   engineer: {
-    name: "م. محمد علي حسن",
-    title: "مهندس صيانة وإصلاح الأجهزة المنزلية",
-    bio: "مهندس متخصص في تشخيص وإصلاح كافة أعطال الأجهزة المنزلية: الغسالات الأوتوماتيك والعادية، الثلاجات والديب فريزر، غسالات الأطباق، والمجففات، بالزقازيق والشرقية.",
+    name: "م. محمد علي",
+    title: "مسؤول الصيانة والتبريد والتكييف",
+    bio: "إشراف هندسي مباشر على كافة أعمال التبريد والتكييف وصيانة الأجهزة المنزلية، مع التركيز على جودة التنفيذ وراحة العميل.",
   },
   description:
-    "صيانة منزلية وخدمات فنية بالزقازيق ومراكز الشرقية والقرى المجاورة بإشراف م. محمد علي حسن: صيانة الغسالات، الثلاجات، الأجهزة المنزلية، السباكة، والكهرباء. اتصل: 01037102101 / 01553133494.",
+    "شركة المتحدة للصيانة (Al Motahda Maintenance) تحت إدارة م. محمد علي: خدمات تركيب وتأسيس التكييف، تمديدات وتجهيزات مواسير الفريون، صيانة وإصلاح التكييف، فك وصيانة الثلاجات، الغسالات، والأفران. اتصل: 01037102101.",
   longDescription:
-    "المتحدة للصيانة والخدمات الفنية بالزقازيق – الشرقية بإشراف م. محمد علي حسن: صيانة وإصلاح الأجهزة المنزلية (غسالات، ثلاجات، ديب فريزر، غسالات أطباق)، سباكة، كهرباء، وتكييف. فحص دقيق للأعطال، جودة إصلاح عالية، وضمان معتمد.",
-  url: "https://almotahda.com",
+    "المتحدة للصيانة تقدم حلولاً هندسية متكاملة في التبريد والتكييف وصيانة الأجهزة المنزلية تحت إدارة م. محمد علي. خدمات متخصصة في تركيب وتأسيس التكييف، تجهيز مواسير التكييف، فك وإصلاح أجهزة التكييف، صيانة الثلاجات والغسالات والأفران مع اهتمام فائق بالجودة ورضا العميل.",
+  url: "https://almotahda.pages.dev",
   phone: "01037102101",
   phoneHref: "+201037102101",
-  phone2: "01553133494",
-  phone2Href: "+201553133494",
+  phone2: "",
+  phone2Href: "",
   whatsapp: "201037102101",
-  email: "info@almotahda.com",
+  email: "mohamedali220044@gmail.com",
   address: {
     streetAddress: "",
     addressLocality: "الزقازيق",
     addressRegion: "الشرقية",
     addressCountry: "EG",
-    display: "الزقازيق – مراكز الشرقية والقرى المجاورة",
+    display: "الزقازيق ومحافظة الشرقية",
   },
-  /** Service availability claimed in the brand's own design materials. */
-  availability: "خدمة على مدار الساعة طوال أيام الأسبوع",
+  availability: "خدمات تركيب وصيانة على مدار الأسبوع",
   hoursSpecification: {
     dayFrom: 0,
     dayTo: 6,
-    opens: "00:00",
-    closes: "23:59",
+    opens: "08:00",
+    closes: "22:00",
   },
-  experienceClaim: "خبرة تتجاوز 10 سنوات",
   priceRange: "$$",
-  founded: undefined as number | undefined,
   locale: "ar_EG",
-  type: "LocalBusiness" as const,
+  type: "HomeAndConstructionBusiness" as const,
   year: 2026,
 } as const;
 
@@ -58,12 +58,10 @@ export type NavLink = {
 export const navLinks: readonly NavLink[] = [
   { href: "/", label: "الرئيسية" },
   { href: "/about", label: "من نحن" },
-  { href: "/services", label: "الخدمات", dropdown: true },
-  { href: "/blog", label: "المدونة" },
-  { href: "/faq", label: "الأسئلة الشائعة" },
-  { href: "/contact", label: "اتصل بنا" },
+  { href: "/services", label: "خدماتنا", dropdown: true },
+  { href: "/#portfolio", label: "أعمالنا" },
+  { href: "/contact", label: "تواصل معنا" },
 ];
 
-/** Phone numbers formatted for display */
+/** Phone formatted for display */
 export const displayPhone = "010 3710 2101";
-export const displayPhone2 = "015 5313 3494";

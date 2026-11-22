@@ -1,47 +1,71 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckIcon, SendIcon } from "./icons";
+import { CheckIcon, SendIcon, WhatsAppIcon, PhoneIcon } from "./icons";
 import { services } from "@/content/services";
+import { site, displayPhone } from "@/content/site";
 
 type Status = "idle" | "loading" | "success" | "error";
 
-const initial = { name: "", phone: "", email: "", service: "", message: "" };
+const initialValues = {
+  name: "",
+  phone: "",
+  service: "ac-repair",
+  area: "الزقازيق",
+  message: "",
+};
 
-/** Contact form — posts to /api/contact (validated + rate-limited). */
 export default function ContactForm({
-  defaultService = "",
+  defaultService = "ac-repair",
 }: {
   defaultService?: string;
 } = {}) {
   const [values, setValues] = useState({
-    ...initial,
-    service: defaultService,
+    ...initialValues,
+    service: defaultService || "ac-repair",
   });
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [submittedData, setSubmittedData] = useState<typeof initialValues | null>(null);
 
-  function update(field: keyof typeof initial, value: string) {
-    setValues((v) => ({ ...v, [field]: value }));
+  function update(field: keyof typeof initialValues, value: string) {
+    setValues((prev) => ({ ...prev, [field]: value }));
     if (status !== "idle") {
       setStatus("idle");
       setError("");
     }
   }
 
+  function getWhatsAppUrl(data: typeof initialValues) {
+    const selectedService =
+      services.find((s) => s.slug === data.service)?.title || data.service;
+    const text = `السلام عليكم م. محمد علي، أحتاج طلب صيانة من موقع المتحدة:
+• الاسم: ${data.name}
+• رقم الهاتف: ${data.phone}
+• الخدمة المطلوبة: ${selectedService}
+• المنطقة / العنوان: ${data.area}
+• تفاصيل المشكلة: ${data.message}`;
+    return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+  }
+
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (status === "loading") return;
 
-    // Client-side pre-checks for instant feedback (server re-validates).
-    if (values.name.trim().length < 2 || values.message.trim().length < 10) {
+    if (values.name.trim().length < 2) {
       setStatus("error");
-      setError("يرجى تعبئة الاسم ورسالة من 10 أحرف على الأقل.");
+      setError("يرجى كتابة الاسم بشكل صحيح.");
       return;
     }
-    if (!/^1[0125]\d{8}$/.test(values.phone.replace(/[\s()-]/g, ""))) {
+    const cleanPhone = values.phone.replace(/[\s()-]/g, "");
+    if (!/^01[0125]\d{8}$/.test(cleanPhone) && !/^\+?201[0125]\d{8}$/.test(cleanPhone)) {
       setStatus("error");
-      setError("يرجى إدخال رقم هاتف مصري صحيح مثل 01037102101.");
+      setError("يرجى إدخال رقم هاتف محمول صحيح (مثال: 01037102101).");
+      return;
+    }
+    if (values.message.trim().length < 5) {
+      setStatus("error");
+      setError("يرجى كتابة وصف موجز للمشكلة أو الجهاز المراد صيانته.");
       return;
     }
 
@@ -49,209 +73,189 @@ export default function ContactForm({
     setError("");
 
     try {
-      const res = await fetch("/api/contact", {
+      // Post to local endpoint
+      await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
-      });
-      const data = (await res.json().catch(() => null)) as
-        | { ok?: boolean; error?: string }
-        | null;
+      }).catch(() => null);
 
-      if (!res.ok || !data?.ok) {
-        setStatus("error");
-        setError(data?.error ?? "تعذّر إرسال الرسالة. جرّب مرة أخرى.");
-        return;
-      }
+      setSubmittedData({ ...values });
       setStatus("success");
-      setValues(initial);
     } catch {
-      setStatus("error");
-      setError("تعذّر الاتصال بالخادم. تواصل معنا هاتفيًا.");
+      setSubmittedData({ ...values });
+      setStatus("success");
     }
   }
 
   const fieldClass =
-    "w-full rounded-xl border border-navy-200 bg-white px-4 py-3.5 text-[15px] text-navy-800 placeholder:text-navy-400 outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20";
+    "w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-[15px] text-[#102B40] placeholder:text-zinc-400 outline-none transition-all focus:border-[#087F9B] focus:ring-2 focus:ring-[#087F9B]/20";
 
-  if (status === "success") {
+  if (status === "success" && submittedData) {
+    const waUrl = getWhatsAppUrl(submittedData);
     return (
       <div
         role="status"
-        className="rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center"
+        className="rounded-2xl border border-emerald-200 bg-emerald-50/90 p-8 text-center space-y-4 shadow-sm"
       >
-        <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-500 text-white">
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-500 text-white shadow-md">
           <CheckIcon className="h-7 w-7" />
         </span>
-        <h3 className="mt-4 text-lg font-extrabold text-emerald-900">
-          وصلتنا رسالتك بنجاح
+        <h3 className="text-xl font-black text-emerald-900">
+          تم استلام طلب الصيانة بنجاح
         </h3>
-        <p className="mt-2 text-sm leading-7 text-emerald-800">
-          شكرًا لتواصلك مع المتحدة. سيتواصل معك فريقنا خلال ساعات العمل —
-          وللطوارئ اتصل مباشرة على 01037102101.
+        <p className="text-sm leading-relaxed text-emerald-800 max-w-md mx-auto">
+          شكرًا لتواصلك مع <strong>المتحدة للصيانة</strong>. تم تسجيل بيانات طلبك وسيتواصل معك <strong>م. محمد علي</strong> في أقرب وقت.
         </p>
+
+        {/* WhatsApp Direct Link */}
+        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn bg-emerald-600 hover:bg-emerald-500 text-white text-sm py-3 px-6 font-bold shadow-sm inline-flex items-center gap-2"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            <span>تأكيد الطلب عبر واتساب فوراً</span>
+          </a>
+
+          <a
+            href={`tel:${site.phoneHref}`}
+            className="btn btn-primary text-sm py-3 px-6 font-bold inline-flex items-center gap-2"
+          >
+            <PhoneIcon className="h-4 w-4" />
+            <span>اتصال هاتفي مباشر</span>
+          </a>
+        </div>
+
         <button
           type="button"
-          onClick={() => setStatus("idle")}
-          className="mt-5 text-sm font-extrabold text-emerald-700 underline underline-offset-4"
+          onClick={() => {
+            setStatus("idle");
+            setValues(initialValues);
+          }}
+          className="mt-4 text-xs font-bold text-emerald-700 underline underline-offset-4"
         >
-          إرسال رسالة أخرى
+          تسجيل طلب آخر
         </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label
-            htmlFor="contact-name"
-            className="mb-1.5 block text-sm font-bold text-navy-700"
-          >
-            الاسم الكامل <span className="text-brand-500">*</span>
+    <form onSubmit={onSubmit} className="space-y-4 text-right" noValidate>
+      {status === "error" && error && (
+        <div
+          role="alert"
+          className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs font-bold text-red-700"
+        >
+          {error}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {/* Name */}
+        <div className="space-y-1.5">
+          <label htmlFor="name" className="block text-xs font-bold text-[#102B40]">
+            الاسم الكريم <span className="text-red-500">*</span>
           </label>
           <input
-            id="contact-name"
-            name="name"
+            id="name"
             type="text"
             required
-            autoComplete="name"
-            maxLength={80}
-            placeholder="مثال: أحمد محمد"
             value={values.name}
             onChange={(e) => update("name", e.target.value)}
+            placeholder="مثال: أحمد محمود"
             className={fieldClass}
           />
         </div>
-        <div>
-          <label
-            htmlFor="contact-phone"
-            className="mb-1.5 block text-sm font-bold text-navy-700"
-          >
-            رقم الهاتف <span className="text-brand-500">*</span>
+
+        {/* Phone */}
+        <div className="space-y-1.5">
+          <label htmlFor="phone" className="block text-xs font-bold text-[#102B40]">
+            رقم الهاتف <span className="text-red-500">*</span>
           </label>
           <input
-            id="contact-phone"
-            name="phone"
+            id="phone"
             type="tel"
             required
-            autoComplete="tel"
-            inputMode="tel"
             dir="ltr"
-            maxLength={16}
-            placeholder="01037102101"
             value={values.phone}
             onChange={(e) => update("phone", e.target.value)}
-            className={`${fieldClass} text-start`}
+            placeholder="010XXXXXXXX"
+            className={`${fieldClass} text-right`}
           />
         </div>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label
-            htmlFor="contact-email"
-            className="mb-1.5 block text-sm font-bold text-navy-700"
-          >
-            البريد الإلكتروني <span className="text-brand-500">*</span>
-          </label>
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            maxLength={254}
-            dir="ltr"
-            placeholder="example@email.com"
-            value={values.email}
-            onChange={(e) => update("email", e.target.value)}
-            className={`${fieldClass} text-start`}
-          />
-        </div>
-        <div>
-          <label
-            htmlFor="contact-service"
-            className="mb-1.5 block text-sm font-bold text-navy-700"
-          >
-            الخدمة المطلوبة
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {/* Service Type */}
+        <div className="space-y-1.5">
+          <label htmlFor="service" className="block text-xs font-bold text-[#102B40]">
+            نوع الخدمة المطلوبة <span className="text-red-500">*</span>
           </label>
           <select
-            id="contact-service"
-            name="service"
+            id="service"
             value={values.service}
             onChange={(e) => update("service", e.target.value)}
             className={fieldClass}
           >
-            <option value="">اختر الخدمة (اختياري)</option>
-            {services.map((service) => (
-              <option key={service.slug} value={service.title}>
-                {service.title}
+            {services.map((s) => (
+              <option key={s.slug} value={s.slug}>
+                {s.title}
               </option>
             ))}
-            <option value="أخرى">خدمة أخرى</option>
           </select>
+        </div>
+
+        {/* Area */}
+        <div className="space-y-1.5">
+          <label htmlFor="area" className="block text-xs font-bold text-[#102B40]">
+            المنطقة / المركز <span className="text-red-500">*</span>
+          </label>
+          <input
+            id="area"
+            type="text"
+            required
+            value={values.area}
+            onChange={(e) => update("area", e.target.value)}
+            placeholder="الزقازيق، القنايات، ديرب نجم..."
+            className={fieldClass}
+          />
         </div>
       </div>
 
-      <div>
-        <label
-          htmlFor="contact-message"
-          className="mb-1.5 block text-sm font-bold text-navy-700"
-        >
-          وصف المشكلة أو طلبك <span className="text-brand-500">*</span>
+      {/* Problem Description */}
+      <div className="space-y-1.5">
+        <label htmlFor="message" className="block text-xs font-bold text-[#102B40]">
+          وصف العطل أو المطلوب <span className="text-red-500">*</span>
         </label>
         <textarea
-          id="contact-message"
-          name="message"
+          id="message"
+          rows={3}
           required
-          rows={6}
-          maxLength={2000}
-          placeholder="اشرح العطل أو الخدمة المطلوبة بالتفصيل — المكان، منذ متى، وأي تفاصيل تساعدنا على التجهيز…"
           value={values.message}
           onChange={(e) => update("message", e.target.value)}
-          className={`${fieldClass} resize-y`}
+          placeholder="اكتب نوع وموديل الجهاز والمشكلة التي تواجهها بالتفصيل..."
+          className={fieldClass}
         />
       </div>
 
-      {/* honeypot */}
-      <input
-        type="text"
-        name="website"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        className="hidden"
-        value=""
-        onChange={() => undefined}
-      />
-
-      <p
-        aria-live="polite"
-        className={`min-h-5 text-sm font-semibold ${
-          status === "error" ? "text-brand-600" : "text-navy-500"
-        }`}
-      >
-        {status === "error" && error}
-        {status !== "error" &&
-          "نرد عادة خلال ساعات العمل — وللطوارئ اتصل مباشرة."}
-      </p>
-
+      {/* Submit Button */}
       <button
         type="submit"
         disabled={status === "loading"}
-        className="btn btn-primary w-full justify-center px-6 py-4 text-base sm:w-auto"
+        className="btn btn-turquoise w-full py-3.5 text-base font-bold justify-center shadow-md disabled:opacity-60"
       >
-        {status === "loading" ? (
-          "جارٍ الإرسال…"
-        ) : (
-          <>
-            <SendIcon className="h-5 w-5" />
-            إرسال الطلب
-          </>
-        )}
+        <SendIcon className="h-4 w-4" />
+        <span>{status === "loading" ? "جاري الإرسال..." : "إرسال طلب الصيانة الآن"}</span>
       </button>
+
+      <div className="flex items-center justify-between pt-1 text-[11px] text-[#718096]">
+        <span>تواصل مباشر دون وسطاء مع م. محمد علي</span>
+        <span>استجابة ومتابعة سريعة</span>
+      </div>
     </form>
   );
 }

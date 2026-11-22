@@ -1,56 +1,27 @@
+import Image from "next/image";
 import Link from "next/link";
+import { site } from "@/content/site";
 
-/** Flat brand mark: navy house + crossed tools + orange orbit swoosh. */
-export function LogoMark({ className = "h-10 w-10" }: { className?: string }) {
+export function LogoMark({
+  className = "h-11 w-11",
+}: {
+  className?: string;
+}) {
   return (
-    <svg
-      viewBox="0 0 48 48"
-      className={className}
-      role="img"
-      aria-label="شعار المتحدة للصيانة"
-    >
-      {/* orange orbit swoosh */}
-      <path
-        d="M6.5 26.5C6.5 13.9 17.2 5.2 29.8 5.8"
-        fill="none"
-        stroke="#F97316"
-        strokeWidth="4.4"
-        strokeLinecap="round"
+    <div className={`relative shrink-0 flex items-center justify-center ${className}`}>
+      <Image
+        src="/images/almotahda-symbol-clean.png"
+        alt="شعار شركة المتحدة للصيانة"
+        width={48}
+        height={48}
+        className="w-full h-full object-contain filter drop-shadow-sm"
+        priority
       />
-      <path
-        d="M41.6 20.8c1.7 10.7-7.4 20.6-18.9 21.5"
-        fill="none"
-        stroke="#F97316"
-        strokeWidth="4.4"
-        strokeLinecap="round"
-      />
-      {/* house */}
-      <path
-        d="M24 9.6 41 23.2h-6.1v14.2H13.1V23.2H7L24 9.6z"
-        fill="#0E2A5C"
-      />
-      {/* window */}
-      <rect x="21.5" y="15.4" width="5" height="5" rx="1.1" fill="#F97316" />
-      {/* crossed tools */}
-      <path
-        d="M17.6 33.6 30.2 21"
-        stroke="#FFFFFF"
-        strokeWidth="2.9"
-        strokeLinecap="round"
-      />
-      <path
-        d="M30.4 33.6 17.8 21"
-        stroke="#FFFFFF"
-        strokeWidth="2.9"
-        strokeLinecap="round"
-      />
-      <circle cx="17.6" cy="33.6" r="1.7" fill="#FFFFFF" />
-      <circle cx="30.4" cy="33.6" r="1.7" fill="#FFFFFF" />
-    </svg>
+    </div>
   );
 }
 
-/** Header/footer lockup: mark + Arabic wordmark + descriptor. */
+/** Header / Footer logo lockup with the official brand identity */
 export function Logo({
   variant = "light",
   href = "/",
@@ -60,22 +31,27 @@ export function Logo({
   href?: string;
   className?: string;
 }) {
-  const titleColor = variant === "light" ? "text-navy-800" : "text-white";
-  const subColor = variant === "light" ? "text-brand-600" : "text-brand-400";
+  const isDark = variant === "dark";
+  const titleColor = isDark ? "text-white" : "text-[#102B40]";
+  const subColor = isDark ? "text-[#13B8B0]" : "text-[#087F9B]";
+  const tagColor = isDark ? "text-zinc-400" : "text-[#718096]";
 
   return (
     <Link
       href={href}
-      className={`group flex items-center gap-2.5 ${className}`}
-      aria-label="الانتقال إلى الصفحة الرئيسية"
+      className={`group inline-flex items-center gap-3 select-none ${className}`}
+      aria-label="المتحدة للصيانة - الانتقال إلى الصفحة الرئيسية"
     >
-      <LogoMark className="h-11 w-11 shrink-0 transition-transform duration-300 group-hover:-rotate-6" />
-      <span className="flex flex-col leading-tight">
-        <span className={`text-xl font-extrabold tracking-tight ${titleColor}`}>
-          المتحدة
+      <LogoMark className="h-11 w-11 transition-transform duration-300 group-hover:scale-105" />
+      <span className="flex flex-col leading-tight text-right">
+        <span className={`text-xl sm:text-[22px] font-black tracking-tight ${titleColor}`}>
+          {site.name}
         </span>
-        <span className={`text-[11px] font-bold ${subColor}`}>
-          للصيانة والخدمات الفنية
+        <span className={`text-[11px] sm:text-xs font-bold ${subColor}`}>
+          للتبريد والتكييف والأجهزة المنزلية
+        </span>
+        <span className={`text-[9px] font-semibold tracking-wider uppercase ${tagColor}`}>
+          {site.nameEn}
         </span>
       </span>
     </Link>

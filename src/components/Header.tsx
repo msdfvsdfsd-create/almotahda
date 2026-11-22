@@ -30,21 +30,18 @@ export default function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  // Close every menu when the route changes.
   useEffect(() => {
     setMobileOpen(false);
     setServicesOpen(false);
   }, [pathname]);
 
-  // Subtle shadow once the page is scrolled.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 4);
+    const onScroll = () => setScrolled(window.scrollY > 10);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Escape closes menus.
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -56,7 +53,6 @@ export default function Header() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  // Lock body scroll behind the mobile drawer.
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
@@ -64,7 +60,6 @@ export default function Header() {
     };
   }, [mobileOpen]);
 
-  // Move focus into the drawer when it opens; back to the trigger when it closes.
   useEffect(() => {
     if (mobileOpen) {
       closeButtonRef.current?.focus();
@@ -73,66 +68,70 @@ export default function Header() {
     }
   }, [mobileOpen]);
 
-  const isActive = (href: string) =>
-    href === "/"
-      ? pathname === "/"
-      : pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    if (href.startsWith("/#")) return false;
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   const navItemClass = (active: boolean) =>
     [
-      "relative rounded-lg px-3 py-2 text-[15px] font-bold transition-colors",
-      active ? "text-brand-600" : "text-navy-800 hover:text-brand-600",
+      "relative rounded-lg px-3.5 py-2 text-[15px] font-bold transition-all duration-200",
+      active
+        ? "text-[#087F9B] bg-teal-50/60"
+        : "text-[#263746] hover:text-[#087F9B] hover:bg-zinc-100/70",
     ].join(" ");
 
   return (
-    <>
-      {/* ── Utility bar (desktop) ─────────────────────────────── */}
-      <div className="hidden bg-[#0a0c10] text-zinc-300 border-b border-zinc-800/80 lg:block">
-        <div className="shell flex h-11 items-center justify-between gap-6 text-[13px]">
+    <header className="w-full">
+      {/* ── Top Utility Bar ─────────────────────────────── */}
+      <div className="hidden bg-[#102B40] text-zinc-300 border-b border-navy-800 lg:block">
+        <div className="shell flex h-10 items-center justify-between text-[13px]">
           <div className="flex items-center gap-6">
             <a
               href={telUrl}
-              className="flex items-center gap-2 transition-colors hover:text-amber-300 font-semibold"
+              className="flex items-center gap-2 font-bold text-white transition-colors hover:text-[#13B8B0]"
             >
-              <PhoneIcon className="h-4 w-4 text-amber-400" />
+              <PhoneIcon className="h-3.5 w-3.5 text-[#13B8B0]" />
               <span dir="ltr">{displayPhone}</span>
             </a>
-            <a
-              href={`mailto:${site.email}`}
-              className="flex items-center gap-2 transition-colors hover:text-amber-300"
-            >
-              <MailIcon className="h-4 w-4 text-amber-400" />
-              {site.email}
-            </a>
-            <span className="flex items-center gap-2 text-zinc-400">
-              <MapPinIcon className="h-4 w-4 text-amber-400" />
+            <span className="flex items-center gap-2 text-zinc-300">
+              <MapPinIcon className="h-3.5 w-3.5 text-[#E9AD55]" />
               {site.address.display}
             </span>
+            <span className="text-xs text-zinc-400">
+              تحت إدارة: <strong className="text-white font-bold">{site.engineer.name}</strong>
+            </span>
           </div>
+
           <div className="flex items-center gap-5">
-            <span className="flex items-center gap-2 font-bold text-brand-400">
-              متاحون على مدار الساعة
+            <span className="flex items-center gap-1.5 font-bold text-zinc-300 text-xs">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 inline-block"></span>
+              خدمات التبريد والتكييف والأجهزة المنزلية
             </span>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="تواصل عبر واتساب"
-              className="transition-colors hover:text-brand-300"
+              className="flex items-center gap-1.5 text-xs font-bold text-emerald-400 transition-colors hover:text-emerald-300"
             >
-              <WhatsAppIcon className="h-5 w-5" />
+              <WhatsAppIcon className="h-4 w-4" />
+              <span>واتساب مباشر</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* ── Main bar (sticky) ─────────────────────────────────── */}
+      {/* ── Main Sticky Navigation Bar ──────────────────── */}
       <div
-        className={`sticky top-0 z-40 bg-white transition-shadow ${
-          scrolled ? "shadow-soft" : "border-b border-navy-100"
+        className={`sticky top-0 z-40 bg-white/95 backdrop-blur-md transition-all duration-200 ${
+          scrolled
+            ? "shadow-md border-b border-zinc-200/80"
+            : "border-b border-zinc-200/60"
         }`}
       >
-        <div className="shell flex h-16 items-center justify-between gap-4 lg:h-[74px] lg:gap-6">
+        <div className="shell flex h-16 items-center justify-between gap-4 lg:h-[72px] lg:gap-6">
           <Logo />
 
           <nav
@@ -154,42 +153,42 @@ export default function Header() {
                     onClick={() => setServicesOpen((v) => !v)}
                     className={navItemClass(isActive(link.href))}
                   >
-                    <span className="flex items-center gap-1">
+                    <span className="flex items-center gap-1.5">
                       {link.label}
                       <ChevronDownIcon
                         className={`h-4 w-4 transition-transform duration-200 ${
-                          servicesOpen ? "rotate-180" : ""
+                          servicesOpen ? "rotate-180 text-[#087F9B]" : ""
                         }`}
                       />
                     </span>
                     {isActive(link.href) && (
-                      <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-brand-500" />
+                      <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-[#087F9B]" />
                     )}
                   </button>
 
                   {servicesOpen && (
                     <div
                       id="services-dropdown"
-                      className="absolute start-0 top-full w-[36rem] pt-3"
+                      className="absolute start-0 top-full w-[38rem] pt-2 z-50"
                     >
-                      <div className="card grid grid-cols-2 gap-1 p-3 shadow-soft">
+                      <div className="rounded-2xl border border-zinc-200 bg-white p-3 shadow-2xl grid grid-cols-2 gap-2">
                         {services.map((service) => (
                           <Link
                             key={service.slug}
                             href={`/services/${service.slug}`}
-                            className="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-navy-50"
+                            className="flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-teal-50/50 group"
                           >
-                            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600">
+                            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-teal-50 text-[#087F9B] group-hover:bg-[#087F9B] group-hover:text-white transition-colors">
                               <ServiceIcon
                                 name={service.icon}
                                 className="h-5 w-5"
                               />
                             </span>
-                            <span className="flex flex-col">
-                              <span className="text-sm font-bold text-navy-800">
-                                {service.title}
+                            <span className="flex flex-col text-right">
+                              <span className="text-sm font-bold text-[#102B40] group-hover:text-[#087F9B] transition-colors">
+                                {service.shortTitle}
                               </span>
-                              <span className="mt-0.5 text-xs leading-relaxed text-navy-600">
+                              <span className="mt-0.5 text-xs text-[#718096] line-clamp-1">
                                 {service.tagline}
                               </span>
                             </span>
@@ -197,10 +196,10 @@ export default function Header() {
                         ))}
                         <Link
                           href="/services"
-                          className="btn btn-dark col-span-2 mt-1 w-full py-2.5 text-sm"
+                          className="btn btn-dark col-span-2 mt-1 w-full py-2.5 text-xs font-bold justify-center"
                         >
-                          عرض جميع الخدمات
-                          <ArrowLeftIcon className="h-4 w-4" />
+                          <span>عرض كافة تخصصات وخدمات الشركة</span>
+                          <ArrowLeftIcon className="h-3.5 w-3.5" />
                         </Link>
                       </div>
                     </div>
@@ -215,27 +214,30 @@ export default function Header() {
                 >
                   {link.label}
                   {isActive(link.href) && (
-                    <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-brand-500" />
+                    <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-[#087F9B]" />
                   )}
                 </Link>
               ),
             )}
           </nav>
 
-          <div className="hidden lg:block">
-            <a href={telUrl} className="btn btn-primary">
-              <PhoneIcon className="h-5 w-5" />
-              تواصل معنا
+          <div className="hidden lg:flex items-center gap-3">
+            <a
+              href={telUrl}
+              className="btn btn-primary text-sm py-2.5 px-5 font-bold shadow-sm"
+            >
+              <PhoneIcon className="h-4 w-4" />
+              <span>اتصل بنا: {displayPhone}</span>
             </a>
           </div>
 
           <button
             ref={menuButtonRef}
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-xl border border-navy-100 text-navy-800 transition-colors hover:bg-navy-50 lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-xl border border-zinc-200 text-[#102B40] transition-colors hover:bg-zinc-100 lg:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
-            aria-label="فتح القائمة"
+            aria-label="فتح القائمة الرئيسية"
             onClick={() => setMobileOpen(true)}
           >
             <MenuIcon className="h-6 w-6" />
@@ -243,7 +245,7 @@ export default function Header() {
         </div>
       </div>
 
-      {/* ── Mobile drawer ─────────────────────────────────────── */}
+      {/* ── Mobile Drawer ─────────────────────────────────── */}
       {mobileOpen && (
         <div
           id="mobile-menu"
@@ -253,21 +255,21 @@ export default function Header() {
           aria-label="قائمة التنقل"
         >
           <div
-            className="absolute inset-0 bg-navy-950/60 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-[#102B40]/70 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
             aria-hidden
           />
-          <div className="absolute inset-y-0 start-0 flex w-[min(23rem,90vw)] flex-col overflow-y-auto bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-navy-100 p-4">
+          <div className="absolute inset-y-0 start-0 flex w-[min(22rem,88vw)] flex-col overflow-y-auto bg-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-zinc-200 p-4">
               <Logo />
               <button
                 ref={closeButtonRef}
                 type="button"
-                className="grid h-11 w-11 place-items-center rounded-xl border border-navy-100 text-navy-800 transition-colors hover:bg-navy-50"
+                className="grid h-10 w-10 place-items-center rounded-xl border border-zinc-200 text-[#102B40] transition-colors hover:bg-zinc-100"
                 aria-label="إغلاق القائمة"
                 onClick={() => setMobileOpen(false)}
               >
-                <XIcon className="h-6 w-6" />
+                <XIcon className="h-5 w-5" />
               </button>
             </div>
 
@@ -278,16 +280,14 @@ export default function Header() {
               {navLinks.map((link) =>
                 link.dropdown ? (
                   <div key={link.href} className="rounded-xl">
-                    <div className="flex items-center">
+                    <div className="flex items-center justify-between">
                       <Link
                         href={link.href}
-                        aria-current={
-                          isActive(link.href) ? "page" : undefined
-                        }
-                        className={`flex-1 rounded-xl px-3 py-3 text-[16px] font-bold ${
+                        aria-current={isActive(link.href) ? "page" : undefined}
+                        className={`flex-1 rounded-xl px-3 py-2.5 text-[15px] font-bold ${
                           isActive(link.href)
-                            ? "bg-brand-50 text-brand-600"
-                            : "text-navy-800"
+                            ? "bg-teal-50 text-[#087F9B]"
+                            : "text-[#102B40]"
                         }`}
                       >
                         {link.label}
@@ -295,8 +295,8 @@ export default function Header() {
                       <button
                         type="button"
                         aria-expanded={servicesOpen}
-                        aria-label="عرض خدمات الشركة"
-                        className="grid h-11 w-11 place-items-center rounded-xl text-navy-600"
+                        aria-label="عرض قائمة الخدمات"
+                        className="grid h-10 w-10 place-items-center rounded-xl text-[#087F9B]"
                         onClick={() => setServicesOpen((v) => !v)}
                       >
                         <ChevronDownIcon
@@ -307,17 +307,17 @@ export default function Header() {
                       </button>
                     </div>
                     {servicesOpen && (
-                      <ul className="mb-2 mt-1 flex flex-col gap-1 ps-3">
+                      <ul className="mb-2 mt-1 flex flex-col gap-1 ps-3 border-r-2 border-teal-200 mr-2">
                         {services.map((service) => (
                           <li key={service.slug}>
                             <Link
                               href={`/services/${service.slug}`}
-                              className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold text-navy-700 transition-colors hover:bg-navy-50 hover:text-brand-600"
+                              className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-bold text-[#263746] transition-colors hover:bg-teal-50 hover:text-[#087F9B]"
                             >
-                              <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-50 text-brand-600">
+                              <span className="grid h-7 w-7 place-items-center rounded-md bg-teal-50 text-[#087F9B]">
                                 <ServiceIcon
                                   name={service.icon}
-                                  className="h-4 w-4"
+                                  className="h-3.5 w-3.5"
                                 />
                               </span>
                               {service.shortTitle}
@@ -332,10 +332,10 @@ export default function Header() {
                     key={link.href}
                     href={link.href}
                     aria-current={isActive(link.href) ? "page" : undefined}
-                    className={`rounded-xl px-3 py-3 text-[16px] font-bold ${
+                    className={`rounded-xl px-3 py-2.5 text-[15px] font-bold ${
                       isActive(link.href)
-                        ? "bg-brand-50 text-brand-600"
-                        : "text-navy-800"
+                        ? "bg-teal-50 text-[#087F9B]"
+                        : "text-[#102B40]"
                     }`}
                   >
                     {link.label}
@@ -344,29 +344,29 @@ export default function Header() {
               )}
             </nav>
 
-            <div className="mt-auto flex flex-col gap-3 border-t border-navy-100 p-4">
-              <a href={telUrl} className="btn btn-primary w-full">
-                <PhoneIcon className="h-5 w-5" />
-                اتصل بنا الآن
+            <div className="mt-auto flex flex-col gap-2.5 border-t border-zinc-200 p-4 bg-zinc-50/70">
+              <a href={telUrl} className="btn btn-primary w-full py-3 text-sm font-bold">
+                <PhoneIcon className="h-4 w-4" />
+                <span>اتصل بنا: {displayPhone}</span>
               </a>
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-dark w-full"
+                className="btn bg-emerald-600 hover:bg-emerald-500 text-white w-full py-3 text-sm font-bold"
               >
-                <WhatsAppIcon className="h-5 w-5" />
-                واتساب
+                <WhatsAppIcon className="h-4 w-4" />
+                <span>محادثة واتساب سريعة</span>
               </a>
-              <p className="flex items-center justify-center gap-2 text-center text-sm text-navy-600">
-                <MapPinIcon className="h-4 w-4 text-brand-500" />
+              <p className="flex items-center justify-center gap-1.5 text-center text-xs text-[#718096] pt-1">
+                <MapPinIcon className="h-3.5 w-3.5 text-[#087F9B]" />
                 {site.address.display}
               </p>
             </div>
           </div>
         </div>
       )}
-    </>
+    </header>
   );
 }
 

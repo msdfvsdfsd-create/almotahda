@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import NewsletterForm from "./NewsletterForm";
 import {
   ClockIcon,
   MailIcon,
   MapPinIcon,
   PhoneIcon,
   WhatsAppIcon,
+  ArrowLeftIcon,
 } from "./icons";
 import { services } from "@/content/services";
 import { displayPhone, site } from "@/content/site";
@@ -15,153 +15,144 @@ const whatsappUrl = `https://wa.me/${site.whatsapp}`;
 const telUrl = `tel:${site.phoneHref}`;
 
 const companyLinks = [
+  { href: "/", label: "الرئيسية" },
   { href: "/about", label: "من نحن" },
-  { href: "/services", label: "الخدمات" },
-  { href: "/blog", label: "المدونة" },
-  { href: "/faq", label: "الأسئلة الشائعة" },
-  { href: "/contact", label: "اتصل بنا" },
+  { href: "/services", label: "خدماتنا" },
+  { href: "/#portfolio", label: "أعمالنا" },
+  { href: "/contact", label: "تواصل معنا" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-950 text-navy-100">
+    <footer className="bg-[#102B40] text-zinc-300 border-t border-navy-800">
       <div className="shell grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-        {/* Brand + contact */}
-        <div className="lg:col-span-4">
+        {/* Brand + Contact Information */}
+        <div className="lg:col-span-5 space-y-5 text-right">
           <Logo variant="dark" />
-          <p className="mt-4 max-w-sm text-sm leading-7 text-navy-300">
-            {site.tagline} — فريق فني متكامل يخدم الزقازيق ومحافظة الشرقية في
-            جميع أعمال الصيانة والخدمات الفنية بضمان مكتوب.
+          <p className="max-w-md text-sm leading-7 text-zinc-300">
+            {site.description}
           </p>
 
-          <ul className="mt-5 flex flex-col gap-3 text-sm">
-            <li>
+          <div className="pt-2 space-y-3 text-sm">
+            <div className="flex items-center gap-3">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-[#13B8B0]">
+                <PhoneIcon className="h-4 w-4" />
+              </span>
               <a
                 href={telUrl}
-                className="flex items-center gap-3 transition-colors hover:text-brand-400"
+                className="font-bold text-white transition-colors hover:text-[#13B8B0]"
+                dir="ltr"
               >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/10 text-brand-400">
-                  <PhoneIcon className="h-4.5 w-4.5" />
-                </span>
-                <span dir="ltr" className="font-bold">
-                  {displayPhone}
-                </span>
+                {displayPhone}
               </a>
-            </li>
-            <li>
-              <a
-                href={`mailto:${site.email}`}
-                className="flex items-center gap-3 transition-colors hover:text-brand-400"
-              >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/10 text-brand-400">
-                  <MailIcon className="h-4.5 w-4.5" />
-                </span>
-                {site.email}
-              </a>
-            </li>
-            <li>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-emerald-400">
+                <WhatsAppIcon className="h-4 w-4" />
+              </span>
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 transition-colors hover:text-brand-400"
+                className="font-bold text-white transition-colors hover:text-emerald-400"
               >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/10 text-brand-400">
-                  <WhatsAppIcon className="h-4.5 w-4.5" />
-                </span>
-                تواصل عبر واتساب
+                محادثة واتساب مباشرة
               </a>
-            </li>
-            <li className="flex items-start gap-3 text-navy-300">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/10 text-brand-400">
-                <MapPinIcon className="h-4.5 w-4.5" />
+            </div>
+
+            <div className="flex items-center gap-3 text-zinc-300">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-[#E9AD55]">
+                <MapPinIcon className="h-4 w-4" />
               </span>
-              {site.address.display}
-            </li>
-            <li className="flex items-start gap-3 text-navy-300">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/10 text-brand-400">
-                <ClockIcon className="h-4.5 w-4.5" />
+              <span>{site.address.display}</span>
+            </div>
+
+            <div className="flex items-center gap-3 text-zinc-400 text-xs">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-zinc-400">
+                <ClockIcon className="h-4 w-4" />
               </span>
-              {site.availability}
-            </li>
-          </ul>
+              <span>{site.availability} — إدارة: {site.engineer.name}</span>
+            </div>
+          </div>
         </div>
 
-        {/* Services */}
-        <nav className="lg:col-span-2" aria-label="روابط الخدمات">
-          <h2 className="mb-4 text-base font-extrabold text-white">خدماتنا</h2>
-          <ul className="flex flex-col gap-2.5 text-sm text-navy-300">
+        {/* Services Navigation */}
+        <nav className="lg:col-span-4 text-right" aria-label="روابط الخدمات">
+          <h2 className="mb-4 text-base font-bold text-white flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[#13B8B0]"></span>
+            <span>تخصصات وخدمات الشركة</span>
+          </h2>
+          <ul className="flex flex-col gap-2.5 text-sm text-zinc-300">
             {services.map((service) => (
               <li key={service.slug}>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="transition-colors hover:text-brand-400"
+                  className="transition-colors hover:text-[#13B8B0] flex items-center gap-2"
                 >
-                  {service.shortTitle}
+                  <span className="text-[#13B8B0] text-xs">←</span>
+                  <span>{service.title}</span>
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
 
-        {/* Company */}
-        <nav className="lg:col-span-2" aria-label="روابط الشركة">
-          <h2 className="mb-4 text-base font-extrabold text-white">
-            الشركة
-          </h2>
-          <ul className="flex flex-col gap-2.5 text-sm text-navy-300">
-            {companyLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="transition-colors hover:text-brand-400"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {/* Quick Navigation & Direct Action */}
+        <div className="lg:col-span-3 text-right space-y-6">
+          <div>
+            <h2 className="mb-4 text-base font-bold text-white flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[#E9AD55]"></span>
+              <span>روابط سريعة</span>
+            </h2>
+            <ul className="flex flex-col gap-2.5 text-sm text-zinc-300">
+              {companyLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="transition-colors hover:text-[#13B8B0] flex items-center gap-2"
+                  >
+                    <span className="text-zinc-500 text-xs">•</span>
+                    <span>{link.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        {/* Newsletter */}
-        <div className="lg:col-span-4">
-          <h2 className="mb-4 text-base font-extrabold text-white">
-            اشترك في النشرة البريدية
-          </h2>
-          <p className="mb-4 text-sm leading-7 text-navy-300">
-            نصائح صيانة موسمية وتنبيهات مبكرة تساعدك على تجنب الأعطال الكبيرة.
-          </p>
-          <NewsletterForm />
-          <div className="mt-6 rounded-xl border border-white/10 bg-white/5 p-4">
-            <p className="text-sm font-bold text-brand-400">
-              تحتاج خدمة عاجلة؟
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-right space-y-2">
+            <p className="text-xs font-bold text-[#13B8B0]">
+              طلب صيانة فوري؟
+            </p>
+            <p className="text-xs text-zinc-300">
+              فريقنا جاهز لتلقي طلبات التركيب والفحص بجميع مناطق الشرقية.
             </p>
             <a
               href={telUrl}
-              className="mt-1 block text-lg font-extrabold text-white transition-colors hover:text-brand-400"
-              dir="ltr"
+              className="btn btn-turquoise w-full py-2.5 text-xs font-bold justify-center"
             >
-              {displayPhone}
+              <PhoneIcon className="h-3.5 w-3.5" />
+              <span>اتصل الآن: {displayPhone}</span>
             </a>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="shell flex flex-col items-center justify-between gap-3 py-5 text-center text-xs text-navy-300 sm:flex-row sm:text-start">
+      <div className="border-t border-navy-800">
+        <div className="shell flex flex-col items-center justify-between gap-3 py-5 text-center text-xs text-zinc-400 sm:flex-row sm:text-start">
           <p>
-            © {site.year} {site.name}. جميع الحقوق محفوظة.
+            © {site.year} {site.name} ({site.nameEn}) — تحت إدارة {site.engineer.name}. جميع الحقوق محفوظة.
           </p>
           <div className="flex items-center gap-5">
             <Link
               href="/privacy"
-              className="transition-colors hover:text-brand-400"
+              className="transition-colors hover:text-[#13B8B0]"
             >
               سياسة الخصوصية
             </Link>
             <Link
               href="/terms"
-              className="transition-colors hover:text-brand-400"
+              className="transition-colors hover:text-[#13B8B0]"
             >
               شروط الاستخدام
             </Link>

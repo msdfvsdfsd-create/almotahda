@@ -327,11 +327,63 @@ export function SearchIcon(props: IconProps) {
   );
 }
 
+export function RefrigeratorIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="5" y="2.5" width="14" height="19" rx="2" />
+      <line x1="5" y1="9.5" x2="19" y2="9.5" />
+      <line x1="8" y1="5.5" x2="8" y2="7.5" />
+      <line x1="8" y1="12.5" x2="8" y2="15.5" />
+    </svg>
+  );
+}
+
+export function OvenIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="2" />
+      <line x1="3.5" y1="7.5" x2="20.5" y2="7.5" />
+      <circle cx="7" cy="5.5" r="0.8" fill="currentColor" />
+      <circle cx="12" cy="5.5" r="0.8" fill="currentColor" />
+      <circle cx="17" cy="5.5" r="0.8" fill="currentColor" />
+      <rect x="6.5" y="10" width="11" height="8" rx="1" />
+      <path d="M9 14.5c0-1.5 1.5-2.5 3-2.5s3 1 3 2.5" />
+    </svg>
+  );
+}
+
+export function PipingIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4 8h5a3 3 0 0 1 3 3v7a3 3 0 0 0 3 3h5" />
+      <path d="M4 14h3a3 3 0 0 0 3-3V7a3 3 0 0 1 3-3h7" />
+      <circle cx="4" cy="8" r="1.5" fill="currentColor" />
+      <circle cx="4" cy="14" r="1.5" fill="currentColor" />
+      <circle cx="20" cy="4" r="1.5" fill="currentColor" />
+      <circle cx="20" cy="21" r="1.5" fill="currentColor" />
+    </svg>
+  );
+}
+
 /** Maps service icon keys from content to components. */
 export function ServiceIcon({
   name,
   ...props
-}: { name: "homeShield" | "home" | "plumbing" | "electrical" | "ac" | "painting" | "appliances" } & IconProps) {
+}: {
+  name:
+    | "homeShield"
+    | "home"
+    | "plumbing"
+    | "electrical"
+    | "ac"
+    | "piping"
+    | "wrench"
+    | "refrigerator"
+    | "washer"
+    | "oven"
+    | "painting"
+    | "appliances";
+} & IconProps) {
   switch (name) {
     case "homeShield":
       return <HomeShieldIcon {...props} />;
@@ -343,6 +395,16 @@ export function ServiceIcon({
       return <ZapIcon {...props} />;
     case "ac":
       return <SnowflakeIcon {...props} />;
+    case "piping":
+      return <PipingIcon {...props} />;
+    case "wrench":
+      return <WrenchIcon {...props} />;
+    case "refrigerator":
+      return <RefrigeratorIcon {...props} />;
+    case "washer":
+      return <WashingMachineIcon {...props} />;
+    case "oven":
+      return <OvenIcon {...props} />;
     case "painting":
       return <RollerIcon {...props} />;
     case "appliances":

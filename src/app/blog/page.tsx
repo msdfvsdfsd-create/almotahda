@@ -33,18 +33,17 @@ export default function BlogIndexPage() {
       <JsonLd data={pageSchema} />
 
       {/* Header */}
-      <section className="bg-gradient-to-b from-navy-950 to-navy-900 text-white py-16 md:py-20 text-center">
+      <section className="bg-gradient-to-b from-[#102B40] to-navy-950 text-white py-16 md:py-20 text-center">
         <div className="shell max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/15 border border-brand-500/30 text-brand-300 text-xs font-bold">
-            <SparklesIcon className="h-4 w-4 text-brand-400" />
-            <span>إرشادات ونصائح وقائية مجانية</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[#13B8B0] text-xs font-bold">
+            <SparklesIcon className="h-4 w-4" />
+            <span>إرشادات ونصائح وقائية متخصصة</span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white">
-            مدونة الصيانة والسلامة المنزلية
+            مدونة الصيانة والسلامة
           </h1>
           <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
-            مقالات عملية يكتبها فنيونا لمساعدتك في حماية منزلك وتجنب الأعطال المكلفة، مع شرح
-            العلامات التي تتطلب تدخلاً فورياً من المتخصصين.
+            مقالات وإرشادات لمساعدتك في الحفاظ على كفاءة أجهزة التكييف والتبريد والأجهزة المنزلية، وتجنب الأعطال المفاجئة.
           </p>
         </div>
       </section>

@@ -16,7 +16,7 @@ const cairo = Cairo({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#071a3d",
+  themeColor: "#102B40",
   width: "device-width",
   initialScale: 1,
 };
@@ -29,16 +29,18 @@ export const metadata: Metadata = {
   },
   description: site.description,
   keywords: [
-    "صيانة منزلية الزقازيق",
-    "فني سباكة بالزقازيق",
-    "فني كهرباء بالزقازيق",
-    "صيانة تكييف الزقازيق",
-    "صيانة غسالات وثلاجات الشرقية",
-    "دهانات بالزقازيق",
+    "صيانة تكييف",
+    "تركيب تكييف",
+    "فني تكييف",
+    "صيانة ثلاجات",
+    "صيانة غسالات",
+    "صيانة أجهزة منزلية",
+    "تمديدات مواسير التكييف",
     "المتحدة للصيانة",
-    "خدمات فنية الشرقية",
+    "صيانة تكييف بالزقازيق",
+    "صيانة أجهزة منزلية بالشرقية",
   ],
-  authors: [{ name: site.name }],
+  authors: [{ name: `${site.name} - إدارة ${site.engineer.name}` }],
   creator: site.name,
   publisher: site.name,
   formatDetection: {
@@ -87,7 +89,7 @@ export default function RootLayout({
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
       </head>
-      <body className="min-h-full flex flex-col bg-white text-navy-950 font-sans selection:bg-brand-500 selection:text-white">
+      <body className="min-h-full flex flex-col bg-[#F3F5F4] text-[#263746] font-sans selection:bg-[#087F9B] selection:text-white overflow-x-hidden">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
