@@ -173,7 +173,7 @@ export default function Header() {
                     >
                       <div className="rounded-2xl border border-zinc-200 bg-white p-3 shadow-2xl grid grid-cols-2 gap-2">
                         {services.map((service) => (
-                          <Link
+                          <Link prefetch={false}
                             key={service.slug}
                             href={`/services/${service.slug}`}
                             className="flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-teal-50/50 group"
@@ -194,7 +194,7 @@ export default function Header() {
                             </span>
                           </Link>
                         ))}
-                        <Link
+                        <Link prefetch={false}
                           href="/services"
                           className="btn btn-dark col-span-2 mt-1 w-full py-2.5 text-xs font-bold justify-center"
                         >
@@ -206,7 +206,7 @@ export default function Header() {
                   )}
                 </div>
               ) : (
-                <Link
+                <Link prefetch={false}
                   key={link.href}
                   href={link.href}
                   aria-current={isActive(link.href) ? "page" : undefined}
@@ -290,7 +290,7 @@ export default function Header() {
                 link.dropdown ? (
                   <div key={link.href} className="rounded-xl">
                     <div className="flex items-center justify-between">
-                      <Link
+                      <Link prefetch={false}
                         href={link.href}
                         aria-current={isActive(link.href) ? "page" : undefined}
                         className={`flex-1 rounded-xl px-3 py-2.5 text-[15px] font-bold ${
@@ -319,7 +319,7 @@ export default function Header() {
                       <ul className="mb-2 mt-1 flex flex-col gap-1 ps-3 border-r-2 border-teal-200 mr-2">
                         {services.map((service) => (
                           <li key={service.slug}>
-                            <Link
+                            <Link prefetch={false}
                               href={`/services/${service.slug}`}
                               className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-bold text-[#263746] transition-colors hover:bg-teal-50 hover:text-[#087F9B]"
                             >
@@ -337,7 +337,7 @@ export default function Header() {
                     )}
                   </div>
                 ) : (
-                  <Link
+                  <Link prefetch={false}
                     key={link.href}
                     href={link.href}
                     aria-current={isActive(link.href) ? "page" : undefined}

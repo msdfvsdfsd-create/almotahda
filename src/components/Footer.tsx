@@ -94,7 +94,7 @@ export default function Footer() {
           <ul className="flex flex-col gap-2.5 text-sm text-zinc-300">
             {services.map((service) => (
               <li key={service.slug}>
-                <Link
+                <Link prefetch={false}
                   href={`/services/${service.slug}`}
                   className="transition-colors hover:text-[#13B8B0] flex items-center gap-2"
                 >
@@ -116,7 +116,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-2.5 text-sm text-zinc-300">
               {companyLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
+                  <Link prefetch={false}
                     href={link.href}
                     className="transition-colors hover:text-[#13B8B0] flex items-center gap-2"
                   >
@@ -152,13 +152,13 @@ export default function Footer() {
             © {site.year} {site.name} ({site.nameEn}) — تحت إدارة {site.engineer.name}. جميع الحقوق محفوظة.
           </p>
           <div className="flex items-center gap-5">
-            <Link
+            <Link prefetch={false}
               href="/privacy"
               className="transition-colors hover:text-[#13B8B0]"
             >
               سياسة الخصوصية
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/terms"
               className="transition-colors hover:text-[#13B8B0]"
             >

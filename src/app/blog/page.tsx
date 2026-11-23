@@ -69,7 +69,7 @@ export default function BlogIndexPage() {
                   </div>
 
                   <h2 className="text-xl font-extrabold text-navy-950 group-hover:text-brand-600 transition-colors leading-snug">
-                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                    <Link prefetch={false} href={`/blog/${post.slug}`}>{post.title}</Link>
                   </h2>
 
                   <p className="text-sm text-zinc-600 leading-relaxed line-clamp-3">
@@ -78,7 +78,7 @@ export default function BlogIndexPage() {
                 </div>
 
                 <div className="p-7 pt-0 border-t border-zinc-100 flex items-center justify-between">
-                  <Link
+                  <Link prefetch={false}
                     href={`/blog/${post.slug}`}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 group-hover:underline"
                   >

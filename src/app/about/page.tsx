@@ -136,7 +136,7 @@ export default function AboutPage() {
                   <PhoneIcon className="h-4 w-4" />
                   <span>تواصل معنا: {displayPhone}</span>
                 </a>
-                <Link
+                <Link prefetch={false}
                   href="/services"
                   className="btn btn-outline-dark text-sm py-3 px-5 font-bold"
                 >

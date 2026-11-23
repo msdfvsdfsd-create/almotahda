@@ -27,7 +27,7 @@ export function LatestPosts() {
         </div>
 
         <Reveal className="mt-10 text-center">
-          <Link href="/blog" className="btn btn-dark">
+          <Link prefetch={false} href="/blog" className="btn btn-dark">
             كل المقالات
             <ArrowLeftIcon className="h-5 w-5" />
           </Link>

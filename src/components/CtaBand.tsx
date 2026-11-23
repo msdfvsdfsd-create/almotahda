@@ -52,7 +52,7 @@ export function CtaBand() {
       </div>
 
       <div className="shell relative mt-8 text-center">
-        <Link
+        <Link prefetch={false}
           href="/services"
           className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#13B8B0] transition-colors hover:text-white"
         >

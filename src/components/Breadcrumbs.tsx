@@ -26,7 +26,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
                     />
                   )}
                   {crumb.href && !last ? (
-                    <Link
+                    <Link prefetch={false}
                       href={crumb.href}
                       className="text-navy-600 underline-offset-4 transition-colors hover:text-brand-600 hover:underline"
                     >

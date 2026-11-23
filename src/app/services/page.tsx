@@ -109,7 +109,7 @@ export default function ServicesPage() {
                 </div>
 
                 <div className="p-6 pt-0 space-y-2.5">
-                  <Link
+                  <Link prefetch={false}
                     href={`/services/${service.slug}`}
                     className="btn btn-outline-dark w-full py-2.5 text-xs font-bold justify-between group-hover:bg-[#087F9B] group-hover:border-[#087F9B] group-hover:text-white transition-all"
                   >

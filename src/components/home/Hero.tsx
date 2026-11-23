@@ -94,7 +94,7 @@ export function Hero() {
                 <PhoneIcon className="h-5 w-5" />
                 اطلب الخدمة الآن
               </a>
-              <Link
+              <Link prefetch={false}
                 href="/services"
                 className="btn btn-ghost-light px-7 py-4 text-base"
               >
@@ -159,7 +159,7 @@ export function Hero() {
               <ul className="mt-7 grid grid-cols-3 gap-3 sm:grid-cols-6 lg:grid-cols-3 xl:grid-cols-6">
                 {services.map((service) => (
                   <li key={service.slug} className="text-center">
-                    <Link
+                    <Link prefetch={false}
                       href={`/services/${service.slug}`}
                       className="group flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3 transition-colors hover:border-brand-400/60 hover:bg-white/10"
                       title={service.title}

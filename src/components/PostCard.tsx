@@ -46,7 +46,7 @@ export function PostCard({ post, featured = false }: { post: Post; featured?: bo
 
   return (
     <article className="group card flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-300 hover:shadow-soft">
-      <Link
+      <Link prefetch={false}
         href={`/blog/${post.slug}`}
         className="block focus-visible:outline-offset-[-3px]"
         aria-label={post.title}
@@ -68,7 +68,7 @@ export function PostCard({ post, featured = false }: { post: Post; featured?: bo
             featured ? "text-xl" : "text-base"
           }`}
         >
-          <Link href={`/blog/${post.slug}`} className="focus-visible:outline-offset-4">
+          <Link prefetch={false} href={`/blog/${post.slug}`} className="focus-visible:outline-offset-4">
             {post.title}
           </Link>
         </h3>
@@ -77,7 +77,7 @@ export function PostCard({ post, featured = false }: { post: Post; featured?: bo
           {post.description}
         </p>
 
-        <Link
+        <Link prefetch={false}
           href={`/blog/${post.slug}`}
           className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-600"
         >

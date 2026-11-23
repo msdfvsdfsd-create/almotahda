@@ -25,7 +25,7 @@ export function HomeServices() {
         </div>
 
         <Reveal className="mt-10 text-center">
-          <Link href="/services" className="btn btn-outline-dark">
+          <Link prefetch={false} href="/services" className="btn btn-outline-dark">
             عرض جميع الخدمات
             <ArrowLeftIcon className="h-5 w-5" />
           </Link>

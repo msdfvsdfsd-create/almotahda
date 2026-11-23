@@ -32,7 +32,7 @@ export function PostListing({ page }: { page: number }) {
               className="mt-12 flex items-center justify-center gap-2"
             >
               {page > 1 && (
-                <Link
+                <Link prefetch={false}
                   href={page === 2 ? "/blog" : `/blog/page/${page - 1}`}
                   className="btn btn-outline-dark"
                   rel="prev"
@@ -45,7 +45,7 @@ export function PostListing({ page }: { page: number }) {
                 const n = i + 1;
                 const href = n === 1 ? "/blog" : `/blog/page/${n}`;
                 return (
-                  <Link
+                  <Link prefetch={false}
                     key={n}
                     href={href}
                     aria-current={n === page ? "page" : undefined}
@@ -60,7 +60,7 @@ export function PostListing({ page }: { page: number }) {
                 );
               })}
               {page < totalPages && (
-                <Link
+                <Link prefetch={false}
                   href={`/blog/page/${page + 1}`}
                   className="btn btn-outline-dark"
                   rel="next"

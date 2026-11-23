@@ -6,7 +6,7 @@ import type { Service } from "@/content/services";
 /** Service card used on the homepage, services index and related sections. */
 export function ServiceCard({ service }: { service: Service }) {
   return (
-    <Link
+    <Link prefetch={false}
       href={`/services/${service.slug}`}
       className="group card relative flex h-full flex-col overflow-hidden p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-300 hover:shadow-soft"
     >

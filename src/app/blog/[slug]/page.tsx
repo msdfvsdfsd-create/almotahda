@@ -79,11 +79,11 @@ export default async function BlogPostPage({
       <section className="bg-gradient-to-b from-[#102B40] to-navy-950 text-white py-14 md:py-20 relative">
         <div className="shell max-w-4xl space-y-4 text-right">
           <div className="flex items-center gap-2 text-xs text-zinc-300">
-            <Link href="/" className="hover:text-white transition">
+            <Link prefetch={false} href="/" className="hover:text-white transition">
               الرئيسية
             </Link>
             <span>/</span>
-            <Link href="/blog" className="hover:text-white transition">
+            <Link prefetch={false} href="/blog" className="hover:text-white transition">
               المدونة
             </Link>
             <span>/</span>
@@ -232,7 +232,7 @@ export default async function BlogPostPage({
                   <p className="text-xs text-zinc-300 leading-relaxed">
                     {relatedService.summary}
                   </p>
-                  <Link
+                  <Link prefetch={false}
                     href={`/services/${relatedService.slug}`}
                     className="btn btn-turquoise w-full text-xs font-bold py-2.5 text-center mt-2 justify-center"
                   >
@@ -248,7 +248,7 @@ export default async function BlogPostPage({
                 </h4>
                 <div className="space-y-3">
                   {morePosts.map((p) => (
-                    <Link
+                    <Link prefetch={false}
                       key={p.slug}
                       href={`/blog/${p.slug}`}
                       className="block group"

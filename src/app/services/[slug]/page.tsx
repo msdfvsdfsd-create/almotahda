@@ -78,11 +78,11 @@ export default async function ServiceDetailPage({
           <div className="max-w-3xl space-y-5 text-right">
             {/* Breadcrumbs */}
             <div className="flex items-center gap-2 text-xs text-zinc-300">
-              <Link href="/" className="hover:text-white transition">
+              <Link prefetch={false} href="/" className="hover:text-white transition">
                 الرئيسية
               </Link>
               <span>/</span>
-              <Link href="/services" className="hover:text-white transition">
+              <Link prefetch={false} href="/services" className="hover:text-white transition">
                 خدماتنا
               </Link>
               <span>/</span>
@@ -291,7 +291,7 @@ export default async function ServiceDetailPage({
                     .filter((s) => s.slug !== service.slug)
                     .map((s) => (
                       <li key={s.slug}>
-                        <Link
+                        <Link prefetch={false}
                           href={`/services/${s.slug}`}
                           className="flex items-center justify-between p-2 rounded-xl text-[#263746] hover:bg-[#F3F5F4] hover:text-[#087F9B] transition-colors"
                         >

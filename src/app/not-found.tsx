@@ -17,7 +17,7 @@ export default function NotFound() {
           للصفحة الرئيسية أو التواصل المباشر مع فريق الصيانة.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-          <Link href="/" className="btn btn-primary text-sm font-bold">
+          <Link prefetch={false} href="/" className="btn btn-primary text-sm font-bold">
             <span>العودة للرئيسية</span>
             <ArrowLeftIcon className="h-4 w-4" />
           </Link>

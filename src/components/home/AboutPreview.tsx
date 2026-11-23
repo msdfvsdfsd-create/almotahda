@@ -56,11 +56,11 @@ export function AboutPreview() {
 
           <Reveal delay={260}>
             <div className="mt-9 flex flex-wrap gap-4">
-              <Link href="/about" className="btn btn-dark">
+              <Link prefetch={false} href="/about" className="btn btn-dark">
                 اعرف المزيد عنّا
                 <ArrowLeftIcon className="h-5 w-5" />
               </Link>
-              <Link href="/contact" className="btn btn-outline-dark">
+              <Link prefetch={false} href="/contact" className="btn btn-outline-dark">
                 احجز معاينة
               </Link>
             </div>

@@ -37,7 +37,7 @@ export function Logo({
   const tagColor = isDark ? "text-zinc-400" : "text-[#718096]";
 
   return (
-    <Link
+    <Link prefetch={false}
       href={href}
       className={`group inline-flex items-center gap-3 select-none ${className}`}
       aria-label="المتحدة للصيانة - الانتقال إلى الصفحة الرئيسية"
