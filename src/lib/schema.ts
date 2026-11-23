@@ -37,6 +37,27 @@ export const organizationSchema: JsonLd = {
     addressRegion: site.address.addressRegion,
     addressCountry: site.address.addressCountry,
   },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 30.5877,
+    longitude: 31.5020,
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+      ],
+      opens: "08:00",
+      closes: "22:00",
+    },
+  ],
   priceRange: site.priceRange,
   areaServed: [
     { "@type": "City", name: "الزقازيق" },

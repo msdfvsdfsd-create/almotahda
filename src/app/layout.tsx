@@ -29,22 +29,41 @@ export const metadata: Metadata = {
   },
   description: site.description,
   keywords: [
+    "المتحدة للصيانة",
     "صيانة تكييف",
     "تركيب تكييف",
     "فني تكييف",
+    "صيانة تكييف بالزقازيق",
     "صيانة ثلاجات",
     "صيانة غسالات",
-    "صيانة أجهزة منزلية",
-    "تمديدات مواسير التكييف",
-    "المتحدة للصيانة",
-    "صيانة تكييف بالزقازيق",
+    "غسالات فوق اتوماتيك",
+    "صيانة غسالات اطباق",
+    "صيانة بوتاجازات",
+    "صيانة افران بلت ان",
     "صيانة أجهزة منزلية بالشرقية",
+    "تمديدات مواسير التكييف",
+    "شحن فريون تكييف",
+    "م. محمد علي صيانة",
   ],
   authors: [{ name: `${site.name} - إدارة ${site.engineer.name}` }],
   creator: site.name,
   publisher: site.name,
   formatDetection: {
     telephone: true,
+  },
+  verification: {
+    google: "googlee3f60a9f7d45cd99",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   openGraph: {
     type: "website",
@@ -71,6 +90,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: site.url,
   },
+  other: {
+    "geo.region": "EG-SHR",
+    "geo.placename": "الزقازيق",
+    "geo.position": "30.5877;31.5020",
+    "ICBM": "30.5877, 31.5020",
+  },
 };
 
 export default function RootLayout({
@@ -81,6 +106,7 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className={`${cairo.variable} h-full antialiased`}>
       <head>
+        <meta name="google-site-verification" content="googlee3f60a9f7d45cd99" />
         <script
           dangerouslySetInnerHTML={{
             __html: `document.documentElement.classList.add('js');`,
