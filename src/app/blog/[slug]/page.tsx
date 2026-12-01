@@ -192,7 +192,7 @@ export default async function BlogPostPage({
                   <ShieldCheckIcon className="h-5 w-5" />
                   <span>تحتاج فني صيانة متخصص لحل هذه المشكلة؟</span>
                 </div>
-                <p className="text-xs sm:text-sm text-[#718096] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
                   فريق شركة المتحدة للصيانة للتبريد والتكييف وصيانة الأجهزة المنزلية بالزقازيق والشرقية تحت إدارة م. محمد علي متاح لخدمتك فوراً.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1">

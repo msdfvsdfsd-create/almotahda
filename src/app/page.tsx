@@ -95,7 +95,7 @@ export default function HomePage() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs sm:text-sm py-3 px-4 font-bold inline-flex items-center gap-2"
+                  className="btn bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm py-3 px-4 font-bold inline-flex items-center gap-2"
                 >
                   <WhatsAppIcon className="h-4 w-4 text-white" />
                   <span>واتساب مباشر</span>
@@ -145,9 +145,9 @@ export default function HomePage() {
                     <span className="px-2.5 py-0.5 rounded-full bg-[#13B8B0]/20 text-[#13B8B0] text-[11px] font-bold border border-[#13B8B0]/30 inline-block">
                       إدارة وإشراف هندسي
                     </span>
-                    <h3 className="text-lg sm:text-xl font-black text-white">
+                    <h2 className="text-lg sm:text-xl font-black text-white">
                       {site.engineer.name}
-                    </h3>
+                    </h2>
                     <p className="text-xs text-zinc-300">
                       {site.engineer.title}
                     </p>
@@ -228,7 +228,7 @@ export default function HomePage() {
                 <h4 className="text-xs sm:text-sm font-bold text-[#102B40]">
                   خدمات تركيب وصيانة
                 </h4>
-                <p className="text-[11px] text-[#718096]">تنفيذ شامل لكافة التجهيزات</p>
+                <p className="text-[11px] text-[#475569]">تنفيذ شامل لكافة التجهيزات</p>
               </div>
             </div>
 
@@ -240,7 +240,7 @@ export default function HomePage() {
                 <h4 className="text-xs sm:text-sm font-bold text-[#102B40]">
                   تخصص في التبريد والتكييف
                 </h4>
-                <p className="text-[11px] text-[#718096]">تأسيس ومواسير وصيانة</p>
+                <p className="text-[11px] text-[#475569]">تأسيس ومواسير وصيانة</p>
               </div>
             </div>
 
@@ -252,7 +252,7 @@ export default function HomePage() {
                 <h4 className="text-xs sm:text-sm font-bold text-[#102B40]">
                   صيانة الأجهزة المنزلية
                 </h4>
-                <p className="text-[11px] text-[#718096]">غسالات، أطباق، مجففات، ثلاجات</p>
+                <p className="text-[11px] text-[#475569]">غسالات، أطباق، مجففات، ثلاجات</p>
               </div>
             </div>
 
@@ -264,7 +264,7 @@ export default function HomePage() {
                 <h4 className="text-xs sm:text-sm font-bold text-[#102B40]">
                   تواصل مباشر مع الشركة
                 </h4>
-                <p className="text-[11px] text-[#718096]">بدون وسطاء أو تأخير</p>
+                <p className="text-[11px] text-[#475569]">بدون وسطاء أو تأخير</p>
               </div>
             </div>
           </div>
@@ -282,7 +282,7 @@ export default function HomePage() {
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#102B40]">
               خدمات هندسية متخصصة في التكييف والأجهزة المنزلية
             </h2>
-            <p className="text-sm sm:text-base text-[#718096]">
+            <p className="text-sm sm:text-base text-[#475569]">
               نقدم حلولاً متكاملة تجمع بين الدقة الفنية وجودة قطع الغيار والاهتمام براحة العميل في الزقازيق والشرقية.
             </p>
           </div>
@@ -318,7 +318,7 @@ export default function HomePage() {
                     <h3 className="text-lg font-bold text-[#102B40] leading-snug">
                       {service.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#718096] leading-relaxed line-clamp-3">
+                    <p className="text-xs sm:text-sm text-[#475569] leading-relaxed line-clamp-3">
                       {service.summary}
                     </p>
                   </div>
@@ -361,7 +361,7 @@ export default function HomePage() {
                   <div className="text-xs text-[#087F9B] font-bold">
                     صاحب ومسؤول {site.name}
                   </div>
-                  <div className="text-[11px] text-[#718096]">
+                  <div className="text-[11px] text-[#475569]">
                     الزقازيق ومحافظة الشرقية
                   </div>
                 </div>
@@ -377,7 +377,7 @@ export default function HomePage() {
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#102B40] leading-tight">
                 خبرة واهتمام.. لأن راحتك تهمنا
               </h2>
-              <div className="space-y-4 text-sm sm:text-base text-[#718096] leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#475569] leading-relaxed">
                 <p>
                   تأسست <strong className="text-[#102B40]">المتحدة للصيانة (Al Motahda Maintenance)</strong> تحت إدارة <strong className="text-[#102B40]">{site.engineer.name}</strong> لتقديم نموذج عمل هندسي متميز في قطاع التبريد والتكييف وصيانة الأجهزة المنزلية.
                 </p>
@@ -493,7 +493,7 @@ export default function HomePage() {
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102B40]">
               شخّص عطل جهازك وتعرّف على الحلول المقترحة
             </h2>
-            <p className="text-sm text-[#718096]">
+            <p className="text-sm text-[#475569]">
               حدد المشكلة التي تواجه جهازك لنعرض لك السبب الهندسي المرجح وزمن الفحص المقترح.
             </p>
           </div>
@@ -513,7 +513,7 @@ export default function HomePage() {
             <h2 className="text-2xl sm:text-3xl font-black text-[#102B40]">
               تجارب حقيقية تعكس اهتمامنا بالجودة
             </h2>
-            <p className="text-sm text-[#718096]">
+            <p className="text-sm text-[#475569]">
               نفتخر بخدمة أهالي الزقازيق ومحافظة الشرقية، ونسعد دائماً بتلقي ملاحظاتكم وتقييماتكم المباشرة بعد كل زيارة صيانة.
             </p>
           </div>
@@ -525,7 +525,7 @@ export default function HomePage() {
             <h3 className="text-lg font-bold text-[#102B40]">
               هل تلقيت خدمة صيانة من المتحدة مؤخراً؟
             </h3>
-            <p className="text-xs sm:text-sm text-[#718096] max-w-md mx-auto leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#475569] max-w-md mx-auto leading-relaxed">
               رأيك يساعدنا على تطوير جودة الخدمة باستمرار. شاركنا تجربتك وتقييمك لعمل الفني عبر واتساب لنشرها في هذا القسم.
             </p>
             <div className="pt-2">
@@ -558,7 +558,7 @@ export default function HomePage() {
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#102B40]">
                 احجز موعد الصيانة بكل سهولة
               </h2>
-              <p className="text-sm text-[#718096] leading-relaxed">
+              <p className="text-sm text-[#475569] leading-relaxed">
                 سجل بيانات طلبك عبر النموذج، وسيقوم <strong className="text-[#102B40]">{site.engineer.name}</strong> بمتابعة طلبك والاتصال بك لتحديد الموعد المناسب لزيارة الفحص.
               </p>
 
@@ -571,7 +571,7 @@ export default function HomePage() {
                     <PhoneIcon className="h-5 w-5" />
                   </span>
                   <div>
-                    <span className="text-xs text-[#718096] block">رقم الاتصال المباشر (1)</span>
+                    <span className="text-xs text-[#475569] block">رقم الاتصال المباشر (1)</span>
                     <span className="text-base font-black text-[#102B40]" dir="ltr">
                       {displayPhone}
                     </span>
@@ -586,7 +586,7 @@ export default function HomePage() {
                     <PhoneIcon className="h-5 w-5" />
                   </span>
                   <div>
-                    <span className="text-xs text-[#718096] block">رقم الاتصال والمتابعة (2)</span>
+                    <span className="text-xs text-[#475569] block">رقم الاتصال والمتابعة (2)</span>
                     <span className="text-base font-black text-[#102B40]" dir="ltr">
                       {displayPhone2}
                     </span>
@@ -605,7 +605,7 @@ export default function HomePage() {
                     <WhatsAppIcon className="h-5 w-5" />
                   </span>
                   <div>
-                    <span className="text-xs text-[#718096] block">المحادثة عبر واتساب</span>
+                    <span className="text-xs text-[#475569] block">المحادثة عبر واتساب</span>
                     <span className="text-sm font-bold text-emerald-700">
                       رد ومتابعة سريعة
                     </span>
@@ -617,7 +617,7 @@ export default function HomePage() {
                     <MapPinIcon className="h-5 w-5" />
                   </span>
                   <div>
-                    <span className="text-xs text-[#718096] block">نطاق الخدمة</span>
+                    <span className="text-xs text-[#475569] block">نطاق الخدمة</span>
                     <span className="text-sm font-bold text-[#102B40]">
                       الزقازيق وكافة مراكز وقرى محافظة الشرقية
                     </span>
@@ -633,7 +633,7 @@ export default function HomePage() {
                   <h3 className="text-lg font-black text-[#102B40]">
                     نموذج طلب صيانة أو تركيب
                   </h3>
-                  <p className="text-xs text-[#718096]">
+                  <p className="text-xs text-[#475569]">
                     يرجى تعبئة البيانات بدقة لنتمكن من توفير الفني وقطع الغيار المناسبة.
                   </p>
                 </div>
@@ -672,7 +672,7 @@ export default function HomePage() {
             <h2 className="text-2xl sm:text-3xl font-black text-[#102B40]">
               بطاقة التعريف الرسمية لخدمات الصيانة
             </h2>
-            <p className="text-sm text-[#718096]">
+            <p className="text-sm text-[#475569]">
               إشراف هندسي مباشر تحت إدارة م. محمد علي — التبريد والتكييف وصيانة كافة الأجهزة المنزلية
             </p>
           </div>

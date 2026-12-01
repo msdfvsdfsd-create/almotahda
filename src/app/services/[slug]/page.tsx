@@ -157,7 +157,7 @@ export default async function ServiceDetailPage({
                 <h2 className="text-2xl sm:text-3xl font-black text-[#102B40]">
                   تفاصيل تنفيذ خدمة {service.shortTitle}
                 </h2>
-                <div className="space-y-4 text-sm sm:text-base text-[#718096] leading-relaxed">
+                <div className="space-y-4 text-sm sm:text-base text-[#475569] leading-relaxed">
                   {service.description.map((p, i) => (
                     <p key={i}>{p}</p>
                   ))}
@@ -202,7 +202,7 @@ export default async function ServiceDetailPage({
                         </span>
                         <h4 className="font-bold text-sm text-[#102B40]">{step.title}</h4>
                       </div>
-                      <p className="text-xs text-[#718096] leading-relaxed">
+                      <p className="text-xs text-[#475569] leading-relaxed">
                         {step.text}
                       </p>
                     </div>
@@ -275,7 +275,7 @@ export default async function ServiceDetailPage({
                 <h3 className="font-black text-base text-[#102B40]">
                   حجز فحص {service.shortTitle}
                 </h3>
-                <p className="text-xs text-[#718096]">
+                <p className="text-xs text-[#475569]">
                   املأ النموذج وسنتواصل معك فوراً لتأكيد الزيارة الفنية.
                 </p>
                 <ContactForm defaultService={service.slug} />

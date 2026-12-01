@@ -77,7 +77,7 @@ export default function AboutPage() {
                   <div className="text-xs text-[#087F9B] font-bold">
                     صاحب ومسؤول {site.name}
                   </div>
-                  <div className="text-xs text-[#718096]">
+                  <div className="text-xs text-[#475569]">
                     التبريد والتكييف وصيانة الأجهزة المنزلية
                   </div>
                 </div>
@@ -93,7 +93,7 @@ export default function AboutPage() {
               <h2 className="text-2xl sm:text-3xl font-black text-[#102B40] leading-tight">
                 التزام هندسي بالجودة واهتمام مباشر براحة العميل
               </h2>
-              <div className="space-y-4 text-sm sm:text-base text-[#718096] leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#475569] leading-relaxed">
                 <p>
                   تأسست <strong className="text-[#102B40]">المتحدة للصيانة (Al Motahda Maintenance)</strong> لتقديم خدمات صيانة متخصصة وموثوقة تعتمد على الأسس الفنية السليمة.
                 </p>
@@ -159,7 +159,7 @@ export default function AboutPage() {
           <h2 className="text-2xl sm:text-3xl font-black text-[#102B40]">
             نخدم الزقازيق وكافة مراكز محافظة الشرقية
           </h2>
-          <p className="text-sm text-[#718096] leading-relaxed">
+          <p className="text-sm text-[#475569] leading-relaxed">
             يتحرك فريق العمل لتنفيذ أعمال التركيبات والتجهيزات وفحص الأعطال المنزلية في الزقازيق، القنايات، بلبيس، منيا القمح، ديرب نجم، أبو حماد، وكافة القرى المجاورة.
           </p>
           <div className="pt-2 flex justify-center">

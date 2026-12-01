@@ -67,7 +67,7 @@ export default function ContactPage() {
                     <PhoneIcon className="h-6 w-6" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-[#718096]">رقم الاتصال المباشر (1)</div>
+                    <div className="text-xs font-bold text-[#475569]">رقم الاتصال المباشر (1)</div>
                     <div className="text-xl font-black text-[#102B40] group-hover:text-[#087F9B] transition" dir="ltr">
                       {displayPhone}
                     </div>
@@ -83,7 +83,7 @@ export default function ContactPage() {
                     <PhoneIcon className="h-6 w-6" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-[#718096]">رقم الاتصال والمتابعة (2)</div>
+                    <div className="text-xs font-bold text-[#475569]">رقم الاتصال والمتابعة (2)</div>
                     <div className="text-xl font-black text-[#102B40] group-hover:text-[#087F9B] transition" dir="ltr">
                       {displayPhone2}
                     </div>
@@ -135,7 +135,7 @@ export default function ContactPage() {
                   <h2 className="text-xl font-black text-[#102B40]">
                     سجل بيانات طلب الصيانة
                   </h2>
-                  <p className="text-xs text-[#718096]">
+                  <p className="text-xs text-[#475569]">
                     يرجى تزويدنا بالبيانات وسيقوم المسؤول بالاتصال بك لتحديد موعد الكشف.
                   </p>
                 </div>

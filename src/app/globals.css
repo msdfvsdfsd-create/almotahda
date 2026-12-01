@@ -8,7 +8,7 @@
    Background: #F3F5F4
    Card Background: #FFFFFF
    Main Text: #263746
-   Secondary Text: #718096
+   Secondary Text: #475569
    Accent Gold: #E9AD55
    ========================================================================== */
 @theme {
@@ -18,7 +18,7 @@
   --color-bg-light: #F3F5F4;
   --color-card-bg: #FFFFFF;
   --color-text-main: #263746;
-  --color-text-muted: #718096;
+  --color-text-muted: #475569;
   --color-accent-gold: #E9AD55;
 
   --color-navy-950: #0a1c2a;
@@ -232,7 +232,8 @@
 
   .btn-turquoise {
     background: #13B8B0;
-    color: #FFFFFF;
+    color: #0a1c2a;
+    font-weight: 700;
     box-shadow: var(--shadow-turquoise);
   }
   .btn-turquoise:hover {
@@ -278,8 +279,8 @@
     align-items: center;
     gap: 0.45rem;
     background: rgba(8, 127, 155, 0.08);
-    color: #087F9B;
-    border: 1px solid rgba(8, 127, 155, 0.2);
+    color: #066277;
+    border: 1px solid rgba(8, 127, 155, 0.25);
     font-weight: 700;
     font-size: 0.82rem;
     border-radius: 999px;

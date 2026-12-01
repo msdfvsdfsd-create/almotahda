@@ -188,7 +188,7 @@ export default function Header() {
                               <span className="text-sm font-bold text-[#102B40] group-hover:text-[#087F9B] transition-colors">
                                 {service.shortTitle}
                               </span>
-                              <span className="mt-0.5 text-xs text-[#718096] line-clamp-1">
+                              <span className="mt-0.5 text-xs text-[#475569] line-clamp-1">
                                 {service.tagline}
                               </span>
                             </span>
@@ -373,7 +373,7 @@ export default function Header() {
                 <WhatsAppIcon className="h-4 w-4" />
                 <span>محادثة واتساب سريعة</span>
               </a>
-              <p className="flex items-center justify-center gap-1.5 text-center text-xs text-[#718096] pt-1">
+              <p className="flex items-center justify-center gap-1.5 text-center text-xs text-[#475569] pt-1">
                 <MapPinIcon className="h-3.5 w-3.5 text-[#087F9B]" />
                 {site.address.display}
               </p>

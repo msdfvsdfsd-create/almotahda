@@ -157,7 +157,7 @@ export function InteractiveTroubleshooter() {
               {selected.label}
             </h3>
           </div>
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[#718096] bg-white px-3 py-1.5 rounded-full border border-zinc-200">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#475569] bg-white px-3 py-1.5 rounded-full border border-zinc-200">
             <ClockIcon className="h-4 w-4 text-[#087F9B]" />
             <span>{selected.timeframe}</span>
           </div>
@@ -195,7 +195,7 @@ export function InteractiveTroubleshooter() {
 
         {/* Action strip */}
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-zinc-200">
-          <div className="text-xs text-[#718096] space-y-1 text-center sm:text-right">
+          <div className="text-xs text-[#475569] space-y-1 text-center sm:text-right">
             <p className="font-semibold text-[#102B40]">
               فحص مباشر تحت إدارة <strong>{site.engineer.name}</strong>
             </p>

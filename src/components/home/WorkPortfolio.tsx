@@ -139,7 +139,7 @@ export function WorkPortfolio() {
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#102B40]">
             أنظمة وأجهزة نغطي صيانتها وتجهيزها
           </h2>
-          <p className="text-sm sm:text-base text-[#718096] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
             نماذج توضيحية للأجهزة والأنظمة التي يتعامل معها الفريق بمهارة، مع الالتزام بالمعايير الفنية السليمة لكل جهاز.
           </p>
 
@@ -211,7 +211,7 @@ export function WorkPortfolio() {
                   <h3 className="text-base font-bold text-[#102B40]">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-[#718096] leading-relaxed">
+                  <p className="text-xs text-[#475569] leading-relaxed">
                     {item.details}
                   </p>
                 </div>

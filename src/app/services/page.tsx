@@ -90,7 +90,7 @@ export default function ServicesPage() {
                       </p>
                     </div>
 
-                    <p className="text-xs sm:text-sm text-[#718096] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
                       {service.summary}
                     </p>
 

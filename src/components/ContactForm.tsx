@@ -264,7 +264,7 @@ export default function ContactForm({
         <span>{status === "loading" ? "جاري تجهيز الطلب..." : "إرسال وتأكيد الطلب عبر واتساب"}</span>
       </button>
 
-      <div className="flex items-center justify-between pt-1 text-[11px] text-[#718096]">
+      <div className="flex items-center justify-between pt-1 text-[11px] text-[#475569]">
         <span>تواصل مباشر دون وسطاء مع م. محمد علي</span>
         <span>استجابة ومتابعة سريعة</span>
       </div>

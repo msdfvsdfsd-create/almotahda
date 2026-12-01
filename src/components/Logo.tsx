@@ -34,13 +34,13 @@ export function Logo({
   const isDark = variant === "dark";
   const titleColor = isDark ? "text-white" : "text-[#102B40]";
   const subColor = isDark ? "text-[#13B8B0]" : "text-[#087F9B]";
-  const tagColor = isDark ? "text-zinc-400" : "text-[#718096]";
+  const tagColor = isDark ? "text-zinc-400" : "text-[#475569]";
 
   return (
     <Link prefetch={false}
       href={href}
       className={`group inline-flex items-center gap-3 select-none ${className}`}
-      aria-label="المتحدة للصيانة - الانتقال إلى الصفحة الرئيسية"
+      aria-label={`${site.name} - ${site.nameEn}`}
     >
       <LogoMark className="h-11 w-11 transition-transform duration-300 group-hover:scale-105" />
       <span className="flex flex-col leading-tight text-right">
