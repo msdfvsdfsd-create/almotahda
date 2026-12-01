@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
-import { serviceSlugs } from "@/content/services";
+import { services } from "@/content/services";
 import { postSlugs } from "@/content/posts";
 
 export const dynamic = "force-static";
@@ -51,8 +51,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const serviceRoutes: MetadataRoute.Sitemap = serviceSlugs.map((slug) => ({
-    url: `${baseUrl}/services/${slug}`,
+  const serviceRoutes: MetadataRoute.Sitemap = services.map((service) => ({
+    url: `${baseUrl}/services/${service.slug}`,
     changeFrequency: "weekly",
     priority: 0.85,
   }));
