@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { publishedAreas } from "@/content/areas";
 import type { Post } from "@/content/posts";
 import type { Service } from "@/content/services";
 import type { Faq } from "@/content/faqs";
@@ -33,6 +34,11 @@ export const organizationSchema: JsonLd = {
   },
   address: {
     "@type": "PostalAddress",
+    // streetAddress is emitted only once the owner confirms the exact address
+    // (needed for the Google Business Profile / NAP consistency).
+    ...(site.address.streetAddress
+      ? { streetAddress: site.address.streetAddress }
+      : {}),
     addressLocality: site.address.addressLocality,
     addressRegion: site.address.addressRegion,
     addressCountry: site.address.addressCountry,
@@ -61,8 +67,11 @@ export const organizationSchema: JsonLd = {
   priceRange: site.priceRange,
   areaServed: [
     { "@type": "City", name: "الزقازيق" },
+    ...publishedAreas.map((area) => ({ "@type": "City", name: area.name })),
     { "@type": "AdministrativeArea", name: "محافظة الشرقية" },
   ],
+  // sameAs stays empty until real social profiles exist (owner's call).
+  ...(site.social.length > 0 ? { sameAs: [...site.social] } : {}),
 };
 
 /** WebSite */
@@ -103,7 +112,7 @@ export function articleSchema(post: Post): JsonLd {
     datePublished: post.date,
     dateModified: post.modified,
     inLanguage: "ar",
-    image: absoluteUrl("/images/brand-signage.png"),
+    image: absoluteUrl("/images/brand-signage.jpg"),
     mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
     articleSection: post.category,
     author: {

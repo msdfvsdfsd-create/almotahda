@@ -71,7 +71,7 @@ export function AboutPreview() {
         <Reveal className="relative" delay={120}>
           <div className="relative overflow-hidden rounded-[2rem] border border-navy-100 shadow-soft">
             <Image
-              src="/images/brand-signage.png"
+              src="/images/brand-signage.jpg"
               alt="لافتة المتحدة للصيانة والخدمات الفنية المضيئة في مقر الشركة"
               width={1536}
               height={1024}

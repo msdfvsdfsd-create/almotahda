@@ -19,7 +19,7 @@ import {
 } from "@/components/icons";
 
 export const metadata = pageMetadata({
-  title: "من نحن | شركة المتحدة للصيانة (Al Motahda Maintenance)",
+  title: "من نحن: صيانة تكييف وأجهزة منزلية بالزقازيق",
   description:
     "تعرف على شركة المتحدة للصيانة للتبريد والتكييف والأجهزة المنزلية بالزقازيق والشرقية تحت إدارة م. محمد علي: فلسفتنا، تخصصاتنا، والتزامنا بالجودة.",
   path: "/about",

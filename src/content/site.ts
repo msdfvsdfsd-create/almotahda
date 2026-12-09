@@ -45,6 +45,10 @@ export const site = {
   locale: "ar_EG",
   type: "HomeAndConstructionBusiness" as const,
   year: 2026,
+  /** Bumped whenever page copy changes; feeds sitemap lastmod. */
+  updatedAt: "2026-12-09",
+  /** Filled by the owner once a Google Business Profile and social pages exist. */
+  social: [] as string[],
 } as const;
 
 export type Site = typeof site;
@@ -59,6 +63,8 @@ export const navLinks: readonly NavLink[] = [
   { href: "/", label: "الرئيسية" },
   { href: "/about", label: "من نحن" },
   { href: "/services", label: "خدماتنا", dropdown: true },
+  { href: "/areas", label: "مناطق الخدمة" },
+  { href: "/blog", label: "المقالات" },
   { href: "/#portfolio", label: "أعمالنا" },
   { href: "/contact", label: "تواصل معنا" },
 ];
