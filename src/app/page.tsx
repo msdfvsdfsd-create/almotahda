@@ -23,6 +23,8 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { ContactForm } from "@/components/ContactForm";
 import { InteractiveTroubleshooter } from "@/components/home/InteractiveTroubleshooter";
 import { WorkPortfolio } from "@/components/home/WorkPortfolio";
+import { LatestPosts } from "@/components/home/LatestPosts";
+import { publishedAreas } from "@/content/areas";
 
 export default function HomePage() {
   const homeFaqs = generalFaqs.slice(0, 5);
@@ -658,8 +660,69 @@ export default function HomePage() {
           </div>
 
           <FaqAccordion faqs={homeFaqs} />
+
+          <div className="text-center">
+            <Link
+              prefetch={false}
+              href="/faq"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#087F9B] underline-offset-4 hover:underline"
+            >
+              كل الأسئلة الشائعة
+              <ArrowLeftIcon className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
+
+      {/* 10b. SERVICE AREAS */}
+      <section className="py-16 bg-[#F3F5F4] border-t border-zinc-200/80">
+        <div className="shell">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="eyebrow">
+                <MapPinIcon className="h-4 w-4" />
+                مناطق الخدمة
+              </span>
+              <h2 className="mt-3 text-2xl sm:text-3xl font-black text-[#102B40]">
+                بنشتغل فين في محافظة الشرقية؟
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-7 text-[#475569]">
+                مقرنا في الزقازيق، وبننسّق زيارات لباقي مراكز الشرقية بالتنسيق
+                المسبق للمواعيد.
+              </p>
+            </div>
+            <Link
+              prefetch={false}
+              href="/areas"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#087F9B] underline-offset-4 hover:underline"
+            >
+              كل المناطق
+              <ArrowLeftIcon className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {publishedAreas.map((area) => (
+              <Link
+                prefetch={false}
+                key={area.slug}
+                href={`/areas/${area.slug}`}
+                className="group rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-[#087F9B]"
+              >
+                <p className="text-base font-black text-[#102B40] group-hover:text-[#087F9B]">
+                  {area.name}
+                </p>
+                <p className="mt-1 text-xs text-zinc-500">
+                  حوالي {area.distanceKm} كم من الزقازيق
+                </p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10c. LATEST ARTICLES */}
+      <LatestPosts />
 
       {/* 11. OFFICIAL COMPANY BANNER */}
       <section className="py-16 bg-[#F3F5F4] border-t border-zinc-200">

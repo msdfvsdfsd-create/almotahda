@@ -2,35 +2,35 @@
 
 import { useState, type FormEvent } from "react";
 import { CheckIcon, SendIcon } from "./icons";
+import { site } from "@/content/site";
 
-type Status = "idle" | "loading" | "success" | "error";
+type Status = "idle" | "loading" | "success";
 
-/** Newsletter signup — posts to /api/newsletter (validated + rate-limited). */
+/**
+ * Newsletter signup. The site is a static export, so there is no server route
+ * to post to: the form hands the address to WhatsApp, the same channel the
+ * contact form uses, and nothing is stored on the site.
+ */
 export default function NewsletterForm() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
 
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (status === "loading") return;
-    setStatus("loading");
 
-    try {
-      const res = await fetch("/api/newsletter", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      if (!res.ok) throw new Error("request failed");
-      setStatus("success");
-      setEmail("");
-    } catch {
-      setStatus("error");
+    const text = `السلام عليكم، عايز أشترك في نصائح الصيانة والعروض الموسمية من المتحدة.${email ? `\nالبريد: ${email}` : ""}`;
+    const url = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+
+    if (typeof window !== "undefined") {
+      window.open(url, "_blank", "noopener,noreferrer");
     }
+    setStatus("success");
+    setEmail("");
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate={false}>
+    <form onSubmit={onSubmit} noValidate>
       <div className="flex overflow-hidden rounded-xl border border-white/15 bg-white/5 focus-within:border-brand-400">
         <label htmlFor="newsletter-email" className="sr-only">
           بريدك الإلكتروني
@@ -39,9 +39,8 @@ export default function NewsletterForm() {
           id="newsletter-email"
           name="email"
           type="email"
-          required
           autoComplete="email"
-          placeholder="ادخل بريدك الإلكتروني"
+          placeholder="ادخل بريدك الإلكتروني (اختياري)"
           value={email}
           onChange={(e) => {
             setEmail(e.target.value);
@@ -49,20 +48,10 @@ export default function NewsletterForm() {
           }}
           className="min-w-0 flex-1 bg-transparent px-4 py-3 text-sm text-white placeholder:text-navy-300 focus:outline-none"
         />
-        {/* honeypot — hidden from humans, tempting for bots */}
-        <input
-          type="text"
-          name="website"
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden="true"
-          className="hidden"
-        />
         <button
           type="submit"
-          disabled={status === "loading"}
-          className="grid w-14 shrink-0 place-items-center bg-brand-500 text-white transition-colors hover:bg-brand-600 disabled:opacity-60"
-          aria-label="اشترك في النشرة"
+          className="grid w-14 shrink-0 place-items-center bg-brand-500 text-white transition-colors hover:bg-brand-600"
+          aria-label="اشترك في نصائح الصيانة"
         >
           {status === "success" ? (
             <CheckIcon className="h-5 w-5" />
@@ -75,17 +64,12 @@ export default function NewsletterForm() {
       <p
         aria-live="polite"
         className={`mt-2.5 min-h-5 text-xs ${
-          status === "error"
-            ? "text-brand-300"
-            : status === "success"
-              ? "text-emerald-400"
-              : "text-navy-300"
+          status === "success" ? "text-emerald-400" : "text-navy-300"
         }`}
       >
-        {status === "success" && "تم الاشتراك بنجاح، شكرًا لك!"}
-        {status === "error" && "تعذّر الاشتراك حاليًا، جرّب مرة أخرى لاحقًا."}
-        {status === "idle" && "نصائح صيانة وعروض موسمية — بدون رسائل مزعجة."}
-        {status === "loading" && "جارٍ الاشتراك…"}
+        {status === "success"
+          ? "فتحنا لك واتساب — ابعت الرسالة وهنضيفك."
+          : "نصائح صيانة وعروض موسمية على واتساب — بدون رسائل مزعجة."}
       </p>
     </form>
   );

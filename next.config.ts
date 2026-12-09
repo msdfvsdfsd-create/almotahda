@@ -62,17 +62,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  async redirects() {
-    return [
-      // Legacy/alternate hostnames → canonical domain (SEO consolidation).
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.almotahda.com" }],
-        destination: "https://almotahda.com/:path*",
-        permanent: true,
-      },
-    ];
-  },
 };
 
 export default nextConfig;

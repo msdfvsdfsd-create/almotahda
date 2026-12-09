@@ -7,6 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
+import { Analytics } from "@/components/Analytics";
 
 const cairo = Cairo({
   variable: "--font-cairo",
@@ -74,9 +75,9 @@ export const metadata: Metadata = {
     description: site.description,
     images: [
       {
-        url: "/images/brand-signage.png",
+        url: "/images/brand-signage.jpg",
         width: 1200,
-        height: 630,
+        height: 800,
         alt: site.name,
       },
     ],
@@ -85,7 +86,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: site.name,
     description: site.description,
-    images: ["/images/brand-signage.png"],
+    images: ["/images/brand-signage.jpg"],
   },
   alternates: {
     canonical: site.url,
@@ -120,6 +121,7 @@ export default function RootLayout({
         <main className="flex-1 pb-16 sm:pb-0">{children}</main>
         <Footer />
         <FloatingActions />
+        <Analytics />
       </body>
     </html>
   );

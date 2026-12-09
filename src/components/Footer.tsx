@@ -18,6 +18,10 @@ const companyLinks = [
   { href: "/", label: "الرئيسية" },
   { href: "/about", label: "من نحن" },
   { href: "/services", label: "خدماتنا" },
+  { href: "/areas", label: "مناطق الخدمة" },
+  { href: "/blog", label: "المقالات" },
+  { href: "/faq", label: "الأسئلة الشائعة" },
+  { href: "/what-we-do", label: "نطاق الخدمة" },
   { href: "/#portfolio", label: "أعمالنا" },
   { href: "/contact", label: "تواصل معنا" },
 ];
