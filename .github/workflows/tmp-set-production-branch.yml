@@ -1,6 +1,8 @@
 name: TEMP set production branch
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   fix:
