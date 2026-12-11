@@ -167,6 +167,24 @@ export default async function BlogPostPage({
                         ))}
                       </ol>
                     );
+                  case "link":
+                    return (
+                      <div
+                        key={idx}
+                        className="my-4 rounded-2xl border border-teal-100 bg-teal-50/60 p-5 text-right"
+                      >
+                        <Link
+                          prefetch={false}
+                          href={block.href}
+                          className="text-sm font-black text-[#087F9B] underline-offset-4 hover:underline"
+                        >
+                          {block.title}
+                        </Link>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#263746]">
+                          {block.text}
+                        </p>
+                      </div>
+                    );
                   case "note":
                     return (
                       <div

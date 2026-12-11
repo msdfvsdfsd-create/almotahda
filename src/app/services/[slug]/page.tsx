@@ -8,6 +8,8 @@ import {
   type Service,
 } from "@/content/services";
 import { serviceFaqs, generalFaqs } from "@/content/faqs";
+import { getPostBySlug } from "@/content/posts";
+import { PostCard } from "@/components/PostCard";
 import { site, displayPhone } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
@@ -66,6 +68,10 @@ export default async function ServiceDetailPage({
   const schema = serviceSchema(service);
 
   const faqs = serviceFaqs[service.slug] || generalFaqs.slice(0, 3);
+
+  const relatedPosts = (service.relatedPosts ?? [])
+    .map((slug) => getPostBySlug(slug))
+    .filter((post): post is NonNullable<typeof post> => Boolean(post));
 
   return (
     <>
@@ -306,6 +312,21 @@ export default async function ServiceDetailPage({
           </div>
         </div>
       </section>
+
+      {relatedPosts.length > 0 && (
+        <section className="pb-16 sm:pb-20">
+          <div className="shell">
+            <h2 className="text-xl font-black text-[#102B40] sm:text-2xl">
+              مقالات عن {service.shortTitle}
+            </h2>
+            <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {relatedPosts.map((post) => (
+                <PostCard key={post.slug} post={post} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }
