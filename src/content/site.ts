@@ -46,9 +46,16 @@ export const site = {
   type: "HomeAndConstructionBusiness" as const,
   year: 2026,
   /** Bumped whenever page copy changes; feeds sitemap lastmod. */
-  updatedAt: "2026-12-09",
-  /** Filled by the owner once a Google Business Profile and social pages exist. */
-  social: [] as string[],
+  updatedAt: "2026-12-11",
+  /**
+   * Company-owned profiles only. Feeds the footer links and the Organization
+   * `sameAs` list. The owner supplied the Facebook Page link on 11 Dec 2026;
+   * it is the page named "المتحدة لصيانه الاجهزة المنزليه" (id 61596167054749).
+   * Add Google Business Profile / other profiles here once they exist.
+   */
+  social: [
+    "https://www.facebook.com/people/%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9-%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D9%87-%D8%A7%D9%84%D8%A7%D8%AC%D9%87%D8%B2%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D9%87/61596167054749/",
+  ] as string[],
 } as const;
 
 export type Site = typeof site;

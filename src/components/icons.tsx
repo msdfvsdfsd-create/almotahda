@@ -299,6 +299,14 @@ export function WhatsAppIcon(props: IconProps) {
   );
 }
 
+export function FacebookIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M14.6 8.9h2.1V6.1h-2.4c-2.2 0-3.7 1.4-3.7 3.7v1.7H8.3v2.8h2.3V21h3.1v-6.7h2.3l.4-2.8h-2.7V10c0-.8.3-1.1 1-1.1z" />
+    </svg>
+  );
+}
+
 export function ClipboardIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>
