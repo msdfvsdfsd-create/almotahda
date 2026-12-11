@@ -6,6 +6,7 @@ import {
   MapPinIcon,
   PhoneIcon,
   WhatsAppIcon,
+  FacebookIcon,
   ArrowLeftIcon,
 } from "./icons";
 import { services } from "@/content/services";
@@ -13,6 +14,8 @@ import { displayPhone, displayPhone2, site } from "@/content/site";
 
 const whatsappUrl = `https://wa.me/${site.whatsapp}`;
 const telUrl = `tel:${site.phoneHref}`;
+// Only renders when a company-owned profile exists in site.social.
+const facebookUrl = site.social[0];
 
 const companyLinks = [
   { href: "/", label: "الرئيسية" },
@@ -72,6 +75,22 @@ export default function Footer() {
                 محادثة واتساب مباشرة
               </a>
             </div>
+
+            {facebookUrl ? (
+              <div className="flex items-center gap-3">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-[#1877F2]">
+                  <FacebookIcon className="h-4 w-4" />
+                </span>
+                <a
+                  href={facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-white transition-colors hover:text-[#1877F2]"
+                >
+                  صفحتنا على فيسبوك
+                </a>
+              </div>
+            ) : null}
 
             <div className="flex items-center gap-3 text-zinc-300">
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-[#E9AD55]">
