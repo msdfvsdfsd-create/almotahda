@@ -46,7 +46,7 @@ export const site = {
   type: "HomeAndConstructionBusiness" as const,
   year: 2026,
   /** Bumped whenever page copy changes; feeds sitemap lastmod. */
-  updatedAt: "2026-12-09",
+  updatedAt: "2026-12-13",
   /** Filled by the owner once a Google Business Profile and social pages exist. */
   social: [] as string[],
 } as const;

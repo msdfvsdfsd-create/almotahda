@@ -197,10 +197,10 @@ export default async function AreaPage({
               <div className="rounded-2xl bg-[#102B40] p-6 text-white">
                 <p className="flex items-center gap-2 text-sm font-bold">
                   <MapPinIcon className="h-4 w-4 text-[#13B8B0]" />
-                  المسافة من {site.address.addressLocality}
+                  {area.isBase ? "مقر الشركة" : `المسافة من ${site.address.addressLocality}`}
                 </p>
                 <p className="mt-2 text-2xl font-black text-white">
-                  حوالي {area.distanceKm} كم
+                  {area.isBase ? area.nameFull : `حوالي ${area.distanceKm} كم`}
                 </p>
                 <a
                   href={`tel:${site.phoneHref}`}

@@ -252,6 +252,9 @@ export const servicesBySlug: Record<string, Service> = Object.fromEntries(
 );
 
 /** Legacy aliases to preserve existing backlinks and avoid 404s */
+/** Legacy alias slug -> canonical service slug. Each alias now 301s in
+ *  public/_redirects instead of rendering a duplicate page, so this map is kept
+ *  only so old references resolve in code. Do not add new entries. */
 export const legacyServiceAliases: Record<string, string> = {
   "ac-installation": "ac-repair",
   "ac-piping": "ac-repair",
@@ -264,10 +267,7 @@ export const legacyServiceAliases: Record<string, string> = {
   painting: "oven-repair",
 };
 
-export const serviceSlugs = [
-  ...services.map((s) => s.slug),
-  ...Object.keys(legacyServiceAliases),
-];
+export const serviceSlugs = services.map((s) => s.slug);
 
 export function getServiceBySlug(slug: string): Service | undefined {
   if (servicesBySlug[slug]) {

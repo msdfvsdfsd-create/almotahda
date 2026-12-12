@@ -54,7 +54,9 @@ export default function AreasPage() {
                       {area.nameFull}
                     </h2>
                     <p className="text-xs text-zinc-500">
-                      حوالي {area.distanceKm} كم من {site.address.addressLocality}
+                      {area.isBase
+                        ? "مقر الشركة"
+                        : `حوالي ${area.distanceKm} كم من ${site.address.addressLocality}`}
                     </p>
                   </div>
                 </div>

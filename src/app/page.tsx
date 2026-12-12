@@ -713,7 +713,7 @@ export default function HomePage() {
                   {area.name}
                 </p>
                 <p className="mt-1 text-xs text-zinc-500">
-                  حوالي {area.distanceKm} كم من الزقازيق
+                  {area.isBase ? "مقر الشركة" : `حوالي ${area.distanceKm} كم من الزقازيق`}
                 </p>
               </Link>
             ))}
