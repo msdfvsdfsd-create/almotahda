@@ -142,7 +142,7 @@ export function serviceSchema(service: Service): JsonLd {
     image: absoluteUrl(service.image),
     provider: { "@id": `${site.url}/#organization` },
     areaServed: [
-      { "@type": "City", name: "الزقازيق" },
+      ...publishedAreas.map((area) => ({ "@type": "City", name: area.name })),
       { "@type": "AdministrativeArea", name: "محافظة الشرقية" },
     ],
     availableChannel: {

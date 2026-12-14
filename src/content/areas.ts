@@ -385,7 +385,6 @@ export const areas: Area[] = [
     distanceKm: 39,
     coverageNote:
       "زيارات العاشر من رمضان بتتنسّق مسبقًا حسب الجدول والمسافة.",
-    pendingConfirmation: true,
     blocks: [
       {
         type: "p",

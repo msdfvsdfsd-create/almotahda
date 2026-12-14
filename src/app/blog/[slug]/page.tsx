@@ -8,6 +8,7 @@ import {
   type Post,
 } from "@/content/posts";
 import { getServiceBySlug } from "@/content/services";
+import { publishedAreas } from "@/content/areas";
 import { site, displayPhone } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { articleSchema, breadcrumbSchema } from "@/lib/schema";
@@ -258,6 +259,26 @@ export default async function BlogPostPage({
                   </Link>
                 </div>
               )}
+
+              {/* Service areas */}
+              <div className="card-corporate p-6 space-y-3">
+                <h4 className="font-black text-sm text-[#102B40] pb-2 border-b border-zinc-100">
+                  بنشتغل فين؟
+                </h4>
+                <ul className="space-y-2">
+                  {publishedAreas.map((area) => (
+                    <li key={area.slug}>
+                      <Link
+                        prefetch={false}
+                        href={`/areas/${area.slug}`}
+                        className="text-xs sm:text-sm font-bold text-[#263746] transition-colors hover:text-[#087F9B]"
+                      >
+                        صيانة تكييف وأجهزة منزلية في {area.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
               {/* More posts */}
               <div className="card-corporate p-6 space-y-4">

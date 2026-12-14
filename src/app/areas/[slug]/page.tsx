@@ -3,9 +3,12 @@ import Link from "next/link";
 import {
   areaSlugs,
   getAreaBySlug,
+  publishedAreas,
   type Area,
   type AreaBlock,
 } from "@/content/areas";
+import { posts } from "@/content/posts";
+import { PostCard } from "@/components/PostCard";
 import { services } from "@/content/services";
 import { site, displayPhone } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -162,6 +165,20 @@ export default async function AreaPage({
                 <FaqAccordion faqs={area.faqs} />
               </div>
             </div>
+
+            <div className="mt-12">
+              <h2 className="text-xl font-black text-[#102B40] sm:text-2xl">
+                مقالات بتفيدك قبل ما تحجز
+              </h2>
+              <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {posts
+                  .filter((post) => post.relatedService === "ac-repair")
+                  .slice(0, 3)
+                  .map((post) => (
+                    <PostCard key={post.slug} post={post} />
+                  ))}
+              </div>
+            </div>
           </div>
 
           <aside className="lg:col-span-4">
@@ -179,7 +196,7 @@ export default async function AreaPage({
                         className="flex items-center gap-2.5 text-sm font-semibold text-[#263746] transition-colors hover:text-[#087F9B]"
                       >
                         <ServiceIcon name={service.icon} className="h-4 w-4 text-[#087F9B]" />
-                        {service.shortTitle}
+                        {service.shortTitle} في {area.name}
                       </Link>
                     </li>
                   ))}
@@ -192,6 +209,28 @@ export default async function AreaPage({
                   كل الخدمات
                   <ArrowLeftIcon className="h-4 w-4" />
                 </Link>
+              </div>
+
+              <div className="rounded-2xl border border-zinc-200 bg-white p-6">
+                <h2 className="text-base font-black text-[#102B40]">
+                  مناطق خدمة تانية
+                </h2>
+                <ul className="mt-4 space-y-2.5">
+                  {publishedAreas
+                    .filter((other) => other.slug !== area.slug)
+                    .map((other) => (
+                      <li key={other.slug}>
+                        <Link
+                          prefetch={false}
+                          href={`/areas/${other.slug}`}
+                          className="flex items-center gap-2.5 text-sm font-semibold text-[#263746] transition-colors hover:text-[#087F9B]"
+                        >
+                          <MapPinIcon className="h-4 w-4 text-[#087F9B]" />
+                          صيانة تكييف وأجهزة منزلية في {other.name}
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
               </div>
 
               <div className="rounded-2xl bg-[#102B40] p-6 text-white">
