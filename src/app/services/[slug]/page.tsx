@@ -8,7 +8,7 @@ import {
   type Service,
 } from "@/content/services";
 import { serviceFaqs, generalFaqs } from "@/content/faqs";
-import { getPostBySlug } from "@/content/posts";
+import { getPostBySlug, posts } from "@/content/posts";
 import { PostCard } from "@/components/PostCard";
 import { site, displayPhone } from "@/content/site";
 import { publishedAreas } from "@/content/areas";
@@ -70,9 +70,25 @@ export default async function ServiceDetailPage({
 
   const faqs = serviceFaqs[service.slug] || generalFaqs.slice(0, 3);
 
-  const relatedPosts = (service.relatedPosts ?? [])
+  // Every article written for this service is linked here, newest first, then
+  // any curated extras from the service record that are not already listed.
+  const servicePosts = posts
+    .filter((post) => post.relatedService === service.slug)
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  const curatedPosts = (service.relatedPosts ?? [])
     .map((slug) => getPostBySlug(slug))
     .filter((post): post is NonNullable<typeof post> => Boolean(post));
+  // Rotate the sibling list so every service page points at a different set.
+  const serviceIndex = services.findIndex((item) => item.slug === service.slug);
+  const siblingServices = Array.from(
+    { length: Math.min(4, services.length - 1) },
+    (_, offset) => services[(serviceIndex + 1 + offset) % services.length],
+  );
+  const listedSlugs = new Set(servicePosts.map((post) => post.slug));
+  const relatedPosts = [
+    ...servicePosts,
+    ...curatedPosts.filter((post) => !listedSlugs.has(post.slug)),
+  ].slice(0, 6);
 
   return (
     <>
@@ -343,12 +359,38 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
+      <section className="pb-4 sm:pb-6">
+        <div className="shell">
+          <h2 className="text-xl font-black text-[#102B40] sm:text-2xl">
+            خدمات تانية بنقدمها
+          </h2>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {siblingServices.map((sibling) => (
+              <li key={sibling.slug}>
+                <Link
+                  prefetch={false}
+                  href={`/services/${sibling.slug}`}
+                  className="flex h-full items-center justify-between gap-2 rounded-xl border border-zinc-200 bg-white p-3 text-xs font-bold text-[#263746] transition-colors hover:border-[#087F9B] hover:text-[#087F9B]"
+                >
+                  <span>{sibling.title}</span>
+                  <span aria-hidden="true">←</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {relatedPosts.length > 0 && (
         <section className="pb-16 sm:pb-20">
           <div className="shell">
             <h2 className="text-xl font-black text-[#102B40] sm:text-2xl">
-              مقالات عن {service.shortTitle}
+              مقالات عن الخدمة دي
             </h2>
+            <p className="mt-2 text-sm leading-7 text-[#475569]">
+              كل مقال هنا بيتكلم عن {service.shortTitle} بالتفصيل، وبيوصل لنفس الخدمة
+              وإزاي بتتنفذ في الزقازيق.
+            </p>
             <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {relatedPosts.map((post) => (
                 <PostCard key={post.slug} post={post} />
