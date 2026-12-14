@@ -69,8 +69,21 @@ export default async function BlogPostPage({
     ? getServiceBySlug(post.relatedService)
     : null;
 
-  const morePosts = sortedPosts
-    .filter((p) => p.slug !== post.slug)
+  // Related reading: same service first, then same category, then newest.
+  const candidates = [
+    ...sortedPosts.filter(
+      (p) => p.slug !== post.slug && p.relatedService === post.relatedService,
+    ),
+    ...sortedPosts.filter(
+      (p) =>
+        p.slug !== post.slug &&
+        p.relatedService !== post.relatedService &&
+        p.category === post.category,
+    ),
+    ...sortedPosts.filter((p) => p.slug !== post.slug),
+  ];
+  const morePosts = candidates
+    .filter((p, i) => candidates.findIndex((x) => x.slug === p.slug) === i)
     .slice(0, 2);
 
   return (
@@ -207,6 +220,29 @@ export default async function BlogPostPage({
                     return null;
                 }
               })}
+
+              {/* Service + city block */}
+              <div className="mt-8 rounded-2xl border border-zinc-200 bg-[#F3F5F4] p-5 text-right space-y-2.5">
+                <div className="text-[11px] font-bold text-[#087F9B]">
+                  الخدمة اللي المقال ده بيتكلم عنها
+                </div>
+                {relatedService && (
+                  <Link
+                    prefetch={false}
+                    href={`/services/${relatedService.slug}`}
+                    className="block text-sm sm:text-base font-black text-[#102B40] hover:text-[#087F9B] transition"
+                  >
+                    {relatedService.title}: تفاصيل الخدمة وخطوات التنفيذ ←
+                  </Link>
+                )}
+                <Link
+                  prefetch={false}
+                  href="/areas/zagazig"
+                  className="block text-sm font-bold text-[#263746] hover:text-[#087F9B] transition"
+                >
+                  صيانة تكييف وأجهزة منزلية في الزقازيق ←
+                </Link>
+              </div>
 
               {post.faqs && post.faqs.length > 0 && (
                 <div className="pt-6 space-y-4">
