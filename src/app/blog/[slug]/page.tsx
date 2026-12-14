@@ -11,7 +11,7 @@ import { getServiceBySlug } from "@/content/services";
 import { publishedAreas } from "@/content/areas";
 import { site, displayPhone } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
-import { articleSchema, breadcrumbSchema } from "@/lib/schema";
+import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import {
   ClockIcon,
@@ -62,6 +62,8 @@ export default async function BlogPostPage({
     { label: post.title, href: `/blog/${post.slug}` },
   ]);
   const schema = articleSchema(post);
+  const faqLd =
+    post.faqs && post.faqs.length > 0 ? faqSchema(post.faqs) : null;
 
   const relatedService = post.relatedService
     ? getServiceBySlug(post.relatedService)
@@ -75,6 +77,7 @@ export default async function BlogPostPage({
     <>
       <JsonLd data={breadcrumbs} />
       <JsonLd data={schema} />
+      {faqLd && <JsonLd data={faqLd} />}
 
       {/* Header */}
       <section className="bg-gradient-to-b from-[#102B40] to-navy-950 text-white py-14 md:py-20 relative">
@@ -204,6 +207,29 @@ export default async function BlogPostPage({
                     return null;
                 }
               })}
+
+              {post.faqs && post.faqs.length > 0 && (
+                <div className="pt-6 space-y-4">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#102B40] pt-4 border-b border-zinc-100 pb-2">
+                    أسئلة بتتسأل كتير
+                  </h2>
+                  <dl className="space-y-3">
+                    {post.faqs.map((faq, i) => (
+                      <div
+                        key={i}
+                        className="rounded-2xl border border-zinc-200 bg-[#F8FAF9] p-5"
+                      >
+                        <dt className="text-sm sm:text-base font-black text-[#102B40]">
+                          {faq.q}
+                        </dt>
+                        <dd className="mt-1.5 text-sm leading-relaxed text-[#263746]">
+                          {faq.a}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
 
               {/* In-article CTA */}
               <div className="card-corporate p-6 sm:p-7 bg-[#F3F5F4] border-zinc-200 mt-10 space-y-4 text-right">
