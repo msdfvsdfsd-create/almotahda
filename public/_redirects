@@ -8,8 +8,7 @@
 # service page under a second URL (same title, self-canonical). Permanent
 # redirect to the canonical page instead.
 /services/ac                          /services/ac-repair            301
-/services/ac-installation             /services/ac-repair            301
-/services/ac-piping                   /services/ac-repair            301
+/services/ac-piping                   /services/ac-installation      301
 /services/comprehensive-maintenance   /services/ac-repair            301
 /services/plumbing                    /services/ac-repair            301
 /services/electrical                  /services/ac-repair            301
