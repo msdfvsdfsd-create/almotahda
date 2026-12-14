@@ -25,6 +25,15 @@ import { InteractiveTroubleshooter } from "@/components/home/InteractiveTroubles
 import { WorkPortfolio } from "@/components/home/WorkPortfolio";
 import { LatestPosts } from "@/components/home/LatestPosts";
 import { publishedAreas } from "@/content/areas";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: `${site.name} | ${site.tagline}`,
+  absolute: true,
+  description:
+    "صيانة وتركيب تكييف وأجهزة منزلية في الزقازيق والشرقية بإشراف م. محمد علي: تكييف، ثلاجات، غسالات، غسالات أطباق وأفران. معاينة وتكلفة قبل العمل. اتصل: 01037102101.",
+  path: "/",
+});
 
 export default function HomePage() {
   const homeFaqs = generalFaqs.slice(0, 5);

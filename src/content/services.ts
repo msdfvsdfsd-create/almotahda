@@ -30,7 +30,7 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "ac-repair",
-    title: "خدمات التبريد والتكييف الشاملة",
+    title: "صيانة وتركيب التكييف",
     shortTitle: "التبريد والتكييف الشامل",
     tagline: "تأسيس هندسي، تمديدات مواسير النحاس، تركيب، فك، صيانة، وشحن فريون",
     icon: "ac",
@@ -242,7 +242,11 @@ export const services: Service[] = [
       description:
         "خدمات فك وصيانة الأفران والمسطحات والبلت إن في الزقازيق والشرقية بإشراف م. محمد علي. أمان تام، فحص شعلات وهيترات، وصيانة دقيقة. اتصل: 01037102101 / 01553133494.",
     },
-    relatedPosts: ["electrical-safety", "home-maintenance-checklist"],
+    relatedPosts: [
+      "dishwasher-and-gas-cooker-maintenance",
+      "home-maintenance-checklist",
+      "signs-you-need-technician",
+    ],
   },
 ];
 

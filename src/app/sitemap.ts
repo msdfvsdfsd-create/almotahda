@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 import { services } from "@/content/services";
-import { posts, postSlugs } from "@/content/posts";
+import { posts, postSlugs, sortedPosts, POSTS_PER_PAGE } from "@/content/posts";
 import { publishedAreas } from "@/content/areas";
 
 export const dynamic = "force-static";
@@ -42,6 +42,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  const totalBlogPages = Math.max(
+    1,
+    Math.ceil(sortedPosts.length / POSTS_PER_PAGE),
+  );
+  const blogPageRoutes: MetadataRoute.Sitemap = Array.from(
+    { length: Math.max(0, totalBlogPages - 1) },
+    (_, i) => ({
+      url: `${baseUrl}/blog/page/${i + 2}`,
+      lastModified: updated,
+      changeFrequency: "weekly" as const,
+      priority: 0.5,
+    }),
+  );
+
   const blogRoutes: MetadataRoute.Sitemap = postSlugs.map((slug) => ({
     url: `${baseUrl}/blog/${slug}`,
     lastModified: new Date(lastModifiedFor(slug)),
@@ -49,5 +63,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...areaRoutes, ...blogRoutes];
+  return [
+    ...staticRoutes,
+    ...serviceRoutes,
+    ...areaRoutes,
+    ...blogRoutes,
+    ...blogPageRoutes,
+  ];
 }

@@ -11,8 +11,9 @@ import { serviceFaqs, generalFaqs } from "@/content/faqs";
 import { getPostBySlug } from "@/content/posts";
 import { PostCard } from "@/components/PostCard";
 import { site, displayPhone } from "@/content/site";
+import { publishedAreas } from "@/content/areas";
 import { pageMetadata } from "@/lib/seo";
-import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import {
   ServiceIcon,
@@ -43,7 +44,7 @@ export async function generateMetadata({
   if (!service) return {};
 
   return pageMetadata({
-    title: `${service.title} بالزقازيق والشرقية | ${site.name}`,
+    title: service.seo.title,
     description: service.seo.description,
     path: `/services/${slug}`,
   });
@@ -77,6 +78,7 @@ export default async function ServiceDetailPage({
     <>
       <JsonLd data={breadcrumbs} />
       <JsonLd data={schema} />
+      <JsonLd data={faqSchema(faqs)} />
 
       {/* Hero Header */}
       <section className="bg-gradient-to-b from-[#102B40] to-navy-950 text-white py-16 md:py-20 relative">
@@ -310,6 +312,34 @@ export default async function ServiceDetailPage({
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="pb-4 sm:pb-6">
+        <div className="shell">
+          <h2 className="text-xl font-black text-[#102B40] sm:text-2xl">
+            {service.shortTitle} في مناطق الخدمة
+          </h2>
+          <p className="mt-3 text-sm leading-7 text-[#475569]">
+            بنشتغل من الزقازيق وبنغطي مراكز الشرقية بالتنسيق المسبق للمواعيد.
+            اختار منطقتك تشوف الخدمات المتاحة فيها وخطوات الزيارة:
+          </p>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {publishedAreas.map((area) => (
+              <li key={area.slug}>
+                <Link
+                  prefetch={false}
+                  href={`/areas/${area.slug}`}
+                  className="flex items-center justify-between gap-2 rounded-xl border border-zinc-200 bg-white p-3 text-xs font-bold text-[#263746] transition-colors hover:border-[#087F9B] hover:text-[#087F9B]"
+                >
+                  <span>
+                    {service.shortTitle} في {area.name}
+                  </span>
+                  <span aria-hidden="true">←</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
