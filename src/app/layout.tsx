@@ -108,6 +108,7 @@ export default function RootLayout({
     <html lang="ar" dir="rtl" className={`${cairo.variable} h-full antialiased`}>
       <head>
         <meta name="google-site-verification" content="googlee3f60a9f7d45cd99" />
+        <meta name="google-site-verification" content="pqyz2XrFY_rHWFtfijGNFX_QUnzEdl-tAyi46vlZ_Mk" />
         <script
           dangerouslySetInnerHTML={{
             __html: `document.documentElement.classList.add('js');`,
