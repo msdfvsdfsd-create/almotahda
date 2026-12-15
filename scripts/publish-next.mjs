@@ -43,6 +43,15 @@ function postToTs(p) {
   for (const key of required) {
     if (p[key] === undefined) throw new Error(`missing field ${key} in ${p.slug ?? "?"}`);
   }
+  const faqs = Array.isArray(p.faqs) && p.faqs.length > 0
+    ? [
+        "    faqs: [",
+        ...p.faqs.map(
+          (f) => `      { q: "${esc(f.q)}", a: "${esc(f.a)}" },`,
+        ),
+        "    ],",
+      ]
+    : [];
   return [
     "  {",
     `    slug: "${p.slug}",`,
@@ -59,6 +68,7 @@ function postToTs(p) {
     "    blocks: [",
     p.blocks.map(blockToTs).join("\n"),
     "    ],",
+    ...faqs,
     "  },",
   ].join("\n");
 }
