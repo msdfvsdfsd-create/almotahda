@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeftIcon, ServiceIcon } from "./icons";
 import { accentGradient, accentSoft } from "@/lib/accents";
 import type { Post } from "@/content/posts";
+import { getServiceBySlug } from "@/content/services";
 
 const dateFormatter = new Intl.DateTimeFormat("ar-EG", {
   year: "numeric",
@@ -15,6 +16,9 @@ export function formatDate(iso: string) {
 
 /** Blog card with a branded gradient cover (icon watermark + category). */
 export function PostCard({ post, featured = false }: { post: Post; featured?: boolean }) {
+  const postService = post.relatedService
+    ? getServiceBySlug(post.relatedService)
+    : undefined;
   const cover = (
     <div
       className={`relative overflow-hidden bg-gradient-to-br ${accentGradient[post.accent]} ${
@@ -77,13 +81,23 @@ export function PostCard({ post, featured = false }: { post: Post; featured?: bo
           {post.description}
         </p>
 
-        <Link prefetch={false}
-          href={`/blog/${post.slug}`}
-          className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-600"
-        >
-          اقرأ المقال
-          <ArrowLeftIcon className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
-        </Link>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+          <Link prefetch={false}
+            href={`/blog/${post.slug}`}
+            className="inline-flex items-center gap-2 text-sm font-bold text-brand-600"
+          >
+            اقرأ المقال
+            <ArrowLeftIcon className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
+          </Link>
+          {postService && (
+            <Link prefetch={false}
+              href={`/services/${postService.slug}`}
+              className="inline-flex items-center gap-1 rounded-lg bg-navy-50 px-2.5 py-1 text-xs font-bold text-navy-700 transition-colors hover:bg-brand-50 hover:text-brand-600"
+            >
+              {postService.shortTitle}
+            </Link>
+          )}
+        </div>
       </div>
     </article>
   );

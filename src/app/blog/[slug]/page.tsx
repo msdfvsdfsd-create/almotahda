@@ -11,7 +11,7 @@ import { getServiceBySlug } from "@/content/services";
 import { publishedAreas } from "@/content/areas";
 import { site, displayPhone } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
-import { articleSchema, breadcrumbSchema } from "@/lib/schema";
+import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import {
   ClockIcon,
@@ -62,19 +62,35 @@ export default async function BlogPostPage({
     { label: post.title, href: `/blog/${post.slug}` },
   ]);
   const schema = articleSchema(post);
+  const faqLd =
+    post.faqs && post.faqs.length > 0 ? faqSchema(post.faqs) : null;
 
   const relatedService = post.relatedService
     ? getServiceBySlug(post.relatedService)
     : null;
 
-  const morePosts = sortedPosts
-    .filter((p) => p.slug !== post.slug)
+  // Related reading: same service first, then same category, then newest.
+  const candidates = [
+    ...sortedPosts.filter(
+      (p) => p.slug !== post.slug && p.relatedService === post.relatedService,
+    ),
+    ...sortedPosts.filter(
+      (p) =>
+        p.slug !== post.slug &&
+        p.relatedService !== post.relatedService &&
+        p.category === post.category,
+    ),
+    ...sortedPosts.filter((p) => p.slug !== post.slug),
+  ];
+  const morePosts = candidates
+    .filter((p, i) => candidates.findIndex((x) => x.slug === p.slug) === i)
     .slice(0, 2);
 
   return (
     <>
       <JsonLd data={breadcrumbs} />
       <JsonLd data={schema} />
+      {faqLd && <JsonLd data={faqLd} />}
 
       {/* Header */}
       <section className="bg-gradient-to-b from-[#102B40] to-navy-950 text-white py-14 md:py-20 relative">
@@ -204,6 +220,52 @@ export default async function BlogPostPage({
                     return null;
                 }
               })}
+
+              {/* Service + city block */}
+              <div className="mt-8 rounded-2xl border border-zinc-200 bg-[#F3F5F4] p-5 text-right space-y-2.5">
+                <div className="text-[11px] font-bold text-[#087F9B]">
+                  الخدمة اللي المقال ده بيتكلم عنها
+                </div>
+                {relatedService && (
+                  <Link
+                    prefetch={false}
+                    href={`/services/${relatedService.slug}`}
+                    className="block text-sm sm:text-base font-black text-[#102B40] hover:text-[#087F9B] transition"
+                  >
+                    {relatedService.title}: تفاصيل الخدمة وخطوات التنفيذ ←
+                  </Link>
+                )}
+                <Link
+                  prefetch={false}
+                  href="/areas/zagazig"
+                  className="block text-sm font-bold text-[#263746] hover:text-[#087F9B] transition"
+                >
+                  صيانة تكييف وأجهزة منزلية في الزقازيق ←
+                </Link>
+              </div>
+
+              {post.faqs && post.faqs.length > 0 && (
+                <div className="pt-6 space-y-4">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#102B40] pt-4 border-b border-zinc-100 pb-2">
+                    أسئلة بتتسأل كتير
+                  </h2>
+                  <dl className="space-y-3">
+                    {post.faqs.map((faq, i) => (
+                      <div
+                        key={i}
+                        className="rounded-2xl border border-zinc-200 bg-[#F8FAF9] p-5"
+                      >
+                        <dt className="text-sm sm:text-base font-black text-[#102B40]">
+                          {faq.q}
+                        </dt>
+                        <dd className="mt-1.5 text-sm leading-relaxed text-[#263746]">
+                          {faq.a}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
 
               {/* In-article CTA */}
               <div className="card-corporate p-6 sm:p-7 bg-[#F3F5F4] border-zinc-200 mt-10 space-y-4 text-right">
