@@ -6,6 +6,12 @@
 
 export const site = {
   name: "المتحدة للصيانة",
+  /**
+   * How customers search for the company. Used in the homepage title, H1,
+   * meta description and schema alternateName so the brand query resolves
+   * to this site. The display name above stays as it is on the signage.
+   */
+  brandName: "المتحدة للأجهزة الكهربائية",
   nameEn: "Al Motahda Maintenance",
   shortName: "المتحدة",
   tagline: "راحتك تبدأ من خدمة تثق بها",
@@ -17,7 +23,7 @@ export const site = {
     bio: "إشراف هندسي مباشر على كافة أعمال التبريد والتكييف وصيانة الأجهزة المنزلية، مع التركيز على جودة التنفيذ وراحة العميل.",
   },
   description:
-    "شركة المتحدة للصيانة (Al Motahda Maintenance) تحت إدارة م. محمد علي: تركيب وتأسيس التكييف، تمديدات مواسير الفريون، صيانة التكييف، الثلاجات، الغسالات الأوتوماتيك والفوق أوتوماتيك، غسالات الأطباق، المجففات، والأفران. اتصل: 01037102101 / 01553133494.",
+    "المتحدة للأجهزة الكهربائية (المتحدة للصيانة) في الزقازيق: صيانة وتركيب التكييف والثلاجات والغسالات وغسالات الأطباق والأفران في محافظة الشرقية تحت إدارة م. محمد علي. اتصل: 01037102101 / 01553133494.",
   longDescription:
     "المتحدة للصيانة تقدم حلولاً هندسية متكاملة في التبريد والتكييف وصيانة الأجهزة المنزلية تحت إدارة م. محمد علي. خدمات متخصصة في تركيب وتأسيس التكييف، مواسير التكييف المدفونة، فك وإصلاح أجهزة التكييف، صيانة الثلاجات والديب فريزر، الغسالات الأوتوماتيك والفوق أوتوماتيك، غسالات الأطباق، المجففات، والأفران بأعلى معايير الجودة.",
   url: (process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://elmotaheda-co.com"),
@@ -46,7 +52,7 @@ export const site = {
   type: "HomeAndConstructionBusiness" as const,
   year: 2026,
   /** Bumped whenever page copy changes; feeds sitemap lastmod. */
-  updatedAt: "2026-12-13",
+  updatedAt: "2026-12-17",
   /** Filled by the owner once a Google Business Profile and social pages exist. */
   social: [] as string[],
 } as const;
