@@ -7,11 +7,13 @@
 export const site = {
   name: "المتحدة للصيانة",
   /**
-   * How customers search for the company. Used in the homepage title, H1,
-   * meta description and schema alternateName so the brand query resolves
-   * to this site. The display name above stays as it is on the signage.
+   * The full business name exactly as it appears on the company's Facebook
+   * page (facebook.com/people/.../61596167054749): «المتحدة لصيانه الاجهزة
+   * المنزليه», intro «صيانه واصلاح». It is a maintenance business, so the name
+   * carries صيانة, not a shop that sells appliances. Used in the homepage
+   * title, H1, meta description and the schema alternateName.
    */
-  brandName: "المتحدة للأجهزة الكهربائية",
+  brandName: "المتحدة لصيانة الأجهزة المنزلية",
   nameEn: "Al Motahda Maintenance",
   shortName: "المتحدة",
   tagline: "راحتك تبدأ من خدمة تثق بها",
@@ -23,7 +25,7 @@ export const site = {
     bio: "إشراف هندسي مباشر على كافة أعمال التبريد والتكييف وصيانة الأجهزة المنزلية، مع التركيز على جودة التنفيذ وراحة العميل.",
   },
   description:
-    "المتحدة للأجهزة الكهربائية (المتحدة للصيانة) في الزقازيق: صيانة وتركيب التكييف والثلاجات والغسالات وغسالات الأطباق والأفران في محافظة الشرقية تحت إدارة م. محمد علي. اتصل: 01037102101 / 01553133494.",
+    "المتحدة لصيانة الأجهزة المنزلية في الزقازيق: صيانة الأجهزة الكهربائية المنزلية والتكييف والثلاجات والغسالات والأفران في محافظة الشرقية تحت إدارة م. محمد علي. اتصل: 01037102101 / 01553133494.",
   longDescription:
     "المتحدة للصيانة تقدم حلولاً هندسية متكاملة في التبريد والتكييف وصيانة الأجهزة المنزلية تحت إدارة م. محمد علي. خدمات متخصصة في تركيب وتأسيس التكييف، مواسير التكييف المدفونة، فك وإصلاح أجهزة التكييف، صيانة الثلاجات والديب فريزر، الغسالات الأوتوماتيك والفوق أوتوماتيك، غسالات الأطباق، المجففات، والأفران بأعلى معايير الجودة.",
   url: (process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://elmotaheda-co.com"),

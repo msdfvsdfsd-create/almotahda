@@ -31,7 +31,7 @@ export const metadata = pageMetadata({
   title: `${site.brandName} | صيانة تكييف وأجهزة منزلية بالزقازيق`,
   absolute: true,
   description:
-    "المتحدة للأجهزة الكهربائية في الزقازيق: صيانة وتركيب تكييف وأجهزة منزلية في الشرقية بإشراف م. محمد علي. تكييف، ثلاجات، غسالات، غسالات أطباق وأفران. معاينة وتكلفة قبل العمل. اتصل: 01037102101.",
+    "المتحدة لصيانة الأجهزة المنزلية في الزقازيق: صيانة الأجهزة الكهربائية المنزلية والتكييف في الشرقية بإشراف م. محمد علي. ثلاجات، غسالات، غسالات أطباق وأفران. معاينة وتكلفة قبل العمل. اتصل: 01037102101.",
   path: "/",
 });
 
@@ -61,9 +61,9 @@ export default function HomePage() {
 
               {/* Headline */}
               <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[52px] font-black leading-[1.25] text-white tracking-tight">
-                المتحدة للأجهزة الكهربائية <br />
+                المتحدة لصيانة الأجهزة المنزلية <br />
                 <span className="bg-gradient-to-l from-[#13B8B0] via-teal-200 to-white bg-clip-text text-transparent font-black">
-                  صيانة تكييف وأجهزة منزلية بالزقازيق
+                  تكييف وأجهزة منزلية بالزقازيق
                 </span>
               </h1>
 
