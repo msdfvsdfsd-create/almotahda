@@ -1,21 +1,58 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 /**
- * Click tracker for WhatsApp buttons and phone links.
+ * Visitor + click tracker.
  *
- * Every click on an <a href="https://wa.me/..."> / api.whatsapp.com / tel: link
- * sends one record (page path + link type) to the Cloudflare Worker that keeps
- * the counts. No cookies, no localStorage, no visitor identifier, and the send
- * never blocks or changes the link itself: if it fails, the visitor still goes
- * to WhatsApp or the dialer as usual.
+ * - One page-view record per page load (and per client-side route change).
+ * - One record per click on a WhatsApp button (wa.me / api.whatsapp.com) or a
+ *   phone link (tel:).
+ *
+ * No cookies and no personal data. The "visitor" is a random id kept in
+ * sessionStorage, so it lasts for one tab session and is gone when the tab
+ * closes. Counting never blocks the link: if a send fails, the click still works.
  */
 const ENDPOINT =
   process.env.NEXT_PUBLIC_CLICKS_URL ||
   "https://almotahda-clicks.msdfvsdfsd.workers.dev/t";
 
+const ID_RE = /^[A-Za-z0-9_-]{6,40}$/;
+const STORAGE_KEY = "_tv";
+
 type ClickType = "whatsapp" | "phone";
+
+function visitorId(): string {
+  try {
+    const saved = window.sessionStorage.getItem(STORAGE_KEY);
+    if (saved && ID_RE.test(saved)) return saved;
+    const raw =
+      typeof crypto !== "undefined" && "randomUUID" in crypto
+        ? crypto.randomUUID()
+        : `${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
+    const id = raw.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24) || "anon";
+    window.sessionStorage.setItem(STORAGE_KEY, id);
+    return id;
+  } catch {
+    // storage blocked (private mode, some browsers): count the view, no visitor id
+    return "anon";
+  }
+}
+
+function send(payload: Record<string, string>) {
+  const body = JSON.stringify(payload);
+  try {
+    if (navigator.sendBeacon?.(ENDPOINT, body)) return;
+  } catch {
+    // fall through to fetch
+  }
+  try {
+    void fetch(ENDPOINT, { method: "POST", body, keepalive: true });
+  } catch {
+    // counting must never get in the way of the page or the click
+  }
+}
 
 function classify(href: string): ClickType | null {
   const value = href.trim().toLowerCase();
@@ -31,27 +68,22 @@ function classify(href: string): ClickType | null {
 }
 
 export function ClickTracker() {
-  useEffect(() => {
-    const send = (type: ClickType) => {
-      const body = JSON.stringify({ p: window.location.pathname, t: type });
-      try {
-        if (navigator.sendBeacon?.(ENDPOINT, body)) return;
-      } catch {
-        // fall through to fetch
-      }
-      try {
-        void fetch(ENDPOINT, { method: "POST", body, keepalive: true });
-      } catch {
-        // counting must never get in the way of the click
-      }
-    };
+  const pathname = usePathname();
 
+  // Page views: once per load, and again on every client-side route change.
+  useEffect(() => {
+    if (typeof navigator !== "undefined" && navigator.webdriver) return;
+    send({ p: window.location.pathname || pathname, t: "view", u: visitorId() });
+  }, [pathname]);
+
+  // Clicks on WhatsApp buttons and phone links.
+  useEffect(() => {
     const onClick = (event: Event) => {
       const target = event.target as Element | null;
       const anchor = target?.closest?.("a[href]");
       if (!(anchor instanceof HTMLAnchorElement)) return;
       const type = classify(anchor.getAttribute("href") ?? "");
-      if (type) send(type);
+      if (type) send({ p: window.location.pathname, t: type, u: visitorId() });
     };
 
     document.addEventListener("click", onClick, true);

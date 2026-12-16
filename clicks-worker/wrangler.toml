@@ -2,6 +2,9 @@ name = "almotahda-clicks"
 main = "index.js"
 compatibility_date = "2026-12-01"
 
+[vars]
+SITE_TITLE = "المتحدة للصيانة - elmotaheda-co.com"
+
 # Click records for elmotaheda-co.com (see index.js). Free plan: 100k reads /
 # 1000 writes per day. STATS_KEY is a Worker secret, never stored here.
 [[kv_namespaces]]
