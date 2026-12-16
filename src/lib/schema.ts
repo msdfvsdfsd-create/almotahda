@@ -2,6 +2,7 @@ import { site } from "@/content/site";
 import { publishedAreas } from "@/content/areas";
 import type { Post } from "@/content/posts";
 import type { Service } from "@/content/services";
+import { services } from "@/content/services";
 import type { Faq } from "@/content/faqs";
 import { absoluteUrl } from "./seo";
 
@@ -70,8 +71,21 @@ export const organizationSchema: JsonLd = {
     ...publishedAreas.map((area) => ({ "@type": "City", name: area.name })),
     { "@type": "AdministrativeArea", name: "محافظة الشرقية" },
   ],
-  // sameAs stays empty until real social profiles exist (owner's call).
   ...(site.social.length > 0 ? { sameAs: [...site.social] } : {}),
+  // Every service page on the site, so search engines and assistants can see
+  // the full offer without reading each page.
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "خدمات صيانة التكييف والأجهزة المنزلية",
+    itemListElement: services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.title,
+        url: absoluteUrl(`/services/${service.slug}`),
+      },
+    })),
+  },
 };
 
 /** WebSite */

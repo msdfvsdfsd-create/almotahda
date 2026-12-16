@@ -55,8 +55,13 @@ export const site = {
   year: 2026,
   /** Bumped whenever page copy changes; feeds sitemap lastmod. */
   updatedAt: "2026-12-17",
-  /** Filled by the owner once a Google Business Profile and social pages exist. */
-  social: [] as string[],
+  /**
+   * Profiles that belong to the company. The Facebook page is the client's own
+   * page (same phone and email as the site), used as schema sameAs.
+   */
+  social: [
+    "https://www.facebook.com/people/%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9-%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D9%87-%D8%A7%D9%84%D8%A7%D8%AC%D9%87%D8%B2%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D9%87/61596167054749/",
+  ] as string[],
 } as const;
 
 export type Site = typeof site;
