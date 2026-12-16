@@ -34,3 +34,31 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy out --project-name=almotahda --branch=main
+
+      # Tells Bing (and the other IndexNow engines) that these URLs changed, so a
+      # new article does not wait for the next crawl. Non-blocking on purpose: a
+      # failure here must never fail a deploy that already went live.
+      - name: Submit the published URLs to IndexNow
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request
+
+          key = "af58ce95e88a7e8f5c89edc9d044684e"
+          host = "elmotaheda-co.com"
+          xml = urllib.request.urlopen(f"https://{host}/sitemap.xml", timeout=30).read().decode()
+          urls = re.findall(r"<loc>([^<]+)</loc>", xml)[:100]
+          body = json.dumps({
+              "host": host,
+              "key": key,
+              "keyLocation": f"https://{host}/{key}.txt",
+              "urlList": urls,
+          }).encode()
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=body,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              print(f"IndexNow: {resp.status} for {len(urls)} URLs")
+          PY
