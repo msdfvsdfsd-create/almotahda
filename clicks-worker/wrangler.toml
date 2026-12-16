@@ -1,0 +1,9 @@
+name = "almotahda-clicks"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+# Click records for elmotaheda-co.com (see index.js). Free plan: 100k reads /
+# 1000 writes per day. STATS_KEY is a Worker secret, never stored here.
+[[kv_namespaces]]
+binding = "CLICKS"
+id = "5f518bf0c9fe4e42869efd629c963591"

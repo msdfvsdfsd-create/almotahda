@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
 import { Analytics } from "@/components/Analytics";
+import { ClickTracker } from "@/components/ClickTracker";
 
 const cairo = Cairo({
   variable: "--font-cairo",
@@ -123,6 +124,7 @@ export default function RootLayout({
         <Footer />
         <FloatingActions />
         <Analytics />
+        <ClickTracker />
       </body>
     </html>
   );
