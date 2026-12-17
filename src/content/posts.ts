@@ -590,7 +590,7 @@ export const posts: Post[] = [
     readingMinutes: 9,
     icon: "appliances",
     accent: "teal",
-    relatedService: "top-load-washer",
+    relatedService: "washer-repair",
     blocks: [
       {
         type: "p",
@@ -644,7 +644,7 @@ export const posts: Post[] = [
       ]},
       { type: "h2", text: "صيانة غسالات في الزقازيق والشرقية" },
       { type: "p", text: "لو الفحص الذاتي ما حلّش المشكلة، الخطوة الجاية فحص ميكانيكي للطلمبة والمساعدين والجيربوكس أو الرولمان حسب نوع الجهاز. الزيارات بتتنسّق مسبقًا في الزقازيق ومراكز الشرقية، والتكلفة بتتحدد بعد الفحص." },
-      { type: "link", title: "صيانة غسالات فوق أوتوماتيك في الزقازيق", text: "فحص الجيربوكس والكلتش ومروحة التقليب ومساعدين الاتزان، مع اختبار دورة عصر كاملة بعد الإصلاح.", href: "/services/top-load-washer" },
+      { type: "link", title: "صيانة غسالات فوق أوتوماتيك في الزقازيق", text: "فحص الجيربوكس والكلتش ومروحة التقليب ومساعدين الاتزان، مع اختبار دورة عصر كاملة بعد الإصلاح.", href: "/services/washer-repair" },
       { type: "h2", text: "برنامج الغسيل والحمولة: أسباب مش عطل" },
       { type: "p", text: "قبل أي فك أو شراء قطعة، فيه حالات كتير بتوقف العصر ومش عطل أصلًا:" },
       { type: "ul", items: [
@@ -1955,7 +1955,7 @@ export const posts: Post[] = [
     readingMinutes: 7,
     icon: "appliances",
     accent: "teal",
-    relatedService: "top-load-washer",
+    relatedService: "washer-repair",
     blocks: [
       {
         type: "p",
@@ -2084,7 +2084,7 @@ export const posts: Post[] = [
         type: "link",
         title: "صيانة غسالات فوق أوتوماتيك في الزقازيق",
         text: "فحص الجيربوكس والكلتش ومروحة التقليب والبرشر والكارت، مع اختبار دورة كاملة قبل التسليم.",
-        href: "/services/top-load-washer",
+        href: "/services/washer-repair",
       },
       {
         type: "link",

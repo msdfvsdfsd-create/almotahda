@@ -21,3 +21,6 @@
 /blog/signs-you-need-technician                /services                    301
 /blog/home-maintenance-checklist               /what-we-do                  301
 /blog/dishwasher-and-gas-cooker-maintenance    /services/dishwasher-repair  301
+
+# صفحة منتج مكررة: اتوحدت مع صفحة صيانة الغسالات (17 ديسمبر 2026)
+/services/top-load-washer            /services/washer-repair          301
