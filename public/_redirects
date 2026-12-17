@@ -15,3 +15,9 @@
 /services/dryer-repair                /services/washer-repair        301
 /services/appliances                  /services/refrigerator-repair  301
 /services/painting                    /services/oven-repair          301
+
+# مقالات عامة بدون طلب بحث: المحتوى اتنقل لصفحة الخدمة، والرابط القديم بيرجع 301 واحد.
+/blog/washing-machine-care                     /services/washer-repair      301
+/blog/signs-you-need-technician                /services                    301
+/blog/home-maintenance-checklist               /what-we-do                  301
+/blog/dishwasher-and-gas-cooker-maintenance    /services/dishwasher-repair  301
