@@ -9,7 +9,7 @@ import {
 } from "@/content/posts";
 import { getServiceBySlug } from "@/content/services";
 import { publishedAreas } from "@/content/areas";
-import { site, displayPhone } from "@/content/site";
+import { site, displayPhone, whatsappLink } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
@@ -285,9 +285,7 @@ export default async function BlogPostPage({
                     <span>اتصل: {displayPhone}</span>
                   </a>
                   <a
-                    href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-                      `السلام عليكم م. محمد علي، قرأت مقال "${post.title}" وأرغب باستشارة فنية.`
-                    )}`}
+                    href={whatsappLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-5 inline-flex items-center gap-1.5"

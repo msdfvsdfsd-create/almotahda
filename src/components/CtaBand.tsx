@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { PhoneIcon, SendIcon, WhatsAppIcon, ArrowLeftIcon } from "./icons";
-import { displayPhone, site } from "@/content/site";
+import { displayPhone, site, whatsappLink } from "@/content/site";
 
-const whatsappUrl = `https://wa.me/${site.whatsapp}`;
+const whatsappUrl = whatsappLink;
 
 /** Full-width conversion band — navy + brand pattern. */
 export function CtaBand() {

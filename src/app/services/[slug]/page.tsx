@@ -10,7 +10,7 @@ import {
 import { serviceFaqs, generalFaqs } from "@/content/faqs";
 import { getPostBySlug, posts } from "@/content/posts";
 import { PostCard } from "@/components/PostCard";
-import { site, displayPhone } from "@/content/site";
+import { site, displayPhone, whatsappLink } from "@/content/site";
 import { publishedAreas } from "@/content/areas";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
@@ -29,6 +29,7 @@ import {
 } from "@/components/icons";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ContactForm } from "@/components/ContactForm";
+import { CtaBand } from "@/components/CtaBand";
 
 export async function generateStaticParams() {
   return serviceSlugs.map((slug) => ({ slug }));
@@ -136,9 +137,7 @@ export default async function ServiceDetailPage({
               </a>
 
               <a
-                href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-                  `السلام عليكم م. محمد علي، أحتاج حجز فحص لخدمة: ${service.title}`
-                )}`}
+                href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold py-3 px-6 inline-flex items-center gap-2"
@@ -159,6 +158,8 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* Main Details */}
+      <CtaBand />
+
       <section className="py-20 bg-white">
         <div className="shell">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -281,9 +282,7 @@ export default async function ServiceDetailPage({
                   </a>
 
                   <a
-                    href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-                      `السلام عليكم م. محمد علي، أحتاج فحص لخدمة: ${service.title}`
-                    )}`}
+                    href={whatsappLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn bg-emerald-600 hover:bg-emerald-500 text-white w-full text-xs font-bold py-2.5 justify-center gap-2"

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
 import { services } from "@/content/services";
-import { displayPhone, displayPhone2, navLinks, site } from "@/content/site";
+import { displayPhone, displayPhone2, navLinks, site, whatsappLink } from "@/content/site";
 import {
   ArrowLeftIcon,
   ChevronDownIcon,
@@ -18,7 +18,7 @@ import {
   XIcon,
 } from "./icons";
 
-const whatsappUrl = `https://wa.me/${site.whatsapp}`;
+const whatsappUrl = whatsappLink;
 const telUrl = `tel:${site.phoneHref}`;
 
 export default function Header() {

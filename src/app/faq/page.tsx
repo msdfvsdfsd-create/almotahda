@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { generalFaqs, serviceFaqs, type Faq } from "@/content/faqs";
 import { services } from "@/content/services";
-import { site, displayPhone } from "@/content/site";
+import { site, displayPhone, whatsappLink } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, webpageSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
@@ -105,9 +105,7 @@ export default function FaqPage() {
                 <span>اتصل بنا ({displayPhone})</span>
               </a>
               <a
-                href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-                  "السلام عليكم، لدي استفسار بخصوص خدمات الصيانة."
-                )}`}
+                href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-3 px-6 inline-flex items-center gap-2"

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { services } from "@/content/services";
-import { site, displayPhone } from "@/content/site";
+import { site, displayPhone, whatsappLink } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, webpageSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
@@ -138,9 +138,7 @@ export default function ServicesPage() {
                 <span>اتصل الآن: {displayPhone}</span>
               </a>
               <a
-                href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-                  "السلام عليكم م. محمد علي، أحتاج استفسار عن خدمات التكييف والأجهزة."
-                )}`}
+                href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm py-3 px-6 font-bold"

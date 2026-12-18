@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site, displayPhone } from "@/content/site";
+import { site, displayPhone, whatsappLink } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, webpageSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
@@ -166,9 +166,7 @@ export default function AboutPage() {
           </p>
           <div className="pt-2 flex justify-center">
             <a
-              href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-                "السلام عليكم م. محمد علي، أحتاج استفسار وحجز خدمة صيانة."
-              )}`}
+              href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
               className="btn bg-emerald-600 hover:bg-emerald-500 text-white text-sm py-3 px-6 font-bold inline-flex items-center gap-2 shadow-sm"

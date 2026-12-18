@@ -85,3 +85,7 @@ export const navLinks: readonly NavLink[] = [
 /** Phone formatted for display */
 export const displayPhone = "010 3710 2101";
 export const displayPhone2 = "015 5313 3494";
+
+/** The single prefilled WhatsApp message used by every WhatsApp button. */
+export const whatsappMessage = "السلام عليكم، عايز أحجز فني صيانة في الزقازيق";
+export const whatsappLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`;

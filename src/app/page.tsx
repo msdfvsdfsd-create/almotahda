@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site, displayPhone, displayPhone2 } from "@/content/site";
+import { site, displayPhone, displayPhone2, whatsappLink } from "@/content/site";
 import { services } from "@/content/services";
 import { generalFaqs } from "@/content/faqs";
 import {
@@ -28,7 +28,7 @@ import { publishedAreas } from "@/content/areas";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "المتحدة للأجهزة الكهربائية | صيانة تكييف وأجهزة منزلية بالزقازيق",
+  title: "مركز صيانة الزقازيق | المتحدة للأجهزة الكهربائية",
   absolute: true,
   description:
     "المتحدة لصيانة الأجهزة المنزلية في الزقازيق: صيانة الأجهزة الكهربائية المنزلية والتكييف في الشرقية بإشراف م. محمد علي. ثلاجات، غسالات، غسالات أطباق وأفران. معاينة وتكلفة قبل العمل. اتصل: 01037102101.",
@@ -61,9 +61,9 @@ export default function HomePage() {
 
               {/* Headline */}
               <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[52px] font-black leading-[1.25] text-white tracking-tight">
-                المتحدة للأجهزة الكهربائية <br />
+                مركز صيانة الزقازيق <br />
                 <span className="bg-gradient-to-l from-[#13B8B0] via-teal-200 to-white bg-clip-text text-transparent font-black">
-                  تكييف وأجهزة منزلية بالزقازيق
+                  المتحدة للأجهزة الكهربائية
                 </span>
               </h1>
 
@@ -101,9 +101,7 @@ export default function HomePage() {
                 </a>
 
                 <a
-                  href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-                    "السلام عليكم م. محمد علي، أحتاج استفسار وحجز صيانة من موقع المتحدة."
-                  )}`}
+                  href={whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm py-3 px-4 font-bold inline-flex items-center gap-2"
@@ -541,9 +539,7 @@ export default function HomePage() {
             </p>
             <div className="pt-2">
               <a
-                href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-                  "السلام عليكم، أود مشاركة تقييمي لتجربة الصيانة مع شركة المتحدة."
-                )}`}
+                href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-outline-dark text-xs sm:text-sm py-2.5 px-6 font-bold"
@@ -605,9 +601,7 @@ export default function HomePage() {
                 </a>
 
                 <a
-                  href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-                    "السلام عليكم م. محمد علي، أحتاج حجز صيانة من موقع المتحدة."
-                  )}`}
+                  href={whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-zinc-200 hover:border-emerald-500 transition-all shadow-xs"
@@ -777,9 +771,7 @@ export default function HomePage() {
               <span>{displayPhone2}</span>
             </a>
             <a
-              href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-                "السلام عليكم م. محمد علي، أحتاج استفسار وحجز صيانة من موقع المتحدة."
-              )}`}
+              href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
               className="btn bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm py-2.5 px-5 font-bold inline-flex items-center gap-2"

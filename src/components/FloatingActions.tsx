@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { site, displayPhone } from "@/content/site";
+import { site, displayPhone, whatsappLink } from "@/content/site";
 import { PhoneIcon, WhatsAppIcon, ChevronRightIcon } from "@/components/icons";
 
 export function FloatingActions() {
@@ -21,34 +21,23 @@ export function FloatingActions() {
 
   return (
     <>
-      {/* ── Fixed Mobile Bottom CTA Bar (High Conversion) ── */}
-      <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-zinc-200/90 py-2 px-3 sm:hidden flex items-center justify-between gap-2 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+      {/* ── Fixed Mobile Bottom Bar: WhatsApp + Call ── */}
+      <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-zinc-200/90 p-2.5 sm:hidden flex items-stretch gap-2 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
         <a
-          href={`tel:${site.phoneHref}`}
-          className="flex-1 btn btn-primary py-2 px-1.5 text-xs font-bold justify-center gap-1 shadow-xs whitespace-nowrap"
-        >
-          <PhoneIcon className="h-3.5 w-3.5 shrink-0" />
-          <span dir="ltr">01037102101</span>
-        </a>
-
-        <a
-          href={`tel:${site.phone2Href}`}
-          className="flex-1 btn btn-outline-dark py-2 px-1.5 text-xs font-bold justify-center gap-1 shadow-xs whitespace-nowrap"
-        >
-          <PhoneIcon className="h-3.5 w-3.5 shrink-0 text-[#087F9B]" />
-          <span dir="ltr">01553133494</span>
-        </a>
-
-        <a
-          href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-            "السلام عليكم م. محمد علي، أحتاج حجز صيانة من موقع المتحدة."
-          )}`}
+          href={whatsappLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs"
-          aria-label="تواصل عبر واتساب"
+          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white"
         >
           <WhatsAppIcon className="h-4 w-4" />
+          <span>واتساب</span>
+        </a>
+        <a
+          href={`tel:${site.phoneHref}`}
+          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#087F9B] py-3 text-sm font-bold text-white"
+        >
+          <PhoneIcon className="h-4 w-4" />
+          <span>اتصال</span>
         </a>
       </div>
 
@@ -70,9 +59,7 @@ export function FloatingActions() {
 
         {/* WhatsApp Floating Button for Desktop */}
         <a
-          href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-            "السلام عليكم م. محمد علي، أحتاج استفسار وحجز صيانة من موقع المتحدة."
-          )}`}
+          href={whatsappLink}
           target="_blank"
           rel="noopener noreferrer"
           className="hidden sm:flex group relative items-center justify-center w-13 h-13 rounded-full bg-emerald-500 text-white shadow-xl hover:bg-emerald-600 transition-all hover:scale-105"

@@ -1,4 +1,4 @@
-import { site, displayPhone, displayPhone2 } from "@/content/site";
+import { site, displayPhone, displayPhone2, whatsappLink } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, webpageSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
@@ -92,9 +92,7 @@ export default function ContactPage() {
 
                 {/* WhatsApp */}
                 <a
-                  href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-                    "السلام عليكم م. محمد علي، أحتاج فحص صيانة من موقع المتحدة."
-                  )}`}
+                  href={whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-4 p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/80 hover:bg-emerald-50 transition group"

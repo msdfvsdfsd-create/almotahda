@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { CheckIcon, SendIcon, WhatsAppIcon, PhoneIcon } from "./icons";
 import { services } from "@/content/services";
-import { site, displayPhone, displayPhone2 } from "@/content/site";
+import { site, displayPhone, displayPhone2, whatsappLink } from "@/content/site";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -45,7 +45,7 @@ export default function ContactForm({
 • الخدمة المطلوبة: ${selectedService}
 • المنطقة / العنوان: ${data.area}
 • تفاصيل المشكلة: ${data.message}`;
-    return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+    return whatsappLink;
   }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {

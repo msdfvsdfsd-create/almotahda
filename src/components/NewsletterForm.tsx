@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { CheckIcon, SendIcon } from "./icons";
-import { site } from "@/content/site";
+import { site, whatsappLink } from "@/content/site";
 
 type Status = "idle" | "loading" | "success";
 
@@ -20,7 +20,7 @@ export default function NewsletterForm() {
     if (status === "loading") return;
 
     const text = `السلام عليكم، عايز أشترك في نصائح الصيانة والعروض الموسمية من المتحدة.${email ? `\nالبريد: ${email}` : ""}`;
-    const url = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+    const url = whatsappLink;
 
     if (typeof window !== "undefined") {
       window.open(url, "_blank", "noopener,noreferrer");

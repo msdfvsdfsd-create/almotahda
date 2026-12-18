@@ -9,9 +9,9 @@ import {
   ArrowLeftIcon,
 } from "./icons";
 import { services } from "@/content/services";
-import { displayPhone, displayPhone2, site } from "@/content/site";
+import { displayPhone, displayPhone2, site, whatsappLink } from "@/content/site";
 
-const whatsappUrl = `https://wa.me/${site.whatsapp}`;
+const whatsappUrl = whatsappLink;
 const telUrl = `tel:${site.phoneHref}`;
 
 const companyLinks = [

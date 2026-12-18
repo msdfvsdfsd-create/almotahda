@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { site, displayPhone, displayPhone2 } from "@/content/site";
+import { site, displayPhone, displayPhone2, whatsappLink } from "@/content/site";
 import {
   WrenchIcon,
   PhoneIcon,
@@ -104,7 +104,7 @@ export function InteractiveTroubleshooter() {
 • العطل: ${selected.label} (${selected.category})
 • المطلوب: تحديد موعد للفحص والصيانة بالمنزل.`;
     window.open(
-      `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`,
+      whatsappLink,
       "_blank"
     );
   };
