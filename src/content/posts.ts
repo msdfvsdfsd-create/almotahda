@@ -2503,7 +2503,7 @@ export const posts: Post[] = [
     readingMinutes: 6,
     icon: "appliances",
     accent: "amber",
-    relatedService: "washer-repair",
+    relatedService: "dryer-repair",
     blocks: [
       {
         type: "p",
