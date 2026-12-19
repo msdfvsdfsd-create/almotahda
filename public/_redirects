@@ -12,7 +12,8 @@
 /services/comprehensive-maintenance   /services/ac-repair            301
 /services/plumbing                    /services/ac-repair            301
 /services/electrical                  /services/ac-repair            301
-/services/dryer-repair                /services/washer-repair        301
+# قرار محمد 19 ديسمبر 2026: صفحة المجفف تتحول لمقال المجفف مش لصفحة الغسالات
+/services/dryer-repair                /blog/dryer-not-heating        301
 /services/appliances                  /services/refrigerator-repair  301
 /services/painting                    /services/oven-repair          301
 
