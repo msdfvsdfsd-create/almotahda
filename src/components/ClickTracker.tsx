@@ -16,7 +16,7 @@ import { usePathname } from "next/navigation";
  */
 const ENDPOINT =
   process.env.NEXT_PUBLIC_CLICKS_URL ||
-  "https://almotahda-clicks.msdfvsdfsd.workers.dev/t";
+  "https://clicks-hub.msdfvsdfsd.workers.dev/t";
 
 const ID_RE = /^[A-Za-z0-9_-]{6,40}$/;
 const STORAGE_KEY = "_tv";
@@ -41,7 +41,7 @@ function visitorId(): string {
 }
 
 function send(payload: Record<string, string>) {
-  const body = JSON.stringify(payload);
+  const body = JSON.stringify({ ...payload, s: "elmotaheda" });
   try {
     if (navigator.sendBeacon?.(ENDPOINT, body)) return;
   } catch {
