@@ -69,7 +69,14 @@ export default async function ServiceDetailPage({
   ]);
   const schema = serviceSchema(service);
 
-  const faqs = serviceFaqs[service.slug] || generalFaqs.slice(0, 3);
+  const policyFaq = {
+    q: "التكلفة بتتحدد إمتى والفني بيوصل امتى؟",
+    a: "الفني بيوصل في نفس اليوم داخل الزقازيق. والتكلفة بتتحدد وقت المعاينة وقبل بدء العمل، من غير رقم مسبق على التليفون.",
+  };
+  const faqs = [
+    ...(serviceFaqs[service.slug] || generalFaqs.slice(0, 3)),
+    policyFaq,
+  ];
 
   // Every article written for this service is linked here, newest first, then
   // any curated extras from the service record that are not already listed.
@@ -125,6 +132,9 @@ export default async function ServiceDetailPage({
 
             <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
               {service.summary}
+            </p>
+            <p className="text-xs sm:text-sm font-bold text-[#13B8B0]">
+              الفني بيوصل في نفس اليوم داخل الزقازيق، والمعاينة والتكلفة بتتحدد قبل بدء العمل.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
