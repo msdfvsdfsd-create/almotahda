@@ -202,6 +202,42 @@ export default async function BlogPostPage({
                         </p>
                       </div>
                     );
+                  case "table":
+                    return (
+                      <div
+                        key={idx}
+                        className="my-4 overflow-x-auto rounded-2xl border border-zinc-200"
+                      >
+                        <table className="w-full text-right text-xs sm:text-sm border-collapse">
+                          <thead className="bg-[#F3F5F4] text-[#102B40]">
+                            <tr>
+                              {block.head.map((h, i) => (
+                                <th
+                                  key={i}
+                                  className="px-3 sm:px-4 py-3 font-black border-b border-zinc-200"
+                                >
+                                  {h}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {block.rows.map((row, ri) => (
+                              <tr key={ri} className="border-b border-zinc-100 last:border-0 align-top">
+                                {row.map((cell, ci) => (
+                                  <td
+                                    key={ci}
+                                    className="px-3 sm:px-4 py-3 text-[#263746] leading-relaxed"
+                                  >
+                                    {cell}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    );
                   case "note":
                     return (
                       <div
