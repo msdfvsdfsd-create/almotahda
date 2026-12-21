@@ -110,6 +110,9 @@ export const areas: Area[] = [
       { type: "link", title: "صيانة تكييف في مشتول السوق", text: "وحدات الشباك والسبليت: ضعف التبريد والتنقيط والفصل.", href: "/services/ac-repair-mashtoul-elsouq" },
       { type: "link", title: "صيانة ثلاجات في مشتول السوق", text: "النوفروست والديفروست: التلج ومسار الهوا ودورة الإذابة.", href: "/services/refrigerator-repair-mashtoul-elsouq" },
       { type: "link", title: "صيانة غسالات في مشتول السوق", text: "الفوق أوتوماتيك والأمامية: العصر والصرف والوقوف.", href: "/services/washer-repair-mashtoul-elsouq" },
+      { type: "link", title: "صيانة تكييف في ديرب نجم", text: "التصريف والتهوية في الأدوار العالية، والتكلفة بعد الفحص.", href: "/services/ac-repair-dirb-negm" },
+      { type: "link", title: "صيانة ثلاجات في ديرب نجم", text: "الحر والتلج والفصل المتكرر، والتكلفة بعد الفحص.", href: "/services/refrigerator-repair-dirb-negm" },
+      { type: "link", title: "صيانة غسالات في ديرب نجم", text: "الترسبات والملء البطيء والعصر والصرف.", href: "/services/washer-repair-dirb-negm" },
     ],
     faqs: [
       {
@@ -192,6 +195,14 @@ export const areas: Area[] = [
         title: "التسعير",
         text: "مفيش سعر ثابت لكل عطل. بنفحص الأول ونقولك التكلفة التقديرية وقطع الغيار المطلوبة، ومفيش تنفيذ قبل موافقتك.",
       },
+      { type: "h2", text: "صفحات الخدمة في بلبيس" },
+      {
+        type: "p",
+        text: "لو عايز تفاصيل أكتر عن نوع الجهاز نفسه في بلبيس، الصفحات دي فيها الأعطال وطريقة الفحص لكل خدمة على حدة.",
+      },
+      { type: "link", title: "صيانة تكييف في بلبيس", text: "النقل والتركيب القديم وضعف التبريد والتنقيط.", href: "/services/ac-repair-belbeis" },
+      { type: "link", title: "صيانة ثلاجات في بلبيس", text: "الكهربا والتهوية وتراكم التلج والفصل المتكرر.", href: "/services/refrigerator-repair-belbeis" },
+      { type: "link", title: "صيانة غسالات في بلبيس", text: "الباب والحشو والعصر والصرف للأمامية والفوق أوتوماتيك.", href: "/services/washer-repair-belbeis" },
     ],
     faqs: [
       {
