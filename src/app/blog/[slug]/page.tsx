@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
@@ -86,6 +87,178 @@ export default async function BlogPostPage({
     .filter((p, i) => candidates.findIndex((x) => x.slug === p.slug) === i)
     .slice(0, 2);
 
+  const renderBlock = (block: Post["blocks"][number], idx: number) => {
+            switch (block.type) {
+              case "p":
+                return (
+                  <p key={idx} className="text-base leading-relaxed text-[#263746]">
+                    {block.text}
+                  </p>
+                );
+              case "h2":
+                return (
+                  <h2
+                    key={idx}
+                    className="text-xl sm:text-2xl font-black text-[#102B40] pt-4 border-b border-zinc-100 pb-2"
+                  >
+                    {block.text}
+                  </h2>
+                );
+              case "h3":
+                return (
+                  <h3 key={idx} className="text-lg font-black text-[#102B40] pt-2">
+                    {block.text}
+                  </h3>
+                );
+              case "ul":
+                return (
+                  <ul key={idx} className="space-y-2 pr-4 text-sm sm:text-base text-[#263746] list-disc list-inside">
+                    {block.items.map((item, i) => (
+                      <li key={i} className="leading-relaxed">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                );
+              case "ol":
+                return (
+                  <ol key={idx} className="space-y-2.5 pr-4 text-sm sm:text-base text-[#263746] list-decimal list-inside">
+                    {block.items.map((item, i) => (
+                      <li key={i} className="leading-relaxed">
+                        {item}
+                      </li>
+                    ))}
+                  </ol>
+                );
+              case "link":
+                return (
+                  <div
+                    key={idx}
+                    className="my-4 rounded-2xl border border-teal-100 bg-teal-50/60 p-5 text-right"
+                  >
+                    <Link
+                      prefetch={false}
+                      href={block.href}
+                      className="text-sm font-black text-[#087F9B] underline-offset-4 hover:underline"
+                    >
+                      {block.title}
+                    </Link>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#263746]">
+                      {block.text}
+                    </p>
+                  </div>
+                );
+              case "table":
+                return (
+                  <div
+                    key={idx}
+                    className="my-4 overflow-x-auto rounded-2xl border border-zinc-200"
+                  >
+                    <table className="w-full text-right text-xs sm:text-sm border-collapse">
+                      <thead className="bg-[#F3F5F4] text-[#102B40]">
+                        <tr>
+                          {block.head.map((h, i) => (
+                            <th
+                              key={i}
+                              className="px-3 sm:px-4 py-3 font-black border-b border-zinc-200"
+                            >
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {block.rows.map((row, ri) => (
+                          <tr key={ri} className="border-b border-zinc-100 last:border-0 align-top">
+                            {row.map((cell, ci) => (
+                              <td
+                                key={ci}
+                                className="px-3 sm:px-4 py-3 text-[#263746] leading-relaxed"
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              case "note":
+                return (
+                  <div
+                    key={idx}
+                    className="p-5 rounded-2xl bg-teal-50/80 border-r-4 border-[#087F9B] text-[#263746] my-4 space-y-1"
+                  >
+                    <div className="font-black text-sm text-[#087F9B]">
+                      {block.title}
+                    </div>
+                    <div className="text-sm text-[#263746] leading-relaxed">
+                      {block.text}
+                    </div>
+                  </div>
+                );
+              default:
+                return null;
+            }
+  };
+
+  // CTA بعد قسم الأسباب (تالت h2) عشان يقع في وسط المقال
+  const h2Indexes = post.blocks
+    .map((b, i) => (b.type === "h2" ? i : -1))
+    .filter((i) => i !== -1);
+  const ctaAt = h2Indexes.length >= 3 ? h2Indexes[2] : post.blocks.length;
+
+  const inlineCta = (
+    <div className="my-6 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 text-right space-y-3">
+      <div className="text-sm sm:text-base font-black text-[#102B40]">
+        عايز حد يبص على العطل؟
+      </div>
+      <p className="text-xs sm:text-sm text-[#263746] leading-relaxed">
+        ابعت لنا صورة العطل على الواتس، وقول لنا نوع الجهاز، وهنرد عليك بالخطوة اللي بعدها.
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <a
+          href={whatsappLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-4 inline-flex items-center gap-1.5"
+        >
+          <WhatsAppIcon className="h-4 w-4" />
+          <span>ابعت لنا صورة العطل على الواتس</span>
+        </a>
+        <a
+          href={`tel:${site.phoneHref}`}
+          className="btn btn-primary text-xs font-bold py-2.5 px-4 inline-flex items-center gap-1.5"
+        >
+          <PhoneIcon className="h-4 w-4" />
+          <span>اتصل: {displayPhone}</span>
+        </a>
+      </div>
+      <div className="text-[11px] text-[#475569] leading-relaxed">
+        {relatedService && (
+          <>
+            <Link
+              prefetch={false}
+              href={`/services/${relatedService.slug}`}
+              className="font-bold text-[#087F9B] hover:underline"
+            >
+              {relatedService.title}
+            </Link>
+            {" · "}
+          </>
+        )}
+        <Link
+          prefetch={false}
+          href="/areas/zagazig"
+          className="font-bold text-[#087F9B] hover:underline"
+        >
+          صيانة في الزقازيق
+        </Link>
+      </div>
+    </div>
+  );
+
   return (
     <>
       <JsonLd data={breadcrumbs} />
@@ -141,121 +314,12 @@ export default async function BlogPostPage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* Article body */}
             <div className="lg:col-span-8 space-y-6 text-[#263746] leading-relaxed text-right">
-              {post.blocks.map((block, idx) => {
-                switch (block.type) {
-                  case "p":
-                    return (
-                      <p key={idx} className="text-base leading-relaxed text-[#263746]">
-                        {block.text}
-                      </p>
-                    );
-                  case "h2":
-                    return (
-                      <h2
-                        key={idx}
-                        className="text-xl sm:text-2xl font-black text-[#102B40] pt-4 border-b border-zinc-100 pb-2"
-                      >
-                        {block.text}
-                      </h2>
-                    );
-                  case "h3":
-                    return (
-                      <h3 key={idx} className="text-lg font-black text-[#102B40] pt-2">
-                        {block.text}
-                      </h3>
-                    );
-                  case "ul":
-                    return (
-                      <ul key={idx} className="space-y-2 pr-4 text-sm sm:text-base text-[#263746] list-disc list-inside">
-                        {block.items.map((item, i) => (
-                          <li key={i} className="leading-relaxed">
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    );
-                  case "ol":
-                    return (
-                      <ol key={idx} className="space-y-2.5 pr-4 text-sm sm:text-base text-[#263746] list-decimal list-inside">
-                        {block.items.map((item, i) => (
-                          <li key={i} className="leading-relaxed">
-                            {item}
-                          </li>
-                        ))}
-                      </ol>
-                    );
-                  case "link":
-                    return (
-                      <div
-                        key={idx}
-                        className="my-4 rounded-2xl border border-teal-100 bg-teal-50/60 p-5 text-right"
-                      >
-                        <Link
-                          prefetch={false}
-                          href={block.href}
-                          className="text-sm font-black text-[#087F9B] underline-offset-4 hover:underline"
-                        >
-                          {block.title}
-                        </Link>
-                        <p className="mt-1.5 text-sm leading-relaxed text-[#263746]">
-                          {block.text}
-                        </p>
-                      </div>
-                    );
-                  case "table":
-                    return (
-                      <div
-                        key={idx}
-                        className="my-4 overflow-x-auto rounded-2xl border border-zinc-200"
-                      >
-                        <table className="w-full text-right text-xs sm:text-sm border-collapse">
-                          <thead className="bg-[#F3F5F4] text-[#102B40]">
-                            <tr>
-                              {block.head.map((h, i) => (
-                                <th
-                                  key={i}
-                                  className="px-3 sm:px-4 py-3 font-black border-b border-zinc-200"
-                                >
-                                  {h}
-                                </th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {block.rows.map((row, ri) => (
-                              <tr key={ri} className="border-b border-zinc-100 last:border-0 align-top">
-                                {row.map((cell, ci) => (
-                                  <td
-                                    key={ci}
-                                    className="px-3 sm:px-4 py-3 text-[#263746] leading-relaxed"
-                                  >
-                                    {cell}
-                                  </td>
-                                ))}
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    );
-                  case "note":
-                    return (
-                      <div
-                        key={idx}
-                        className="p-5 rounded-2xl bg-teal-50/80 border-r-4 border-[#087F9B] text-[#263746] my-4 space-y-1"
-                      >
-                        <div className="font-black text-sm text-[#087F9B]">
-                          {block.title}
-                        </div>
-                        <div className="text-sm text-[#263746] leading-relaxed">
-                          {block.text}
-                        </div>
-                      </div>
-                    );
-                  default:
-                    return null;
-                }
-              })}
+              {post.blocks.map((block, idx) => (
+                <Fragment key={idx}>
+                  {idx === ctaAt && inlineCta}
+                  {renderBlock(block, idx)}
+                </Fragment>
+              ))}
 
               {/* Service + city block */}
               <div className="mt-8 rounded-2xl border border-zinc-200 bg-[#F3F5F4] p-5 text-right space-y-2.5">
@@ -327,7 +391,7 @@ export default async function BlogPostPage({
                     className="btn bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-5 inline-flex items-center gap-1.5"
                   >
                     <WhatsAppIcon className="h-4 w-4" />
-                    <span>استفسار واتساب مباشر</span>
+                    <span>ابعت لنا صورة العطل على الواتس</span>
                   </a>
                 </div>
               </div>
