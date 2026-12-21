@@ -14,7 +14,8 @@ export type AreaBlock =
   | { type: "h3"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
-  | { type: "note"; title: string; text: string };
+  | { type: "note"; title: string; text: string }
+  | { type: "link"; title: string; text: string; href: string };
 
 export type Area = {
   slug: string;
@@ -98,6 +99,17 @@ export const areas: Area[] = [
         title: "التسعير",
         text: "مفيش سعر ثابت لكل عطل. بنفحص الأول ونقولك التكلفة التقديرية وقطع الغيار المطلوبة، ومفيش تنفيذ قبل موافقتك.",
       },
+      { type: "h2", text: "خدماتنا في المدن القريبة" },
+      {
+        type: "p",
+        text: "بجانب الزقازيق، بنغطي مدن ومراكز قريبة بالتنسيق المسبق. الصفحات دي فيها تفاصيل الخدمة في كل مدينة على حدة: الأعطال اللي بنشوفها، وطريقة الفحص، وإزاي بتتنسّق الزيارة.",
+      },
+      { type: "link", title: "صيانة تكييف في بني هاشم", text: "فحص ضعف التبريد والتنقيط والفصل المتكرر، والتكلفة بعد الفحص.", href: "/services/ac-repair-benha-hashim" },
+      { type: "link", title: "صيانة ثلاجات في بني هاشم", text: "ضعف التبريد وتراكم التلج والفصل المتكرر، والتكلفة بعد الفحص.", href: "/services/refrigerator-repair-benha-hashim" },
+      { type: "link", title: "صيانة غسالات في بني هاشم", text: "أعطال العصر والصرف والوقوف في نص الدورة، والتكلفة بعد الفحص.", href: "/services/washer-repair-benha-hashim" },
+      { type: "link", title: "صيانة تكييف في مشتول السوق", text: "وحدات الشباك والسبليت: ضعف التبريد والتنقيط والفصل.", href: "/services/ac-repair-mashtoul-elsouq" },
+      { type: "link", title: "صيانة ثلاجات في مشتول السوق", text: "النوفروست والديفروست: التلج ومسار الهوا ودورة الإذابة.", href: "/services/refrigerator-repair-mashtoul-elsouq" },
+      { type: "link", title: "صيانة غسالات في مشتول السوق", text: "الفوق أوتوماتيك والأمامية: العصر والصرف والوقوف.", href: "/services/washer-repair-mashtoul-elsouq" },
     ],
     faqs: [
       {
