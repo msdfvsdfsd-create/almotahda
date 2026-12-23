@@ -40,6 +40,26 @@ function visitorId(): string {
   }
 }
 
+/**
+ * Where the visit came from: utm_source when present, otherwise the referring
+ * host for an external referrer. Same-site navigation and direct visits return
+ * an empty string, which the counter records as direct.
+ */
+function source(): string {
+  try {
+    const utm = new URLSearchParams(window.location.search).get("utm_source");
+    if (utm) return utm.toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 40);
+    if (document.referrer) {
+      const from = new URL(document.referrer).hostname.replace(/^www\./, "");
+      const self = window.location.hostname.replace(/^www\./, "");
+      if (from && from !== self) return from.slice(0, 40);
+    }
+  } catch {
+    // no referrer information available: count it as direct
+  }
+  return "";
+}
+
 function send(payload: Record<string, string>) {
   const body = JSON.stringify({ ...payload, s: "elmotaheda" });
   try {
@@ -73,7 +93,12 @@ export function ClickTracker() {
   // Page views: once per load, and again on every client-side route change.
   useEffect(() => {
     if (typeof navigator !== "undefined" && navigator.webdriver) return;
-    send({ p: window.location.pathname || pathname, t: "view", u: visitorId() });
+    send({
+      p: window.location.pathname || pathname,
+      t: "view",
+      u: visitorId(),
+      r: source(),
+    });
   }, [pathname]);
 
   // Clicks on WhatsApp buttons and phone links.
@@ -83,7 +108,13 @@ export function ClickTracker() {
       const anchor = target?.closest?.("a[href]");
       if (!(anchor instanceof HTMLAnchorElement)) return;
       const type = classify(anchor.getAttribute("href") ?? "");
-      if (type) send({ p: window.location.pathname, t: type, u: visitorId() });
+      if (type)
+        send({
+          p: window.location.pathname,
+          t: type,
+          u: visitorId(),
+          r: source(),
+        });
     };
 
     document.addEventListener("click", onClick, true);

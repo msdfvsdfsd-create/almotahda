@@ -215,7 +215,7 @@ export default async function BlogPostPage({
         عايز حد يبص على العطل؟
       </div>
       <p className="text-xs sm:text-sm text-[#263746] leading-relaxed">
-        ابعت لنا صورة العطل على الواتس، وقول لنا نوع الجهاز، وهنرد عليك بالخطوة اللي بعدها.
+        كلّم الفني على الواتس، وقول لنا نوع الجهاز والعَرَض، وهنرد عليك بالخطوة اللي بعدها.
       </p>
       <div className="flex flex-wrap gap-2">
         <a
@@ -225,7 +225,7 @@ export default async function BlogPostPage({
           className="btn bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-4 inline-flex items-center gap-1.5"
         >
           <WhatsAppIcon className="h-4 w-4" />
-          <span>ابعت لنا صورة العطل على الواتس</span>
+          <span>كلّم الفني على واتساب</span>
         </a>
         <a
           href={`tel:${site.phoneHref}`}
@@ -391,7 +391,7 @@ export default async function BlogPostPage({
                     className="btn bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-5 inline-flex items-center gap-1.5"
                   >
                     <WhatsAppIcon className="h-4 w-4" />
-                    <span>ابعت لنا صورة العطل على الواتس</span>
+                    <span>كلّم الفني على واتساب</span>
                   </a>
                 </div>
               </div>
