@@ -428,6 +428,36 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
+      {[
+        "washer-repair",
+        "refrigerator-repair",
+        "dishwasher-repair",
+        "oven-repair",
+        "dryer-repair",
+      ].includes(service.slug) && (
+        <section className="pb-4 sm:pb-6">
+          <div className="shell">
+            <div className="rounded-2xl border border-zinc-200 bg-white p-5">
+              <h2 className="text-lg font-black text-[#102B40]">
+                قطع غيار الأجهزة المنزلية
+              </h2>
+              <p className="mt-2 text-sm leading-7 text-[#475569]">
+                القطعة بتتحدد بالماركة والموديل قبل الزيارة، وبنوفر قطع
+                غيار متوافقة للأجهزة المنزلية في الزقازيق والشرقية.
+              </p>
+              <Link
+                prefetch={false}
+                href="/spare-parts"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#087F9B] px-4 py-2 text-sm font-bold text-white"
+              >
+                قطع الغيار المتاحة
+                <span aria-hidden="true">←</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       {relatedPosts.length > 0 && (
         <section className="pb-16 sm:pb-20">
           <div className="shell">
