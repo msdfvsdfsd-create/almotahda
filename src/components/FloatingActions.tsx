@@ -27,13 +27,15 @@ export function FloatingActions() {
           href={whatsappLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white"
+          data-track="whatsapp"
+          className="flex flex-[1.7] items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white"
         >
           <WhatsAppIcon className="h-4 w-4" />
-          <span>واتساب</span>
+          <span>كلّم الفني على واتساب</span>
         </a>
         <a
           href={`tel:${site.phoneHref}`}
+          data-track="phone"
           className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#087F9B] py-3 text-sm font-bold text-white"
         >
           <PhoneIcon className="h-4 w-4" />

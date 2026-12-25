@@ -20,6 +20,7 @@ const ENDPOINT =
 
 const ID_RE = /^[A-Za-z0-9_-]{6,40}$/;
 const STORAGE_KEY = "_tv";
+const SEEN_KEY = "_ts";
 
 type ClickType = "whatsapp" | "phone";
 
@@ -49,15 +50,37 @@ function source(): string {
   try {
     const utm = new URLSearchParams(window.location.search).get("utm_source");
     if (utm) return utm.toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 40);
+    // A second page in the same tab session is a move inside the site, even
+    // when the browser still reports the original external referrer.
+    if (window.sessionStorage.getItem(SEEN_KEY)) return "internal";
     if (document.referrer) {
       const from = new URL(document.referrer).hostname.replace(/^www\./, "");
       const self = window.location.hostname.replace(/^www\./, "");
       if (from && from !== self) return from.slice(0, 40);
+      if (from === self) return "internal";
     }
   } catch {
     // no referrer information available: count it as direct
   }
   return "";
+}
+
+/** Marks the tab session as having already seen a page. */
+function markSeen() {
+  try {
+    window.sessionStorage.setItem(SEEN_KEY, "1");
+  } catch {
+    // storage blocked: every view keeps its own referrer-based source
+  }
+}
+
+const BOT_RE =
+  /bot|crawl|spider|slurp|headless|phantom|preview|lighthouse|pagespeed|monitor|uptime|curl|wget|python-requests|facebookexternalhit|embedly|scrapy/i;
+
+/** Crawlers and previewers that run JavaScript are not visitors. */
+function isLikelyBot(): boolean {
+  const ua = navigator.userAgent || "";
+  return BOT_RE.test(ua) || (navigator as Navigator & { webdriver?: boolean }).webdriver === true;
 }
 
 function send(payload: Record<string, string>) {
@@ -92,13 +115,14 @@ export function ClickTracker() {
 
   // Page views: once per load, and again on every client-side route change.
   useEffect(() => {
-    if (typeof navigator !== "undefined" && navigator.webdriver) return;
+    if (isLikelyBot()) return;
     send({
       p: window.location.pathname || pathname,
       t: "view",
       u: visitorId(),
       r: source(),
     });
+    markSeen();
   }, [pathname]);
 
   // Clicks on WhatsApp buttons and phone links.
