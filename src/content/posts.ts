@@ -3339,6 +3339,12 @@ export const posts: Post[] = [
       },
       {
         type: "link",
+        title: "صيانة غسالات في الزقازيق",
+        text: "الصوت والاهتزاز والعصر في مدينة الزقازيق.",
+        href: "/services/washer-repair-zagazig",
+      },
+      {
+        type: "link",
         title: "صيانة أجهزة منزلية في الزقازيق",
         text: "الخدمات المتاحة في المدينة وإزاي تنسّق زيارة فنية.",
         href: "/areas/zagazig",
@@ -4562,6 +4568,12 @@ export const posts: Post[] = [
       },
       {
         type: "link",
+        title: "صيانة ديب فريزر في الزقازيق",
+        text: "تكوّن الثلج وضعف التجميد في مدينة الزقازيق.",
+        href: "/services/freezer-repair-zagazig",
+      },
+      {
+        type: "link",
         title: "صيانة أجهزة منزلية في الزقازيق",
         text: "الخدمات المتاحة في المدينة وإزاي تنسّق زيارة فنية.",
         href: "/areas/zagazig",
@@ -4679,6 +4691,12 @@ export const posts: Post[] = [
         title: "الثلاجة مش بتبرد والفريزر شغال",
         text: "لو المشكلة في التبريد نفسه مش في الفصل، ابدأ من هنا.",
         href: "/blog/refrigerator-freezer-cold-fridge-warm",
+      },
+      {
+        type: "link",
+        title: "صيانة ثلاجات في الزقازيق",
+        text: "صفحة الخدمة في المدينة: الأعطال الشائعة وجدول الفحص.",
+        href: "/services/refrigerator-repair-zagazig",
       },
       {
         type: "link",
@@ -6824,6 +6842,12 @@ export const posts: Post[] = [
         title: "التكييف بيسرب ميه",
         text: "التنقيط الداخلي وسببه في التصريف.",
         href: "/blog/ac-water-leak-indoor",
+      },
+      {
+        type: "link",
+        title: "صيانة تكييفات في الزقازيق",
+        text: "الفصل المتكرر وضعف التبريد في مدينة الزقازيق.",
+        href: "/services/ac-repair-zagazig",
       },
       {
         type: "link",
