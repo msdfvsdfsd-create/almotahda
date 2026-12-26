@@ -305,6 +305,27 @@ export default async function BlogPostPage({
           <p className="text-base text-zinc-300 leading-relaxed">
             {post.description}
           </p>
+
+          {/* WhatsApp CTA above the fold */}
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-black py-3 px-5 inline-flex items-center gap-2"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              <span>كلّم الفني على واتساب</span>
+            </a>
+            <a
+              href={`tel:${site.phoneHref}`}
+              className="btn btn-ghost-light text-xs font-bold py-3 px-4 inline-flex items-center gap-2"
+              dir="ltr"
+            >
+              <PhoneIcon className="h-4 w-4 text-[#13B8B0]" />
+              <span>{displayPhone}</span>
+            </a>
+          </div>
         </div>
       </section>
 

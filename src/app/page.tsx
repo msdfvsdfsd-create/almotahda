@@ -75,6 +75,16 @@ export default function HomePage() {
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-2.5 pt-2">
                 <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn bg-emerald-600 hover:bg-emerald-500 text-white text-sm sm:text-base py-3.5 px-6 font-black inline-flex items-center gap-2 shadow-lg shadow-emerald-900/20"
+                >
+                  <WhatsAppIcon className="h-5 w-5 text-white" />
+                  <span>كلّم الفني على واتساب</span>
+                </a>
+
+                <a
                   href="#contact"
                   className="btn btn-turquoise text-xs sm:text-sm py-3 px-5 font-bold"
                 >
@@ -98,16 +108,6 @@ export default function HomePage() {
                 >
                   <PhoneIcon className="h-4 w-4 text-[#E9AD55]" />
                   <span>{displayPhone2}</span>
-                </a>
-
-                <a
-                  href={whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm py-3 px-4 font-bold inline-flex items-center gap-2"
-                >
-                  <WhatsAppIcon className="h-4 w-4 text-white" />
-                  <span>واتساب مباشر</span>
                 </a>
               </div>
 

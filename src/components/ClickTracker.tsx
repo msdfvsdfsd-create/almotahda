@@ -110,6 +110,20 @@ function classify(href: string): ClickType | null {
   return null;
 }
 
+/** Sends a GA4 event alongside the internal counter, when Analytics is loaded. */
+function trackEvent(type: ClickType, page: string) {
+  const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+  if (typeof gtag !== "function") return;
+  try {
+    gtag("event", type === "whatsapp" ? "whatsapp_click" : "phone_click", {
+      page_path: page,
+      link_url: type === "whatsapp" ? "whatsapp" : "tel",
+    });
+  } catch {
+    // analytics must never block the click
+  }
+}
+
 export function ClickTracker() {
   const pathname = usePathname();
 
@@ -132,13 +146,15 @@ export function ClickTracker() {
       const anchor = target?.closest?.("a[href]");
       if (!(anchor instanceof HTMLAnchorElement)) return;
       const type = classify(anchor.getAttribute("href") ?? "");
-      if (type)
+      if (type) {
         send({
           p: window.location.pathname,
           t: type,
           u: visitorId(),
           r: source(),
         });
+        trackEvent(type, window.location.pathname);
+      }
     };
 
     document.addEventListener("click", onClick, true);
