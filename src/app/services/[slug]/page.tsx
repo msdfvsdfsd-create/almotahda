@@ -93,6 +93,13 @@ export default async function ServiceDetailPage({
     (_, offset) => services[(serviceIndex + 1 + offset) % services.length],
   );
   const listedSlugs = new Set(servicePosts.map((post) => post.slug));
+  // The Zagazig page for this service, when one exists.
+  const zagazigCityPage: Record<string, { slug: string; title: string }> = {
+    "washer-repair": { slug: "washer-repair-zagazig", title: "صيانة غسالات في الزقازيق" },
+    "refrigerator-repair": { slug: "refrigerator-repair-zagazig", title: "صيانة ثلاجات في الزقازيق" },
+    "ac-repair": { slug: "ac-repair-zagazig", title: "صيانة تكييفات في الزقازيق" },
+  };
+  const cityPage = zagazigCityPage[service.slug];
   const relatedPosts = [
     ...servicePosts,
     ...curatedPosts.filter((post) => !listedSlugs.has(post.slug)),
@@ -427,6 +434,30 @@ export default async function ServiceDetailPage({
           </ul>
         </div>
       </section>
+
+      {cityPage && (
+        <section className="pb-4 sm:pb-6">
+          <div className="shell">
+            <div className="rounded-2xl border border-[#087F9B]/25 bg-[#087F9B]/5 p-5">
+              <h2 className="text-lg font-black text-[#102B40]">
+                {cityPage.title}
+              </h2>
+              <p className="mt-2 text-sm leading-7 text-[#475569]">
+                صفحة مخصصة للخدمة دي في مدينة الزقازيق: الأعطال الشائعة، وجدول
+                العَرَض والسبب، وإيه اللي يتفحص قبل الزيارة.
+              </p>
+              <Link
+                prefetch={false}
+                href={`/services/${cityPage.slug}`}
+                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#087F9B] px-4 py-2 text-sm font-bold text-white"
+              >
+                افتح صفحة الزقازيق
+                <span aria-hidden="true">←</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {[
         "washer-repair",
