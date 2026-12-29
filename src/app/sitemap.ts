@@ -3,7 +3,6 @@ import { site } from "@/content/site";
 import { services } from "@/content/services";
 import { posts, postSlugs, sortedPosts, POSTS_PER_PAGE } from "@/content/posts";
 import { publishedAreas } from "@/content/areas";
-import { extraServices } from "@/content/services-extra";
 
 export const dynamic = "force-static";
 
@@ -31,13 +30,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const serviceRoutes: MetadataRoute.Sitemap = services.map((service) => ({
-    url: `${baseUrl}/services/${service.slug}`,
-    lastModified: updated,
-    changeFrequency: "weekly",
-    priority: 0.85,
-  }));
-
-  const brandCityRoutes: MetadataRoute.Sitemap = extraServices.map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,
     lastModified: updated,
     changeFrequency: "weekly",
@@ -75,7 +67,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes,
     ...serviceRoutes,
-    ...brandCityRoutes,
     ...areaRoutes,
     ...blogRoutes,
     ...blogPageRoutes,
