@@ -92,11 +92,20 @@ export function pageMetadata({
       locale: site.locale,
       title: cleanTitle,
       description,
+      images: [
+        {
+          url: "/images/brand-signage.jpg",
+          width: 1200,
+          height: 800,
+          alt: site.name,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: cleanTitle,
       description,
+      images: ["/images/brand-signage.jpg"],
     },
   };
 }
