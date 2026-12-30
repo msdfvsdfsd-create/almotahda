@@ -8344,7 +8344,7 @@ export const posts: Post[] = [
     modified: "2026-12-30T11:00:00+02:00",
     readingMinutes: 6,
     icon: "appliances",
-    accent: "navy",
+    accent: "blue",
     relatedService: "freezer-repair-zagazig",
     blocks: [
       {
