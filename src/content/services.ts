@@ -1429,3 +1429,10 @@ export function getServiceBySlug(slug: string): Service | undefined {
   }
   return undefined;
 }
+
+import { extraServices as brandCityServices } from "./services-extra";
+for (const extra of brandCityServices) {
+    services.push(extra);
+    servicesBySlug[extra.slug] = extra;
+    serviceSlugs.push(extra.slug);
+}
