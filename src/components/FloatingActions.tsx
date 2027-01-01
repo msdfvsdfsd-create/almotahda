@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { site, displayPhone, whatsappLink } from "@/content/site";
 import { PhoneIcon, WhatsAppIcon, ChevronRightIcon } from "@/components/icons";
 
 export function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
+  const pathname = usePathname();
+  const onArticle = Boolean(pathname && pathname.startsWith("/blog/"));
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,14 +24,18 @@ export function FloatingActions() {
 
   return (
     <>
-      {/* ── Fixed Mobile Bottom Bar: WhatsApp + Call ── */}
-      <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-zinc-200/90 p-2.5 sm:hidden flex items-stretch gap-2 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+      {/* ── Fixed Bottom Bar: WhatsApp + visible phone number ──
+          On articles it is shown on every screen size from the first screen;
+          elsewhere it stays mobile-only so it does not cover desktop content. */}
+      <div
+        className={`fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-zinc-200/90 p-2.5 flex items-stretch gap-2 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] ${onArticle ? "" : "sm:hidden"}`}
+      >
         <a
           href={whatsappLink}
           target="_blank"
           rel="noopener noreferrer"
           data-track="whatsapp"
-          className="flex flex-[1.7] items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white"
+          className="flex flex-[1.4] items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white"
         >
           <WhatsAppIcon className="h-4 w-4" />
           <span>كلّم الفني على واتساب</span>
@@ -36,15 +43,20 @@ export function FloatingActions() {
         <a
           href={`tel:${site.phoneHref}`}
           data-track="phone"
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#087F9B] py-3 text-sm font-bold text-white"
+          aria-label={`اتصل على ${displayPhone}`}
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#087F9B] px-2 py-3 text-sm font-black text-white"
         >
           <PhoneIcon className="h-4 w-4" />
-          <span>اتصال</span>
+          <span dir="ltr" className="tracking-tight">
+            {displayPhone}
+          </span>
         </a>
       </div>
 
       {/* ── Floating Buttons (Desktop & Scroll to Top) ── */}
-      <div className="fixed bottom-20 sm:bottom-6 left-5 z-40 flex flex-col items-center gap-3">
+      <div
+        className={`fixed left-5 z-40 flex flex-col items-center gap-3 ${onArticle ? "bottom-24" : "bottom-20 sm:bottom-6"}`}
+      >
         {/* Scroll to top */}
         {showTop && (
           <button
